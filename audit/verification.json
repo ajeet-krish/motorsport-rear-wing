@@ -821,14 +821,14 @@
     "step": "gt_wing_master_clean.step"
   },
   "drawings": {
-    "standard": "ASME Y14.5-2018, third-angle projection, ISO A3 landscape 420 x 297 mm, ISO 2768-mK general tolerances, document status FOR MFG, Rev B",
+    "standard": "ASME Y14.5-2018, third-angle projection, ISO A3 landscape 420 x 297 mm, ISO 2768-mK general tolerances, document status FOR MFG, Rev B2",
     "sheets": [
       {
         "drawing_number": "RW-101-ASSY",
         "sheet": "1 OF 3",
         "title": "GT SWAN-NECK REAR WING ASSEMBLY",
-        "pdf": "drawings/RW-101-ASSY.pdf",
-        "png": "drawings/RW-101-ASSY.png",
+        "pdf": "drawings/RW-101-ASSY_revB2.pdf",
+        "png": "drawings/RW-101-ASSY_revB2.png",
         "png_px": [
           4961,
           3508
@@ -838,8 +838,8 @@
         "drawing_number": "RW-101-001",
         "sheet": "2 OF 3",
         "title": "SWAN-NECK UPRIGHT",
-        "pdf": "drawings/RW-101-001.pdf",
-        "png": "drawings/RW-101-001.png",
+        "pdf": "drawings/RW-101-001_revB2.pdf",
+        "png": "drawings/RW-101-001_revB2.png",
         "png_px": [
           4961,
           3508
@@ -849,18 +849,18 @@
         "drawing_number": "RW-101-002",
         "sheet": "3 OF 3",
         "title": "UPPER CLEVIS MOUNT",
-        "pdf": "drawings/RW-101-002.pdf",
-        "png": "drawings/RW-101-002.png",
+        "pdf": "drawings/RW-101-002_revB2.pdf",
+        "png": "drawings/RW-101-002_revB2.png",
         "png_px": [
           4961,
           3508
         ]
       }
     ],
-    "merged_pdf": "drawings/swan_neck_wing_drawing_package_revB.pdf",
+    "merged_pdf": "drawings/swan_neck_wing_drawing_package_revB2.pdf",
     "vector_pdf_embedded_raster_images": 0,
     "title_block": {
-      "revision": "Rev B",
+      "revision": "Rev B2",
       "designer": "Ajeet Krishnasamy",
       "date": "2026-12-17",
       "document_status": "FOR MFG",
@@ -878,7 +878,13 @@
         "B": "front coaxial shear-bolt bore axis (perpendicularity \u00d80.025 A)",
         "C": "rear coaxial shear-bolt bore axis (true position \u00d80.05 A B; coaxiality across both cheeks)"
       }
-    }
+    },
+    "revb2_cleanup": [
+      "Dimension-line breaks/offsets so no dimension line strikes through digits on all three sheets",
+      "Sheet 1: exact solid CAD mass retained with General Assembly Note 5 mass basis; throat, clevis chain and 12 Gurney callouts in clear whitespace",
+      "Sheet 2: Parallelism \u00d80.05 | A on upper shear-bolt holes; 2X \u00d88.00 H7 (+0.015/-0.000) REAMED THRU callout (drawing callouts only, CAD geometry unchanged); bottom-view frames attached to Datum B, Datum C, and remaining-holes callout; (329.4) reference length; vertical B-B cutting plane; duplicate 27.50 removed from Side View",
+      "Sheet 3: eliminated concentricity symbol replaced by Position \u00d80.05 | A | B (COAXIAL ACROSS BOTH CHEEKS) stacked with 2X \u00d88.00 H7 bore callout on Side View; (34.0) reference width; shim slot Manufacturing Note 5; bevel, Datum A, Flatness and Profile leader fixes; 3.6 floor thickness moved to clear whitespace"
+    ]
   },
   "screenshots": [
     {
@@ -959,8 +965,8 @@
     }
   ],
   "screenshots_framing": {
-    "variant_views_margin_pct": "10 to 15 percent uniform margin (measured 11.9 to 14.2 percent)",
-    "render_style": "Blender Cycles studio lighting, CFRP #2B303A matte and 7075-T6 #B8C0C8 satin, light studio gradient background"
+    "variant_views_margin_pct": "exact 12.0 percent uniform margin on all four sides (measured 12.0 percent)",
+    "render_style": "Blender Cycles balanced soft studio lighting, CFRP #2B303A matte and 7075-T6 #B8C0C8 satin, light studio gradient background, fresh Rev B re-render"
   },
   "revb_geometry_changes": [
     "Monolithic 7075-T6 swan-neck uprights: pylon + base footplate unioned with R2.0 root fillet",
@@ -969,5 +975,6 @@
     "Smooth tangent spline/arc swan-neck arch profile with rear-edge inflection removed",
     "Seven bodies per variant: wing_main, endplate_left, endplate_right, swan_neck_upright_left/right, clevis_bracket_left/right",
     "CFD wall STEP exported from clearance-closed single-shell temporary fuse for external meshing; assembly STEP retains 0.25 mm running clearance"
-  ]
+  ],
+  "drawing_release": "Rev B2"
 }

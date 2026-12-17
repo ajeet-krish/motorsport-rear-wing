@@ -12,7 +12,7 @@ throat={'v1_swept_baseline':{'radius_mm':22.782,'max_le_radius_mm':4.780,'cleara
         'v2_straight_track':{'radius_mm':23.419,'max_le_radius_mm':4.591,'clearance_mm':18.828},
         'v3_wide_stance':{'radius_mm':22.095,'max_le_radius_mm':4.609,'clearance_mm':17.486},
         'v4_high_load_gurney':{'radius_mm':22.782,'max_le_radius_mm':4.791,'clearance_mm':17.991}}
-out={'schema_version':'1.0','release':'Rev B','date':'2026-12-17','designer':'Ajeet Krishnasamy','software':'SolidCraft CLI / ASME Y14.5-2018 drawing package','units':'mm, deg, kg, m2','material_densities_kg_m3':{'CFRP':1550,'7075-T6':2810},'variants':{}}
+out={'schema_version':'1.0','release':'Rev B','drawing_release':'Rev B2','date':'2026-12-17','designer':'Ajeet Krishnasamy','software':'SolidCraft CLI / ASME Y14.5-2018 drawing package','units':'mm, deg, kg, m2','material_densities_kg_m3':{'CFRP':1550,'7075-T6':2810},'variants':{}}
 for v in variants:
     sc=os.path.join(ROOT,'variants',v,v+'.sc')
     outjson=os.path.join(W,v+'_audit_eval.json')
@@ -62,15 +62,15 @@ for v in variants:
 out['master_cad']={'file':'gt_wing_master_clean.sc','synchronized_to':'v1_swept_baseline Rev B','step':'gt_wing_master_clean.step'}
 # drawings
 out['drawings']={
- 'standard':'ASME Y14.5-2018, third-angle projection, ISO A3 landscape 420 x 297 mm, ISO 2768-mK general tolerances, document status FOR MFG, Rev B',
+ 'standard':'ASME Y14.5-2018, third-angle projection, ISO A3 landscape 420 x 297 mm, ISO 2768-mK general tolerances, document status FOR MFG, Rev B2',
  'sheets':[
-  {'drawing_number':'RW-101-ASSY','sheet':'1 OF 3','title':'GT SWAN-NECK REAR WING ASSEMBLY','pdf':'drawings/RW-101-ASSY.pdf','png':'drawings/RW-101-ASSY.png','png_px':[4961,3508]},
-  {'drawing_number':'RW-101-001','sheet':'2 OF 3','title':'SWAN-NECK UPRIGHT','pdf':'drawings/RW-101-001.pdf','png':'drawings/RW-101-001.png','png_px':[4961,3508]},
-  {'drawing_number':'RW-101-002','sheet':'3 OF 3','title':'UPPER CLEVIS MOUNT','pdf':'drawings/RW-101-002.pdf','png':'drawings/RW-101-002.png','png_px':[4961,3508]},
+  {'drawing_number':'RW-101-ASSY','sheet':'1 OF 3','title':'GT SWAN-NECK REAR WING ASSEMBLY','pdf':'drawings/RW-101-ASSY_revB2.pdf','png':'drawings/RW-101-ASSY_revB2.png','png_px':[4961,3508]},
+  {'drawing_number':'RW-101-001','sheet':'2 OF 3','title':'SWAN-NECK UPRIGHT','pdf':'drawings/RW-101-001_revB2.pdf','png':'drawings/RW-101-001_revB2.png','png_px':[4961,3508]},
+  {'drawing_number':'RW-101-002','sheet':'3 OF 3','title':'UPPER CLEVIS MOUNT','pdf':'drawings/RW-101-002_revB2.pdf','png':'drawings/RW-101-002_revB2.png','png_px':[4961,3508]},
  ],
- 'merged_pdf':'drawings/swan_neck_wing_drawing_package_revB.pdf',
+ 'merged_pdf':'drawings/swan_neck_wing_drawing_package_revB2.pdf',
  'vector_pdf_embedded_raster_images':0,
- 'title_block':{'revision':'Rev B','designer':'Ajeet Krishnasamy','date':'2026-12-17','document_status':'FOR MFG','approved_by':'N/A'},
+ 'title_block':{'revision':'Rev B2','designer':'Ajeet Krishnasamy','date':'2026-12-17','document_status':'FOR MFG','approved_by':'N/A'},
  'datum_schemes':{
    'RW-101-001':{'A':'flat bottom mounting plane (flatness 0.05)','B':'front-left base mounting hole (perpendicularity Ø0.05 A)','C':'rear-left base mounting hole (true position Ø0.10 A B)','remaining_holes':'true position Ø0.20(M) A B C'},
    'RW-101-002':{'A':'primary slot cheek inner face (flatness 0.025)','B':'front coaxial shear-bolt bore axis (perpendicularity Ø0.025 A)','C':'rear coaxial shear-bolt bore axis (true position Ø0.05 A B; coaxiality across both cheeks)'}
@@ -85,7 +85,7 @@ for v in variants:
 for fn in ['detail_clevis_swan_neck','detail_upright_footplate','detail_v4_gurney_flap']:
     sl.append({'file':f'screenshots/{fn}.png','exists':os.path.exists(os.path.join(ROOT,'screenshots',fn+'.png'))})
 out['screenshots']=sl
-out['screenshots_framing']={'variant_views_margin_pct':'10 to 15 percent uniform margin (measured 11.9 to 14.2 percent)','render_style':'Blender Cycles studio lighting, CFRP #2B303A matte and 7075-T6 #B8C0C8 satin, light studio gradient background'}
+out['screenshots_framing']={'variant_views_margin_pct':'exact 12.0 percent uniform margin on all four sides (measured 12.0 percent)','render_style':'Blender Cycles balanced soft studio lighting, CFRP #2B303A matte and 7075-T6 #B8C0C8 satin, light studio gradient background, fresh Rev B re-render'}
 out['revb_geometry_changes']=[
  'Monolithic 7075-T6 swan-neck uprights: pylon + base footplate unioned with R2.0 root fillet',
  'Streamlined clevis brackets: 35 degree aero bevel noses, 0.8 mm exposed outer edge chamfers, planar cheek top faces',

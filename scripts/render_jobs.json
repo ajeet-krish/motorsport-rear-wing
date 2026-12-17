@@ -1,0 +1,222 @@
+[
+ {
+  "name": "v1_swept_baseline_iso_front",
+  "variant": "v1_swept_baseline",
+  "yaw": -0.9,
+  "pitch": 0.3,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v1_swept_baseline_iso_rear",
+  "variant": "v1_swept_baseline",
+  "yaw": 2.2,
+  "pitch": -0.15,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v1_swept_baseline_top_planform",
+  "variant": "v1_swept_baseline",
+  "special": "top",
+  "mode": "ortho",
+  "res": [2800, 1025],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 32
+ },
+ {
+  "name": "v1_swept_baseline_side_xz",
+  "variant": "v1_swept_baseline",
+  "special": "side",
+  "mode": "ortho",
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "hide": ["endplate_left", "endplate_right"],
+  "samples": 40
+ },
+ {
+  "name": "v2_straight_track_iso_front",
+  "variant": "v2_straight_track",
+  "yaw": -0.9,
+  "pitch": 0.3,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v2_straight_track_iso_rear",
+  "variant": "v2_straight_track",
+  "yaw": 2.2,
+  "pitch": -0.15,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v2_straight_track_top_planform",
+  "variant": "v2_straight_track",
+  "special": "top",
+  "mode": "ortho",
+  "res": [2800, 1025],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 32
+ },
+ {
+  "name": "v2_straight_track_side_xz",
+  "variant": "v2_straight_track",
+  "special": "side",
+  "mode": "ortho",
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "hide": ["endplate_left", "endplate_right"],
+  "samples": 40
+ },
+ {
+  "name": "v3_wide_stance_iso_front",
+  "variant": "v3_wide_stance",
+  "yaw": -0.9,
+  "pitch": 0.3,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v3_wide_stance_iso_rear",
+  "variant": "v3_wide_stance",
+  "yaw": 2.2,
+  "pitch": -0.15,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v3_wide_stance_top_planform",
+  "variant": "v3_wide_stance",
+  "special": "top",
+  "mode": "ortho",
+  "res": [2800, 1025],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 32
+ },
+ {
+  "name": "v3_wide_stance_side_xz",
+  "variant": "v3_wide_stance",
+  "special": "side",
+  "mode": "ortho",
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "hide": ["endplate_left", "endplate_right"],
+  "samples": 40
+ },
+ {
+  "name": "v4_high_load_gurney_iso_front",
+  "variant": "v4_high_load_gurney",
+  "yaw": -0.9,
+  "pitch": 0.3,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v4_high_load_gurney_iso_rear",
+  "variant": "v4_high_load_gurney",
+  "yaw": 2.2,
+  "pitch": -0.15,
+  "lens": 70,
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 40
+ },
+ {
+  "name": "v4_high_load_gurney_top_planform",
+  "variant": "v4_high_load_gurney",
+  "special": "top",
+  "mode": "ortho",
+  "res": [2800, 1025],
+  "fit": true,
+  "margin": 0.12,
+  "samples": 32
+ },
+ {
+  "name": "v4_high_load_gurney_side_xz",
+  "variant": "v4_high_load_gurney",
+  "special": "side",
+  "mode": "ortho",
+  "res": [2400, 1400],
+  "fit": true,
+  "margin": 0.12,
+  "hide": ["endplate_left", "endplate_right"],
+  "samples": 40
+ },
+ {
+  "name": "detail_clevis_swan_neck",
+  "variant": "v4_high_load_gurney",
+  "yaw": -0.95,
+  "pitch": 0.24,
+  "lens": 85,
+  "res": [1800, 1200],
+  "fit": false,
+  "target": [45, -340, 262],
+  "distance": 560,
+  "samples": 48
+ },
+ {
+  "name": "detail_upright_footplate",
+  "variant": "v4_high_load_gurney",
+  "yaw": -0.9,
+  "pitch": 0.85,
+  "lens": 65,
+  "res": [1800, 1200],
+  "fit": false,
+  "target": [-105, -340, 75],
+  "distance": 820,
+  "samples": 48
+ },
+ {
+  "name": "detail_foot_inset",
+  "variant": "v4_high_load_gurney",
+  "yaw": -1.6,
+  "pitch": 0.85,
+  "lens": 60,
+  "res": [1200, 900],
+  "fit": false,
+  "target": [-105, -340, 65],
+  "distance": 620,
+  "samples": 48
+ },
+ {
+  "name": "detail_v4_gurney_flap",
+  "variant": "v4_high_load_gurney",
+  "yaw": 2.0,
+  "pitch": 0.32,
+  "lens": 70,
+  "res": [1800, 1200],
+  "fit": false,
+  "target": [244, 620, 289],
+  "distance": 640,
+  "samples": 48
+ }
+]
