@@ -1,0 +1,134 @@
+{
+ "v1_swept_baseline": {
+  "projected_area_m2": 0.34687395,
+  "mass_cfrp_kg": 11.880982396180444,
+  "mass_alu_kg": 2.82002790713298,
+  "mass_total_kg": 14.701010303313426,
+  "wetted_area_m2": 1.0600583387095928,
+  "fused_volume_cm3": 8670.688609020806,
+  "fused_shells": 1,
+  "fused_closed": true,
+  "component_volumes_cm3": {
+   "wing_main": 7301.35,
+   "endplate_left": 181.9,
+   "endplate_right": 181.9,
+   "swan_neck_upright_left": 455.32,
+   "swan_neck_upright_right": 455.32,
+   "clevis_bracket_left": 46.47,
+   "clevis_bracket_right": 46.47
+  },
+  "params": {
+   "wing_span": 1400.0,
+   "center_chord": 260.0,
+   "tip_chord": 230.0,
+   "tip_sweep_x": 35.0,
+   "wing_aoa_deg": 8.0,
+   "pylon_spacing": 680.0,
+   "gurney_height": 0.0,
+   "pylon_y": 340.0,
+   "pylon_le_x": 8.257,
+   "pylon_arch_r": 22.782
+  },
+  "sweep_angle_deg": 2.8624052261117474,
+  "throat_clearance_mm": null
+ },
+ "v2_straight_track": {
+  "projected_area_m2": 0.36072288250000006,
+  "mass_cfrp_kg": 12.777926278035709,
+  "mass_alu_kg": 2.8372782162622006,
+  "mass_total_kg": 15.61520449429791,
+  "wetted_area_m2": 1.0876004078936812,
+  "fused_volume_cm3": 9255.440837975855,
+  "fused_shells": 1,
+  "fused_closed": true,
+  "component_volumes_cm3": {
+   "wing_main": 7881.41,
+   "endplate_left": 181.2,
+   "endplate_right": 181.2,
+   "swan_neck_upright_left": 458.46,
+   "swan_neck_upright_right": 458.46,
+   "clevis_bracket_left": 46.39,
+   "clevis_bracket_right": 46.39
+  },
+  "params": {
+   "wing_span": 1400.0,
+   "center_chord": 260,
+   "tip_chord": 260,
+   "tip_sweep_x": 0,
+   "wing_aoa_deg": 8,
+   "pylon_spacing": 680,
+   "gurney_height": 0,
+   "pylon_y": 340.0,
+   "pylon_le_x": 0.0,
+   "pylon_arch_r": 23.419
+  },
+  "sweep_angle_deg": 0.0,
+  "throat_clearance_mm": null
+ },
+ "v3_wide_stance": {
+  "projected_area_m2": 0.34687395,
+  "mass_cfrp_kg": 11.880982396180444,
+  "mass_alu_kg": 2.800471321721208,
+  "mass_total_kg": 14.681453717901654,
+  "wetted_area_m2": 1.05798082829026,
+  "fused_volume_cm3": 8663.762128277542,
+  "fused_shells": 1,
+  "fused_closed": true,
+  "component_volumes_cm3": {
+   "wing_main": 7301.35,
+   "endplate_left": 181.9,
+   "endplate_right": 181.9,
+   "swan_neck_upright_left": 451.76,
+   "swan_neck_upright_right": 451.76,
+   "clevis_bracket_left": 46.54,
+   "clevis_bracket_right": 46.54
+  },
+  "params": {
+   "wing_span": 1400.0,
+   "center_chord": 260,
+   "tip_chord": 230,
+   "tip_sweep_x": 35,
+   "wing_aoa_deg": 8,
+   "pylon_spacing": 980,
+   "gurney_height": 0,
+   "pylon_y": 490.0,
+   "pylon_le_x": 17.15,
+   "pylon_arch_r": 22.095
+  },
+  "sweep_angle_deg": 2.8624052261117474,
+  "throat_clearance_mm": null
+ },
+ "v4_high_load_gurney": {
+  "projected_area_m2": 0.34353602,
+  "mass_cfrp_kg": 11.944343129433673,
+  "mass_alu_kg": 2.6841418219751234,
+  "mass_total_kg": 14.628484951408796,
+  "wetted_area_m2": 1.0922334914931604,
+  "fused_volume_cm3": 8663.212015509594,
+  "fused_shells": 1,
+  "fused_closed": true,
+  "component_volumes_cm3": {
+   "wing_main": 7342.23,
+   "endplate_left": 181.9,
+   "endplate_right": 181.9,
+   "swan_neck_upright_left": 430.85,
+   "swan_neck_upright_right": 430.85,
+   "clevis_bracket_left": 46.75,
+   "clevis_bracket_right": 46.75
+  },
+  "params": {
+   "wing_span": 1400.0,
+   "center_chord": 260,
+   "tip_chord": 230,
+   "tip_sweep_x": 35,
+   "wing_aoa_deg": 12,
+   "pylon_spacing": 680,
+   "gurney_height": 12,
+   "pylon_y": 340.0,
+   "pylon_le_x": 8.257,
+   "pylon_arch_r": 22.782
+  },
+  "sweep_angle_deg": 2.8624052261117474,
+  "throat_clearance_mm": null
+ }
+}

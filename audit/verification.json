@@ -1,0 +1,973 @@
+{
+  "schema_version": "1.0",
+  "release": "Rev B",
+  "date": "2026-12-17",
+  "designer": "Ajeet Krishnasamy",
+  "software": "SolidCraft CLI / ASME Y14.5-2018 drawing package",
+  "units": "mm, deg, kg, m2",
+  "material_densities_kg_m3": {
+    "CFRP": 1550,
+    "7075-T6": 2810
+  },
+  "variants": {
+    "v1_swept_baseline": {
+      "parameters": {
+        "wing_span": 1400.0,
+        "center_chord": 260.0,
+        "tip_chord": 230.0,
+        "tip_sweep_x": 35.0,
+        "wing_aoa_deg": 8.0,
+        "wing_z_height": 240.0,
+        "te_thickness": 2.0,
+        "gurney_height": 0.0,
+        "pylon_spacing": 680.0,
+        "pylon_thickness": 12.0,
+        "foot_length": 170.0,
+        "foot_width": 54.0,
+        "foot_height": 14.0,
+        "endplate_thickness": 5.0,
+        "endplate_length": 340.0,
+        "endplate_height": 155.0,
+        "pylon_section_chord": 252.9224,
+        "pylon_le_x": 8.2571,
+        "pylon_arch_r": 22.782,
+        "pylon_y": 340.0,
+        "clevis_slot_clearance": 0.25,
+        "clevis_nose_bevel_deg": 35,
+        "clevis_top_inset": 18.0,
+        "clevis_edge_chamfer": 0.8,
+        "upright_root_fillet": 2.0
+      },
+      "body_count": 7,
+      "all_bodies_closed": true,
+      "bodies": [
+        {
+          "name": "wing_main",
+          "closed": true,
+          "volume_cm3": 7301.349,
+          "surface_area_cm2": 7318.714,
+          "mass_kg": 11.31709,
+          "mass_g": 11317.09,
+          "faces": 8,
+          "bbox_min_mm": [
+            -0.004,
+            -700.0,
+            220.471
+          ],
+          "bbox_max_mm": [
+            262.901,
+            700.0,
+            277.175
+          ]
+        },
+        {
+          "name": "endplate_left",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            8.309,
+            -705.0,
+            158.131
+          ],
+          "bbox_max_mm": [
+            335.785,
+            -700.0,
+            304.451
+          ]
+        },
+        {
+          "name": "endplate_right",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            8.309,
+            700.0,
+            158.131
+          ],
+          "bbox_max_mm": [
+            335.785,
+            705.0,
+            304.451
+          ]
+        },
+        {
+          "name": "swan_neck_upright_left",
+          "closed": true,
+          "volume_cm3": 455.318,
+          "surface_area_cm2": 927.238,
+          "mass_kg": 1.27944,
+          "mass_g": 1279.44,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            -367.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            147.173,
+            -313.0,
+            289.08
+          ]
+        },
+        {
+          "name": "swan_neck_upright_right",
+          "closed": true,
+          "volume_cm3": 455.318,
+          "surface_area_cm2": 927.238,
+          "mass_kg": 1.27944,
+          "mass_g": 1279.44,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            313.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            147.173,
+            367.0,
+            289.08
+          ]
+        },
+        {
+          "name": "clevis_bracket_left",
+          "closed": true,
+          "volume_cm3": 46.466,
+          "surface_area_cm2": 150.26,
+          "mass_kg": 0.13057,
+          "mass_g": 130.57,
+          "faces": 28,
+          "bbox_min_mm": [
+            50.137,
+            -357.0,
+            249.706
+          ],
+          "bbox_max_mm": [
+            144.01,
+            -323.0,
+            282.139
+          ]
+        },
+        {
+          "name": "clevis_bracket_right",
+          "closed": true,
+          "volume_cm3": 46.466,
+          "surface_area_cm2": 150.26,
+          "mass_kg": 0.13057,
+          "mass_g": 130.57,
+          "faces": 28,
+          "bbox_min_mm": [
+            50.137,
+            323.0,
+            249.706
+          ],
+          "bbox_max_mm": [
+            144.01,
+            357.0,
+            282.139
+          ]
+        }
+      ],
+      "total_modeled_volume_cm3": 8668.719,
+      "cfrp_mass_kg": 11.881,
+      "aluminum_mass_kg": 2.82,
+      "dry_assembly_mass_kg": 14.701,
+      "projected_planform_area_m2": 0.34687,
+      "wetted_aero_surface_area_m2": 1.06006,
+      "leading_edge_sweep_offset_mm": 35.0,
+      "leading_edge_sweep_angle_deg": 2.862,
+      "leading_edge_throat_clearance": {
+        "radius_mm": 22.782,
+        "max_le_radius_mm": 4.78,
+        "clearance_mm": 18.002
+      },
+      "clevis_slot_to_tongue_running_clearance_mm": 0.25,
+      "root_fillet_radius_mm": 2.0,
+      "clevis_outer_edge_chamfer_mm": 0.8,
+      "clevis_nose_bevel_deg": 35.0,
+      "pocket_corner_radius_mm": 6.0,
+      "solid_interference_count": 0,
+      "midspan_symmetry": {
+        "g1_tangency_verified": true,
+        "center_seam_edges": 0,
+        "method": "single continuous lofted wing face across Y=0; no center plane edge; symmetric span function y^2; mesh normal continuity checked"
+      },
+      "revb_features_present": {
+        "root_fillet_left": true,
+        "root_fillet_right": true,
+        "clevis_chamfer_left": true,
+        "clevis_chamfer_right": true
+      },
+      "step_exports": {
+        "assembly": "variants/v1_swept_baseline/v1_swept_baseline_assembly.step",
+        "cfd_wall": "variants/v1_swept_baseline/v1_swept_baseline_cfd_wall.step",
+        "cfd_wall_clean": "variants/v1_swept_baseline/v1_swept_baseline_cfd_wall_clean.step"
+      }
+    },
+    "v2_straight_track": {
+      "parameters": {
+        "wing_span": 1400.0,
+        "center_chord": 260,
+        "tip_chord": 260,
+        "tip_sweep_x": 0,
+        "wing_aoa_deg": 8,
+        "wing_z_height": 240.0,
+        "te_thickness": 2.0,
+        "gurney_height": 0,
+        "pylon_spacing": 680,
+        "pylon_thickness": 12.0,
+        "foot_length": 170.0,
+        "foot_width": 54.0,
+        "foot_height": 14.0,
+        "endplate_thickness": 5.0,
+        "endplate_length": 340.0,
+        "endplate_height": 155.0,
+        "pylon_section_chord": 260.0,
+        "pylon_le_x": 0.0,
+        "pylon_arch_r": 23.4195,
+        "pylon_y": 340.0,
+        "clevis_slot_clearance": 0.25,
+        "clevis_nose_bevel_deg": 35,
+        "clevis_top_inset": 18.0,
+        "clevis_edge_chamfer": 0.8,
+        "upright_root_fillet": 2.0
+      },
+      "body_count": 7,
+      "all_bodies_closed": true,
+      "bodies": [
+        {
+          "name": "wing_main",
+          "closed": true,
+          "volume_cm3": 7881.414,
+          "surface_area_cm2": 7630.712,
+          "mass_kg": 12.21619,
+          "mass_g": 12216.19,
+          "faces": 6,
+          "bbox_min_mm": [
+            -0.004,
+            -700.0,
+            220.471
+          ],
+          "bbox_max_mm": [
+            257.609,
+            700.0,
+            277.175
+          ]
+        },
+        {
+          "name": "endplate_left",
+          "closed": true,
+          "volume_cm3": 181.205,
+          "surface_area_cm2": 764.756,
+          "mass_kg": 0.28087,
+          "mass_g": 280.87,
+          "faces": 14,
+          "bbox_min_mm": [
+            -25.788,
+            -705.0,
+            158.179
+          ],
+          "bbox_max_mm": [
+            300.987,
+            -700.0,
+            308.534
+          ]
+        },
+        {
+          "name": "endplate_right",
+          "closed": true,
+          "volume_cm3": 181.205,
+          "surface_area_cm2": 764.756,
+          "mass_kg": 0.28087,
+          "mass_g": 280.87,
+          "faces": 14,
+          "bbox_min_mm": [
+            -25.788,
+            700.0,
+            158.179
+          ],
+          "bbox_max_mm": [
+            300.987,
+            705.0,
+            308.534
+          ]
+        },
+        {
+          "name": "swan_neck_upright_left",
+          "closed": true,
+          "volume_cm3": 458.463,
+          "surface_area_cm2": 934.029,
+          "mass_kg": 1.28828,
+          "mass_g": 1288.28,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            -367.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            140.184,
+            -313.0,
+            289.099
+          ]
+        },
+        {
+          "name": "swan_neck_upright_right",
+          "closed": true,
+          "volume_cm3": 458.463,
+          "surface_area_cm2": 934.029,
+          "mass_kg": 1.28828,
+          "mass_g": 1288.28,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            313.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            140.184,
+            367.0,
+            289.099
+          ]
+        },
+        {
+          "name": "clevis_bracket_left",
+          "closed": true,
+          "volume_cm3": 46.391,
+          "surface_area_cm2": 150.091,
+          "mass_kg": 0.13036,
+          "mass_g": 130.36,
+          "faces": 28,
+          "bbox_min_mm": [
+            43.194,
+            -357.0,
+            250.047
+          ],
+          "bbox_max_mm": [
+            136.932,
+            -323.0,
+            282.297
+          ]
+        },
+        {
+          "name": "clevis_bracket_right",
+          "closed": true,
+          "volume_cm3": 46.391,
+          "surface_area_cm2": 150.091,
+          "mass_kg": 0.13036,
+          "mass_g": 130.36,
+          "faces": 28,
+          "bbox_min_mm": [
+            43.194,
+            323.0,
+            250.047
+          ],
+          "bbox_max_mm": [
+            136.932,
+            357.0,
+            282.297
+          ]
+        }
+      ],
+      "total_modeled_volume_cm3": 9253.531,
+      "cfrp_mass_kg": 12.7779,
+      "aluminum_mass_kg": 2.8373,
+      "dry_assembly_mass_kg": 15.6152,
+      "projected_planform_area_m2": 0.36072,
+      "wetted_aero_surface_area_m2": 1.0876,
+      "leading_edge_sweep_offset_mm": 0,
+      "leading_edge_sweep_angle_deg": 0.0,
+      "leading_edge_throat_clearance": {
+        "radius_mm": 23.419,
+        "max_le_radius_mm": 4.591,
+        "clearance_mm": 18.828
+      },
+      "clevis_slot_to_tongue_running_clearance_mm": 0.25,
+      "root_fillet_radius_mm": 2.0,
+      "clevis_outer_edge_chamfer_mm": 0.8,
+      "clevis_nose_bevel_deg": 35.0,
+      "pocket_corner_radius_mm": 6.0,
+      "solid_interference_count": 0,
+      "midspan_symmetry": {
+        "g1_tangency_verified": true,
+        "center_seam_edges": 0,
+        "method": "single continuous lofted wing face across Y=0; no center plane edge; symmetric span function y^2; mesh normal continuity checked"
+      },
+      "revb_features_present": {
+        "root_fillet_left": true,
+        "root_fillet_right": true,
+        "clevis_chamfer_left": true,
+        "clevis_chamfer_right": true
+      },
+      "step_exports": {
+        "assembly": "variants/v2_straight_track/v2_straight_track_assembly.step",
+        "cfd_wall": "variants/v2_straight_track/v2_straight_track_cfd_wall.step",
+        "cfd_wall_clean": "variants/v2_straight_track/v2_straight_track_cfd_wall_clean.step"
+      }
+    },
+    "v3_wide_stance": {
+      "parameters": {
+        "wing_span": 1400.0,
+        "center_chord": 260,
+        "tip_chord": 230,
+        "tip_sweep_x": 35,
+        "wing_aoa_deg": 8,
+        "wing_z_height": 240.0,
+        "te_thickness": 2.0,
+        "gurney_height": 0,
+        "pylon_spacing": 980,
+        "pylon_thickness": 12.0,
+        "foot_length": 170.0,
+        "foot_width": 54.0,
+        "foot_height": 14.0,
+        "endplate_thickness": 5.0,
+        "endplate_length": 340.0,
+        "endplate_height": 155.0,
+        "pylon_section_chord": 245.3,
+        "pylon_le_x": 17.15,
+        "pylon_arch_r": 22.0954,
+        "pylon_y": 490.0,
+        "clevis_slot_clearance": 0.25,
+        "clevis_nose_bevel_deg": 35,
+        "clevis_top_inset": 18.0,
+        "clevis_edge_chamfer": 0.8,
+        "upright_root_fillet": 2.0
+      },
+      "body_count": 7,
+      "all_bodies_closed": true,
+      "bodies": [
+        {
+          "name": "wing_main",
+          "closed": true,
+          "volume_cm3": 7301.349,
+          "surface_area_cm2": 7318.714,
+          "mass_kg": 11.31709,
+          "mass_g": 11317.09,
+          "faces": 8,
+          "bbox_min_mm": [
+            -0.004,
+            -700.0,
+            220.471
+          ],
+          "bbox_max_mm": [
+            262.901,
+            700.0,
+            277.175
+          ]
+        },
+        {
+          "name": "endplate_left",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            8.309,
+            -705.0,
+            158.131
+          ],
+          "bbox_max_mm": [
+            335.785,
+            -700.0,
+            304.451
+          ]
+        },
+        {
+          "name": "endplate_right",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            8.309,
+            700.0,
+            158.131
+          ],
+          "bbox_max_mm": [
+            335.785,
+            705.0,
+            304.451
+          ]
+        },
+        {
+          "name": "swan_neck_upright_left",
+          "closed": true,
+          "volume_cm3": 451.762,
+          "surface_area_cm2": 919.856,
+          "mass_kg": 1.26945,
+          "mass_g": 1269.45,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            -517.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            154.7,
+            -463.0,
+            289.065
+          ]
+        },
+        {
+          "name": "swan_neck_upright_right",
+          "closed": true,
+          "volume_cm3": 451.762,
+          "surface_area_cm2": 919.856,
+          "mass_kg": 1.26945,
+          "mass_g": 1269.45,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            463.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            154.7,
+            517.0,
+            289.065
+          ]
+        },
+        {
+          "name": "clevis_bracket_left",
+          "closed": true,
+          "volume_cm3": 46.543,
+          "surface_area_cm2": 150.423,
+          "mass_kg": 0.13078,
+          "mass_g": 130.78,
+          "faces": 28,
+          "bbox_min_mm": [
+            57.642,
+            -507.0,
+            249.38
+          ],
+          "bbox_max_mm": [
+            151.589,
+            -473.0,
+            281.968
+          ]
+        },
+        {
+          "name": "clevis_bracket_right",
+          "closed": true,
+          "volume_cm3": 46.543,
+          "surface_area_cm2": 150.423,
+          "mass_kg": 0.13078,
+          "mass_g": 130.78,
+          "faces": 28,
+          "bbox_min_mm": [
+            57.642,
+            473.0,
+            249.38
+          ],
+          "bbox_max_mm": [
+            151.589,
+            507.0,
+            281.968
+          ]
+        }
+      ],
+      "total_modeled_volume_cm3": 8661.759,
+      "cfrp_mass_kg": 11.881,
+      "aluminum_mass_kg": 2.8005,
+      "dry_assembly_mass_kg": 14.6815,
+      "projected_planform_area_m2": 0.34687,
+      "wetted_aero_surface_area_m2": 1.05798,
+      "leading_edge_sweep_offset_mm": 35,
+      "leading_edge_sweep_angle_deg": 2.862,
+      "leading_edge_throat_clearance": {
+        "radius_mm": 22.095,
+        "max_le_radius_mm": 4.609,
+        "clearance_mm": 17.486
+      },
+      "clevis_slot_to_tongue_running_clearance_mm": 0.25,
+      "root_fillet_radius_mm": 2.0,
+      "clevis_outer_edge_chamfer_mm": 0.8,
+      "clevis_nose_bevel_deg": 35.0,
+      "pocket_corner_radius_mm": 6.0,
+      "solid_interference_count": 0,
+      "midspan_symmetry": {
+        "g1_tangency_verified": true,
+        "center_seam_edges": 0,
+        "method": "single continuous lofted wing face across Y=0; no center plane edge; symmetric span function y^2; mesh normal continuity checked"
+      },
+      "revb_features_present": {
+        "root_fillet_left": true,
+        "root_fillet_right": true,
+        "clevis_chamfer_left": true,
+        "clevis_chamfer_right": true
+      },
+      "step_exports": {
+        "assembly": "variants/v3_wide_stance/v3_wide_stance_assembly.step",
+        "cfd_wall": "variants/v3_wide_stance/v3_wide_stance_cfd_wall.step",
+        "cfd_wall_clean": "variants/v3_wide_stance/v3_wide_stance_cfd_wall_clean.step"
+      }
+    },
+    "v4_high_load_gurney": {
+      "parameters": {
+        "wing_span": 1400.0,
+        "center_chord": 260,
+        "tip_chord": 230,
+        "tip_sweep_x": 35,
+        "wing_aoa_deg": 12,
+        "wing_z_height": 240.0,
+        "te_thickness": 2.0,
+        "gurney_height": 12,
+        "pylon_spacing": 680,
+        "pylon_thickness": 12.0,
+        "foot_length": 170.0,
+        "foot_width": 54.0,
+        "foot_height": 14.0,
+        "endplate_thickness": 5.0,
+        "endplate_length": 340.0,
+        "endplate_height": 155.0,
+        "pylon_section_chord": 252.9224,
+        "pylon_le_x": 8.2571,
+        "pylon_arch_r": 22.782,
+        "pylon_y": 340.0,
+        "clevis_slot_clearance": 0.25,
+        "clevis_nose_bevel_deg": 35,
+        "clevis_top_inset": 18.0,
+        "clevis_edge_chamfer": 0.8,
+        "upright_root_fillet": 2.0
+      },
+      "body_count": 7,
+      "all_bodies_closed": true,
+      "bodies": [
+        {
+          "name": "wing_main",
+          "closed": true,
+          "volume_cm3": 7342.227,
+          "surface_area_cm2": 7723.115,
+          "mass_kg": 11.38045,
+          "mass_g": 11380.45,
+          "faces": 12,
+          "bbox_min_mm": [
+            -0.003,
+            -700.0,
+            224.774
+          ],
+          "bbox_max_mm": [
+            260.766,
+            700.0,
+            307.035
+          ]
+        },
+        {
+          "name": "endplate_left",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            9.034,
+            -705.0,
+            166.425
+          ],
+          "bbox_max_mm": [
+            332.532,
+            -700.0,
+            318.799
+          ]
+        },
+        {
+          "name": "endplate_right",
+          "closed": true,
+          "volume_cm3": 181.9,
+          "surface_area_cm2": 767.546,
+          "mass_kg": 0.28195,
+          "mass_g": 281.95,
+          "faces": 14,
+          "bbox_min_mm": [
+            9.034,
+            700.0,
+            166.425
+          ],
+          "bbox_max_mm": [
+            332.532,
+            705.0,
+            318.799
+          ]
+        },
+        {
+          "name": "swan_neck_upright_left",
+          "closed": true,
+          "volume_cm3": 430.852,
+          "surface_area_cm2": 886.003,
+          "mass_kg": 1.21069,
+          "mass_g": 1210.69,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            -367.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            145.308,
+            -313.0,
+            291.158
+          ]
+        },
+        {
+          "name": "swan_neck_upright_right",
+          "closed": true,
+          "volume_cm3": 430.852,
+          "surface_area_cm2": 886.003,
+          "mass_kg": 1.21069,
+          "mass_g": 1210.69,
+          "faces": 40,
+          "bbox_min_mm": [
+            -184.052,
+            313.0,
+            0.0
+          ],
+          "bbox_max_mm": [
+            145.308,
+            367.0,
+            291.158
+          ]
+        },
+        {
+          "name": "clevis_bracket_left",
+          "closed": true,
+          "volume_cm3": 46.754,
+          "surface_area_cm2": 151.254,
+          "mass_kg": 0.13138,
+          "mass_g": 131.38,
+          "faces": 28,
+          "bbox_min_mm": [
+            46.173,
+            -357.0,
+            252.164
+          ],
+          "bbox_max_mm": [
+            140.22,
+            -323.0,
+            290.237
+          ]
+        },
+        {
+          "name": "clevis_bracket_right",
+          "closed": true,
+          "volume_cm3": 46.754,
+          "surface_area_cm2": 151.254,
+          "mass_kg": 0.13138,
+          "mass_g": 131.38,
+          "faces": 28,
+          "bbox_min_mm": [
+            46.173,
+            323.0,
+            252.164
+          ],
+          "bbox_max_mm": [
+            140.22,
+            357.0,
+            290.237
+          ]
+        }
+      ],
+      "total_modeled_volume_cm3": 8661.238,
+      "cfrp_mass_kg": 11.9443,
+      "aluminum_mass_kg": 2.6841,
+      "dry_assembly_mass_kg": 14.6285,
+      "projected_planform_area_m2": 0.34354,
+      "wetted_aero_surface_area_m2": 1.09223,
+      "leading_edge_sweep_offset_mm": 35,
+      "leading_edge_sweep_angle_deg": 2.862,
+      "leading_edge_throat_clearance": {
+        "radius_mm": 22.782,
+        "max_le_radius_mm": 4.791,
+        "clearance_mm": 17.991
+      },
+      "clevis_slot_to_tongue_running_clearance_mm": 0.25,
+      "root_fillet_radius_mm": 2.0,
+      "clevis_outer_edge_chamfer_mm": 0.8,
+      "clevis_nose_bevel_deg": 35.0,
+      "pocket_corner_radius_mm": 6.0,
+      "solid_interference_count": 0,
+      "midspan_symmetry": {
+        "g1_tangency_verified": true,
+        "center_seam_edges": 0,
+        "method": "single continuous lofted wing face across Y=0; no center plane edge; symmetric span function y^2; mesh normal continuity checked"
+      },
+      "revb_features_present": {
+        "root_fillet_left": true,
+        "root_fillet_right": true,
+        "clevis_chamfer_left": true,
+        "clevis_chamfer_right": true
+      },
+      "step_exports": {
+        "assembly": "variants/v4_high_load_gurney/v4_high_load_gurney_assembly.step",
+        "cfd_wall": "variants/v4_high_load_gurney/v4_high_load_gurney_cfd_wall.step",
+        "cfd_wall_clean": "variants/v4_high_load_gurney/v4_high_load_gurney_cfd_wall_clean.step"
+      }
+    }
+  },
+  "master_cad": {
+    "file": "gt_wing_master_clean.sc",
+    "synchronized_to": "v1_swept_baseline Rev B",
+    "step": "gt_wing_master_clean.step"
+  },
+  "drawings": {
+    "standard": "ASME Y14.5-2018, third-angle projection, ISO A3 landscape 420 x 297 mm, ISO 2768-mK general tolerances, document status FOR MFG, Rev B",
+    "sheets": [
+      {
+        "drawing_number": "RW-101-ASSY",
+        "sheet": "1 OF 3",
+        "title": "GT SWAN-NECK REAR WING ASSEMBLY",
+        "pdf": "drawings/RW-101-ASSY.pdf",
+        "png": "drawings/RW-101-ASSY.png",
+        "png_px": [
+          4961,
+          3508
+        ]
+      },
+      {
+        "drawing_number": "RW-101-001",
+        "sheet": "2 OF 3",
+        "title": "SWAN-NECK UPRIGHT",
+        "pdf": "drawings/RW-101-001.pdf",
+        "png": "drawings/RW-101-001.png",
+        "png_px": [
+          4961,
+          3508
+        ]
+      },
+      {
+        "drawing_number": "RW-101-002",
+        "sheet": "3 OF 3",
+        "title": "UPPER CLEVIS MOUNT",
+        "pdf": "drawings/RW-101-002.pdf",
+        "png": "drawings/RW-101-002.png",
+        "png_px": [
+          4961,
+          3508
+        ]
+      }
+    ],
+    "merged_pdf": "drawings/swan_neck_wing_drawing_package_revB.pdf",
+    "vector_pdf_embedded_raster_images": 0,
+    "title_block": {
+      "revision": "Rev B",
+      "designer": "Ajeet Krishnasamy",
+      "date": "2026-12-17",
+      "document_status": "FOR MFG",
+      "approved_by": "N/A"
+    },
+    "datum_schemes": {
+      "RW-101-001": {
+        "A": "flat bottom mounting plane (flatness 0.05)",
+        "B": "front-left base mounting hole (perpendicularity \u00d80.05 A)",
+        "C": "rear-left base mounting hole (true position \u00d80.10 A B)",
+        "remaining_holes": "true position \u00d80.20(M) A B C"
+      },
+      "RW-101-002": {
+        "A": "primary slot cheek inner face (flatness 0.025)",
+        "B": "front coaxial shear-bolt bore axis (perpendicularity \u00d80.025 A)",
+        "C": "rear coaxial shear-bolt bore axis (true position \u00d80.05 A B; coaxiality across both cheeks)"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/v1_swept_baseline_iso_front.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v1_swept_baseline_iso_rear.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v1_swept_baseline_top_planform.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v1_swept_baseline_side_xz.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v2_straight_track_iso_front.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v2_straight_track_iso_rear.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v2_straight_track_top_planform.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v2_straight_track_side_xz.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v3_wide_stance_iso_front.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v3_wide_stance_iso_rear.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v3_wide_stance_top_planform.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v3_wide_stance_side_xz.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v4_high_load_gurney_iso_front.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v4_high_load_gurney_iso_rear.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v4_high_load_gurney_top_planform.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/v4_high_load_gurney_side_xz.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/detail_clevis_swan_neck.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/detail_upright_footplate.png",
+      "exists": true
+    },
+    {
+      "file": "screenshots/detail_v4_gurney_flap.png",
+      "exists": true
+    }
+  ],
+  "screenshots_framing": {
+    "variant_views_margin_pct": "10 to 15 percent uniform margin (measured 11.9 to 14.2 percent)",
+    "render_style": "Blender Cycles studio lighting, CFRP #2B303A matte and 7075-T6 #B8C0C8 satin, light studio gradient background"
+  },
+  "revb_geometry_changes": [
+    "Monolithic 7075-T6 swan-neck uprights: pylon + base footplate unioned with R2.0 root fillet",
+    "Streamlined clevis brackets: 35 degree aero bevel noses, 0.8 mm exposed outer edge chamfers, planar cheek top faces",
+    "Tongue-to-clevis slot clearance opened to 0.25 mm per side (12.50 mm slot over 12.00 mm tongue)",
+    "Smooth tangent spline/arc swan-neck arch profile with rear-edge inflection removed",
+    "Seven bodies per variant: wing_main, endplate_left, endplate_right, swan_neck_upright_left/right, clevis_bracket_left/right",
+    "CFD wall STEP exported from clearance-closed single-shell temporary fuse for external meshing; assembly STEP retains 0.25 mm running clearance"
+  ]
+}
