@@ -246,18 +246,20 @@ Full report: [analysis/REPORT.md](analysis/REPORT.md). Figures: `analysis/figure
 
 | 70 m/s case | Downforce (N) | Drag (N) | C_L | C_D | L/D | Suction sep. area % | Throat sep. area % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| V1 Swept Baseline | 442.6 | 124.4 | 0.425 | 0.120 | 3.56 | 2.07 | 0.00 |
-| V2 Straight Track | 446.9 | 129.1 | 0.413 | 0.119 | 3.46 | 2.70 | 0.00 |
-| V3 Wide Stance | 423.6 | 123.7 | 0.407 | 0.119 | 3.42 | 2.19 | 0.00 |
-| V4 High-Load Gurney | 775.8 | 231.6 | 0.752 | 0.225 | 3.35 | 3.46 | 0.00 |
+| V1 Swept Baseline | 476.4 | 137.3 | 0.458 | 0.132 | 3.47 | 5.43 | 0.00 |
+| V2 Straight Track | 466.2 | 136.9 | 0.431 | 0.126 | 3.40 | 4.51 | 0.00 |
+| V3 Wide Stance | 478.2 | 137.8 | 0.459 | 0.132 | 3.47 | 4.53 | 0.00 |
+| V4 High-Load Gurney | 617.6 | 189.3 | 0.599 | 0.184 | 3.26 | 5.12 | 0.00 |
 
-- One-way FSI at 70 m/s (7075-T6 uprights, fixed footplates): V1 mid-span deflection 0.649 mm, tip deflection 0.940 mm, mid-span twist -0.154 deg, tip twist -0.155 deg, root fillet peak 2.60 MPa, pocket corner peak 4.43 MPa.
-- V3 wide stance at 70 m/s: mid-span deflection 0.674 mm, tip deflection 0.612 mm, mid-span twist -0.128 deg, tip twist -0.128 deg, root fillet peak 3.40 MPa, pocket corner peak 4.73 MPa.
-- Wide-stance change vs V1: tip deflection -34.9%, mid-span deflection 3.8%, wingtip twist -17.8%, root fillet stress 30.6%, pocket corner stress 6.7%, global aluminum peak -17.1% (negative is a reduction).
+- One-way FSI at 70 m/s (7075-T6 uprights, fixed footplates): V1 mid-span deflection 0.680 mm, tip deflection 0.979 mm, mid-span twist -0.161 deg, tip twist -0.162 deg, root fillet peak 2.76 MPa, pocket corner peak 4.67 MPa.
+- V3 wide stance at 70 m/s: mid-span deflection 0.743 mm, tip deflection 0.631 mm, mid-span twist -0.136 deg, tip twist -0.135 deg, root fillet peak 3.70 MPa, pocket corner peak 5.22 MPa.
+- Wide-stance change vs V1: tip deflection -35.5%, mid-span deflection 9.2%, wingtip twist -16.6%, root fillet stress 34.2%, pocket corner stress 11.8%, global aluminum peak -15.6% (negative is a reduction).
 
 - Full-span modal first six modes: V1: 27.3 Hz first lateral sway, 49.7 Hz first vertical bending, 97.3 Hz first antisymmetric wing bending (roll), 99.0 Hz second vertical bending, 187.5 Hz second antisymmetric wing bending (roll), 211.8 Hz first torsional twist; V3: 27.7 Hz first lateral sway, 54.2 Hz first vertical bending, 90.0 Hz second vertical bending, 146.9 Hz first antisymmetric wing bending (roll), 215.4 Hz third vertical bending, 254.3 Hz second antisymmetric wing bending (roll).
 
-- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce 354.7 N, drag 117.0 N, sideforce 5.48 N, suction separation 2.22% (leeward 1.99%, windward 2.46%).
+- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce 328.5 N, drag 104.9 N, sideforce 12.16 N, suction separation 3.80% (leeward 4.58%, windward 3.02%).
+
+- Grid independence (V1, 70 m/s): baseline 6.25 mm vs refined dx = 3.00 mm; C_L shift 34.8%, C_D shift 3.4%, L/D shift 32.5%; refined mesh resolution: endplate 2 solid voxels, throat 6.3 fluid cells, chord 86.7 cells.
 
 Reproduce: `bash scripts/run_cfd_cases.sh 5000`, `python3 scripts/run_fsi_study.py`, `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md for modal and analytical check commands).
 

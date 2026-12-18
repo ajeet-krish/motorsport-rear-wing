@@ -37,7 +37,15 @@ def run(cmd, **kw):
 def run_case(variant: str, speed: int, load_factor: float = 1.0):
     v = VARIANTS[variant]
     cid = f"3d_gt_wing_{variant}_u{speed}"
-    surf_json = AK_ROOT / "output" / cid / "surface_cp.json"
+    proto_dir = AK_ROOT / "output" / f"3d_gt_wing_{variant}_protocolA"
+    if (proto_dir / "surface_cp_avg.json").exists():
+        surf_json = proto_dir / "surface_cp_avg.json"
+    elif (proto_dir / "surface_cp.json").exists():
+        surf_json = proto_dir / "surface_cp.json"
+    else:
+        surf_json = AK_ROOT / "output" / cid / "surface_cp_avg.json"
+        if not surf_json.exists():
+            surf_json = AK_ROOT / "output" / cid / "surface_cp.json"
     if not surf_json.exists():
         print(f"[SKIP] missing CFD output {surf_json}")
         return None

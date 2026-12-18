@@ -11,36 +11,54 @@
       "full_span": false,
       "q_inf_pa": 551.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 98.88658765347199,
-      "drag_N": 26.91603025610801,
-      "sideforce_N": -1.1862964077994813,
-      "Fz_N": -98.88658765347199,
-      "Fx_N": 26.91603025610801,
-      "Fy_N": -1.1862964077994813,
-      "CL": 0.5171506826951112,
-      "CD": 0.14076371480394384,
-      "L_over_D": 3.673891978592639,
-      "pitching_moment_clevis_Nm": 0.16763208725347645,
+      "downforce_N": 87.50732162371239,
+      "drag_N": 25.21055861628591,
+      "sideforce_N": -0.5576055098460553,
+      "Fz_N": -87.50732162371239,
+      "Fx_N": 25.21055861628591,
+      "Fy_N": -0.5576055098460553,
+      "CL": 0.457640132927922,
+      "CD": 0.13184454948759286,
+      "L_over_D": 3.4710584146748356,
+      "pitching_moment_clevis_Nm": 0.2362645660465541,
       "clevis_axis_xz_m": [
         0.09707500040531158,
         0.26592499017715454
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v1_swept_baseline_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 19.066648065225355,
-        "endplates": 0.7681492595407337,
-        "uprights_clevises": 7.08123293134192,
+        "mainplane": 19.901242792807842,
+        "endplates": 0.4983240090605388,
+        "uprights_clevises": 4.810991814417521,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 89.85894201590781,
+        "endplates": 0.0067107382562049955,
+        "uprights_clevises": -2.3583311304516235,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 70.83751906876607,
-        "endplates": 2.853872774817597,
-        "uprights_clevises": 26.308608156416334,
+        "mainplane": 78.94011035499915,
+        "endplates": 1.9766480253183432,
+        "uprights_clevises": 19.083241619682486,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -0.5872062038943666,
-        "endplates": -1.0465732697367138,
-        "uprights_clevises": 0.4474830658315994,
+        "mainplane": -0.3848403105106848,
+        "endplates": -1.833994110810672,
+        "uprights_clevises": 1.6612289114753023,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -54,9 +72,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.008281250636,
-      "separation_area_fraction": 0.048780487804878044,
-      "separation_area_fraction_plus_y": 0.048780487804878044,
+      "separation_area_m2": 0.009218750708,
+      "separation_area_fraction": 0.05430280717901518,
+      "separation_area_fraction_plus_y": 0.05430280717901518,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
@@ -64,7 +82,15 @@
       "throat_samples": 15,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5276961326599121,
+      "force_history_last_cz": -1.8674511909484863,
+      "force_history_running_mean_cd": 0.5326551795005798,
+      "force_history_running_mean_cz": -1.848877266049385,
+      "force_history_cd_drift_pct": 0.1330007273404781,
+      "force_history_cz_drift_pct": 0.14351508839731608,
+      "force_history_running_mean_drift_pct": 0.14351508839731608
     },
     {
       "case_id": "3d_gt_wing_v1_swept_baseline_u50",
@@ -77,36 +103,54 @@
       "full_span": false,
       "q_inf_pa": 1531.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 209.43090459485146,
-      "drag_N": 64.4816703373553,
-      "sideforce_N": -5.461596077869859,
-      "Fz_N": -209.43090459485146,
-      "Fx_N": 64.4816703373553,
-      "Fy_N": -5.461596077869859,
-      "CL": 0.39429655354839793,
-      "CD": 0.12139994539128868,
-      "L_over_D": 3.2479137636967303,
-      "pitching_moment_clevis_Nm": -0.2138738956315036,
+      "downforce_N": 243.07589339920105,
+      "drag_N": 70.02932948968306,
+      "sideforce_N": -1.5489041940168198,
+      "Fz_N": -243.07589339920105,
+      "Fx_N": 70.02932948968306,
+      "Fy_N": -1.5489041940168198,
+      "CL": 0.4576401329279219,
+      "CD": 0.1318445494875928,
+      "L_over_D": 3.471058414674836,
+      "pitching_moment_clevis_Nm": 0.6562904612404279,
       "clevis_axis_xz_m": [
         0.09707500040531158,
         0.26592499017715454
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v1_swept_baseline_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 46.82030168832019,
-        "endplates": 1.8296630354180128,
-        "uprights_clevises": 15.831705613617084,
+        "mainplane": 55.281229980021806,
+        "endplates": 1.3842333585014968,
+        "uprights_clevises": 13.363866151159783,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 249.60817226641055,
+        "endplates": 0.01864093960056934,
+        "uprights_clevises": -6.550919806810066,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 72.61024946060745,
-        "endplates": 2.8374932377613344,
-        "uprights_clevises": 24.552257301631215,
+        "mainplane": 78.94011035499919,
+        "endplates": 1.9766480253183436,
+        "uprights_clevises": 19.08324161968249,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -1.4512492704620392,
-        "endplates": -4.597875283609641,
-        "uprights_clevises": 0.5875284762018222,
+        "mainplane": -1.0690008625296799,
+        "endplates": -5.094428085585201,
+        "uprights_clevises": 4.6145247540980625,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -120,9 +164,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.003632812779000001,
-      "separation_area_fraction": 0.02139898757478141,
-      "separation_area_fraction_plus_y": 0.02139898757478141,
+      "separation_area_m2": 0.009218750708,
+      "separation_area_fraction": 0.05430280717901518,
+      "separation_area_fraction_plus_y": 0.05430280717901518,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
@@ -130,7 +174,15 @@
       "throat_samples": 15,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5276961326599121,
+      "force_history_last_cz": -1.8674511909484863,
+      "force_history_running_mean_cd": 0.5326551795005798,
+      "force_history_running_mean_cz": -1.848877266049385,
+      "force_history_cd_drift_pct": 0.1330007273404781,
+      "force_history_cz_drift_pct": 0.14351508839731608,
+      "force_history_running_mean_drift_pct": 0.14351508839731608
     },
     {
       "case_id": "3d_gt_wing_v1_swept_baseline_u70",
@@ -143,36 +195,54 @@
       "full_span": false,
       "q_inf_pa": 3001.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 442.64513088973456,
-      "drag_N": 124.43926126268379,
-      "sideforce_N": -9.96184976760631,
-      "Fz_N": -442.64513088973456,
-      "Fx_N": 124.43926126268379,
-      "Fy_N": -9.96184976760631,
-      "CL": 0.42518881593216284,
-      "CD": 0.11953182913229381,
-      "L_over_D": 3.5571179577748966,
-      "pitching_moment_clevis_Nm": 1.5142265462061921,
+      "downforce_N": 476.4287510624341,
+      "drag_N": 137.2574857997788,
+      "sideforce_N": -3.0358522202729645,
+      "Fz_N": -476.4287510624341,
+      "Fx_N": 137.2574857997788,
+      "Fy_N": -3.0358522202729645,
+      "CL": 0.45764013292792194,
+      "CD": 0.1318445494875928,
+      "L_over_D": 3.4710584146748364,
+      "pitching_moment_clevis_Nm": 1.2863293040312396,
       "clevis_axis_xz_m": [
         0.09707500040531158,
         0.26592499017715454
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v1_swept_baseline_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 93.12837840036865,
-        "endplates": 2.9102348982016286,
-        "uprights_clevises": 28.400647964113517,
+        "mainplane": 108.35121076084273,
+        "endplates": 2.7130973826629337,
+        "uprights_clevises": 26.19317765627318,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 489.2320176421647,
+        "endplates": 0.03653624161711555,
+        "uprights_clevises": -12.839802821347728,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 74.83842113445229,
-        "endplates": 2.3386790219352864,
-        "uprights_clevises": 22.82289984361243,
+        "mainplane": 78.94011035499919,
+        "endplates": 1.9766480253183436,
+        "uprights_clevises": 19.083241619682493,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -2.0474576530416404,
-        "endplates": -5.927035156866555,
-        "uprights_clevises": -1.9873569576981143,
+        "mainplane": -2.095241690558173,
+        "endplates": -9.985079047746996,
+        "uprights_clevises": 9.0444685180322,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -186,9 +256,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.0035156252700000007,
-      "separation_area_fraction": 0.02070869765301427,
-      "separation_area_fraction_plus_y": 0.02070869765301427,
+      "separation_area_m2": 0.009218750708,
+      "separation_area_fraction": 0.05430280717901518,
+      "separation_area_fraction_plus_y": 0.05430280717901518,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
@@ -196,7 +266,15 @@
       "throat_samples": 15,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5276961326599121,
+      "force_history_last_cz": -1.8674511909484863,
+      "force_history_running_mean_cd": 0.5326551795005798,
+      "force_history_running_mean_cz": -1.848877266049385,
+      "force_history_cd_drift_pct": 0.1330007273404781,
+      "force_history_cz_drift_pct": 0.14351508839731608,
+      "force_history_running_mean_drift_pct": 0.14351508839731608
     },
     {
       "case_id": "3d_gt_wing_v2_straight_track_u30",
@@ -209,36 +287,54 @@
       "full_span": false,
       "q_inf_pa": 551.25,
       "S_ref_m2": 0.3607228825,
-      "downforce_N": 104.62187457081203,
-      "drag_N": 26.387105519513874,
-      "sideforce_N": 0.3730736920745603,
-      "Fz_N": -104.62187457081203,
-      "Fx_N": 26.387105519513874,
-      "Fy_N": 0.3730736920745603,
-      "CL": 0.5261386450983859,
-      "CD": 0.1326995525845644,
-      "L_over_D": 3.964886353050043,
-      "pitching_moment_clevis_Nm": 0.5594822847650689,
+      "downforce_N": 85.62914599574053,
+      "drag_N": 25.14991972125231,
+      "sideforce_N": -0.24939642966031172,
+      "Fz_N": -85.62914599574053,
+      "Fx_N": 25.14991972125231,
+      "Fy_N": -0.24939642966031172,
+      "CL": 0.43062507759443147,
+      "CD": 0.1264778015186176,
+      "L_over_D": 3.4047482832870344,
+      "pitching_moment_clevis_Nm": 0.44799803640800606,
       "clevis_axis_xz_m": [
         0.09006000310182571,
         0.2661750018596649
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v2_straight_track_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 18.498888731048975,
-        "endplates": 0.7265724264350355,
-        "uprights_clevises": 7.161644362029861,
+        "mainplane": 19.92906418224259,
+        "endplates": 0.5828937854247354,
+        "uprights_clevises": 4.637961753584986,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 88.10180691793238,
+        "endplates": 0.06582606415573422,
+        "uprights_clevises": -2.538486986347583,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 70.10578980467797,
-        "endplates": 2.7535131729310685,
-        "uprights_clevises": 27.140697022390952,
+        "mainplane": 79.24106479513743,
+        "endplates": 2.3176765249559645,
+        "uprights_clevises": 18.44125867990661,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": 0.10330626383792431,
-        "endplates": -0.9354561223086009,
-        "uprights_clevises": 1.2052235505452364,
+        "mainplane": 0.22064875909680004,
+        "endplates": 0.04908009708910055,
+        "uprights_clevises": -0.5191252858462116,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -252,9 +348,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.174960950937,
-      "separation_area_m2": 0.009687500744000002,
-      "separation_area_fraction": 0.05536950212100916,
-      "separation_area_fraction_plus_y": 0.05536950212100916,
+      "separation_area_m2": 0.007890625606,
+      "separation_area_fraction": 0.04509935253404778,
+      "separation_area_fraction_plus_y": 0.04509935253404778,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0007031250540000001,
       "throat_separation_area_fraction": 0.0,
@@ -262,7 +358,15 @@
       "throat_samples": 18,
       "suction_fluid_samples": 4479,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.522060751914978,
+      "force_history_last_cz": -1.782145619392395,
+      "force_history_running_mean_cd": 0.5200178250670433,
+      "force_history_running_mean_cz": -1.7705298066139221,
+      "force_history_cd_drift_pct": 0.056122440134523645,
+      "force_history_cz_drift_pct": 0.09372346171734972,
+      "force_history_running_mean_drift_pct": 0.09372346171734972
     },
     {
       "case_id": "3d_gt_wing_v2_straight_track_u50",
@@ -275,36 +379,54 @@
       "full_span": false,
       "q_inf_pa": 1531.25,
       "S_ref_m2": 0.3607228825,
-      "downforce_N": 212.11485686759812,
-      "drag_N": 60.448104339925806,
-      "sideforce_N": -1.3002874653297558,
-      "Fz_N": -212.11485686759812,
-      "Fx_N": 60.448104339925806,
-      "Fy_N": -1.3002874653297558,
-      "CL": 0.3840177456954964,
-      "CD": 0.10943667550205632,
-      "L_over_D": 3.5090406752010725,
-      "pitching_moment_clevis_Nm": 0.052680644532697496,
+      "downforce_N": 237.85873887705705,
+      "drag_N": 69.86088811458976,
+      "sideforce_N": -0.69276786016753,
+      "Fz_N": -237.85873887705705,
+      "Fx_N": 69.86088811458976,
+      "Fy_N": -0.69276786016753,
+      "CL": 0.4306250775944315,
+      "CD": 0.1264778015186176,
+      "L_over_D": 3.4047482832870344,
+      "pitching_moment_clevis_Nm": 1.2444389900222395,
       "clevis_axis_xz_m": [
         0.09006000310182571,
         0.2661750018596649
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v2_straight_track_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 42.79188408615109,
-        "endplates": 1.5821045869899981,
-        "uprights_clevises": 16.074115666784714,
+        "mainplane": 55.35851161734052,
+        "endplates": 1.6191494039575982,
+        "uprights_clevises": 12.883227093291628,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 244.7272414387011,
+        "endplates": 0.18285017821037275,
+        "uprights_clevises": -7.051352739854398,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 70.79111008264849,
-        "endplates": 2.61729396523858,
-        "uprights_clevises": 26.591595952112936,
+        "mainplane": 79.2410647951374,
+        "endplates": 2.3176765249559645,
+        "uprights_clevises": 18.441258679906607,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": 0.20163923970220093,
-        "endplates": -1.612050278451374,
-        "uprights_clevises": 0.11012357341941859,
+        "mainplane": 0.6129132197133333,
+        "endplates": 0.1363336030252773,
+        "uprights_clevises": -1.4420146829061435,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -318,9 +440,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.174960950937,
-      "separation_area_m2": 0.004101562815,
-      "separation_area_fraction": 0.02344273275284662,
-      "separation_area_fraction_plus_y": 0.02344273275284662,
+      "separation_area_m2": 0.007890625606,
+      "separation_area_fraction": 0.04509935253404778,
+      "separation_area_fraction_plus_y": 0.04509935253404778,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0007031250540000001,
       "throat_separation_area_fraction": 0.0,
@@ -328,7 +450,15 @@
       "throat_samples": 18,
       "suction_fluid_samples": 4479,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.522060751914978,
+      "force_history_last_cz": -1.782145619392395,
+      "force_history_running_mean_cd": 0.5200178250670433,
+      "force_history_running_mean_cz": -1.7705298066139221,
+      "force_history_cd_drift_pct": 0.056122440134523645,
+      "force_history_cz_drift_pct": 0.09372346171734972,
+      "force_history_running_mean_drift_pct": 0.09372346171734972
     },
     {
       "case_id": "3d_gt_wing_v2_straight_track_u70",
@@ -341,36 +471,54 @@
       "full_span": false,
       "q_inf_pa": 3001.25,
       "S_ref_m2": 0.3607228825,
-      "downforce_N": 446.8952867007301,
-      "drag_N": 129.127880704966,
-      "sideforce_N": -8.12919053349535,
-      "Fz_N": -446.8952867007301,
-      "Fx_N": 129.127880704966,
-      "Fy_N": -8.12919053349535,
-      "CL": 0.41279070403390583,
-      "CD": 0.11927355327491763,
-      "L_over_D": 3.460873703346882,
-      "pitching_moment_clevis_Nm": 3.6758024850322553,
+      "downforce_N": 466.2031281990318,
+      "drag_N": 136.92734070459593,
+      "sideforce_N": -1.3578250059283619,
+      "Fz_N": -466.2031281990318,
+      "Fx_N": 136.92734070459593,
+      "Fy_N": -1.3578250059283619,
+      "CL": 0.43062507759443147,
+      "CD": 0.1264778015186176,
+      "L_over_D": 3.404748283287034,
+      "pitching_moment_clevis_Nm": 2.439100420443588,
       "clevis_axis_xz_m": [
         0.09006000310182571,
         0.2661750018596649
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v2_straight_track_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 97.61373896562336,
-        "endplates": 3.3423854216001616,
-        "uprights_clevises": 28.1717563177425,
+        "mainplane": 108.50268276998743,
+        "endplates": 3.1735328317568925,
+        "uprights_clevises": 25.251125102851592,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 479.6653932198541,
+        "endplates": 0.3583863492923316,
+        "uprights_clevises": -13.820651370114614,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 75.59462637557974,
-        "endplates": 2.5884304794228843,
-        "uprights_clevises": 21.816943144997396,
+        "mainplane": 79.2410647951374,
+        "endplates": 2.317676524955964,
+        "uprights_clevises": 18.441258679906607,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": 0.4546596442472232,
-        "endplates": -6.003079473699078,
-        "uprights_clevises": -2.580770704043497,
+        "mainplane": 1.201309910638133,
+        "endplates": 0.26721386192954455,
+        "uprights_clevises": -2.8263487784960404,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -384,9 +532,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.174960950937,
-      "separation_area_m2": 0.004726562863000001,
-      "separation_area_fraction": 0.02701495869613753,
-      "separation_area_fraction_plus_y": 0.02701495869613753,
+      "separation_area_m2": 0.007890625606,
+      "separation_area_fraction": 0.04509935253404778,
+      "separation_area_fraction_plus_y": 0.04509935253404778,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0007031250540000001,
       "throat_separation_area_fraction": 0.0,
@@ -394,7 +542,15 @@
       "throat_samples": 18,
       "suction_fluid_samples": 4479,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.522060751914978,
+      "force_history_last_cz": -1.782145619392395,
+      "force_history_running_mean_cd": 0.5200178250670433,
+      "force_history_running_mean_cz": -1.7705298066139221,
+      "force_history_cd_drift_pct": 0.056122440134523645,
+      "force_history_cz_drift_pct": 0.09372346171734972,
+      "force_history_running_mean_drift_pct": 0.09372346171734972
     },
     {
       "case_id": "3d_gt_wing_v3_wide_stance_u30",
@@ -407,36 +563,54 @@
       "full_span": false,
       "q_inf_pa": 551.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 98.2456011285796,
-      "drag_N": 25.985493693719185,
-      "sideforce_N": -0.7953045436297939,
-      "Fz_N": -98.2456011285796,
-      "Fx_N": 25.985493693719185,
-      "Fy_N": -0.7953045436297939,
-      "CL": 0.513798492809582,
-      "CD": 0.13589725485288853,
-      "L_over_D": 3.780786399002533,
-      "pitching_moment_clevis_Nm": -0.7059020300913228,
+      "downforce_N": 87.8408712767449,
+      "drag_N": 25.311116806748736,
+      "sideforce_N": -0.4694804073914418,
+      "Fz_N": -87.8408712767449,
+      "Fx_N": 25.311116806748736,
+      "Fy_N": -0.4694804073914418,
+      "CL": 0.4593845093380269,
+      "CD": 0.1323704422105845,
+      "L_over_D": 3.470446284429606,
+      "pitching_moment_clevis_Nm": -0.4052336491374209,
       "clevis_axis_xz_m": [
         0.10461500287055969,
         0.26567500829696655
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v3_wide_stance_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 18.57260635260754,
-        "endplates": 0.7749057583549452,
-        "uprights_clevises": 6.637981582756702,
+        "mainplane": 20.26329498430679,
+        "endplates": 0.4903066729754715,
+        "uprights_clevises": 4.5575151494664725,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 90.02713984268624,
+        "endplates": 0.02347932384549717,
+        "uprights_clevises": -2.2097478897868377,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 71.47297862228658,
-        "endplates": 2.9820705640171985,
-        "uprights_clevises": 25.544950813696236,
+        "mainplane": 80.05689807770142,
+        "endplates": 1.9371198699724714,
+        "uprights_clevises": 18.0059820523261,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -0.5194514925635105,
-        "endplates": 0.15536142494506677,
-        "uprights_clevises": -0.4312144760113502,
+        "mainplane": -0.2728200262665022,
+        "endplates": -0.2748411702633218,
+        "uprights_clevises": 0.07818078913838193,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -450,9 +624,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.0070312505400000015,
-      "separation_area_fraction": 0.04141739530602854,
-      "separation_area_fraction_plus_y": 0.04141739530602854,
+      "separation_area_m2": 0.0076953130910000014,
+      "separation_area_fraction": 0.045329038196042344,
+      "separation_area_fraction_plus_y": 0.045329038196042344,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.00035156252700000004,
       "throat_separation_area_fraction": 0.0,
@@ -460,7 +634,15 @@
       "throat_samples": 9,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.543495774269104,
+      "force_history_last_cz": -1.9141597747802734,
+      "force_history_running_mean_cd": 0.5347797870635986,
+      "force_history_running_mean_cz": -1.8559245467185974,
+      "force_history_cd_drift_pct": 0.2328324778680971,
+      "force_history_cz_drift_pct": 0.4482573555716085,
+      "force_history_running_mean_drift_pct": 0.4482573555716085
     },
     {
       "case_id": "3d_gt_wing_v3_wide_stance_u50",
@@ -473,36 +655,54 @@
       "full_span": false,
       "q_inf_pa": 1531.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 216.25301280687768,
-      "drag_N": 64.39562014990818,
-      "sideforce_N": -3.678469696967942,
-      "Fz_N": -216.25301280687768,
-      "Fx_N": 64.39562014990818,
-      "Fy_N": -3.678469696967942,
-      "CL": 0.4071405689106001,
-      "CD": 0.12123793829683321,
-      "L_over_D": 3.358194428494622,
-      "pitching_moment_clevis_Nm": -1.6998812861858852,
+      "downforce_N": 244.00242021318027,
+      "drag_N": 70.30865779652426,
+      "sideforce_N": -1.3041122427540053,
+      "Fz_N": -244.00242021318027,
+      "Fx_N": 70.30865779652426,
+      "Fy_N": -1.3041122427540053,
+      "CL": 0.45938450933802677,
+      "CD": 0.13237044221058447,
+      "L_over_D": 3.470446284429606,
+      "pitching_moment_clevis_Nm": -1.1256490253817235,
       "clevis_axis_xz_m": [
         0.10461500287055969,
         0.26567500829696655
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v3_wide_stance_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 47.659958288504704,
-        "endplates": 1.8451158127424812,
-        "uprights_clevises": 14.890546048660987,
+        "mainplane": 56.286930511963305,
+        "endplates": 1.3619629804874207,
+        "uprights_clevises": 12.659764304073535,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 250.07538845190624,
+        "endplates": 0.06522034401526966,
+        "uprights_clevises": -6.138188582741216,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 74.01117991806879,
-        "endplates": 2.865281533817346,
-        "uprights_clevises": 23.12353854811385,
+        "mainplane": 80.05689807770143,
+        "endplates": 1.9371198699724717,
+        "uprights_clevises": 18.005982052326104,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -1.4283407805439754,
-        "endplates": -3.4327135160944553,
-        "uprights_clevises": 1.1825845996704882,
+        "mainplane": -0.7578334062958396,
+        "endplates": -0.7634476951758931,
+        "uprights_clevises": 0.21716885871772798,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -516,9 +716,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.004101562815,
-      "separation_area_fraction": 0.024160147261849976,
-      "separation_area_fraction_plus_y": 0.024160147261849976,
+      "separation_area_m2": 0.0076953130910000014,
+      "separation_area_fraction": 0.045329038196042344,
+      "separation_area_fraction_plus_y": 0.045329038196042344,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.00035156252700000004,
       "throat_separation_area_fraction": 0.0,
@@ -526,7 +726,15 @@
       "throat_samples": 9,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.543495774269104,
+      "force_history_last_cz": -1.9141597747802734,
+      "force_history_running_mean_cd": 0.5347797870635986,
+      "force_history_running_mean_cz": -1.8559245467185974,
+      "force_history_cd_drift_pct": 0.2328324778680971,
+      "force_history_cz_drift_pct": 0.4482573555716085,
+      "force_history_running_mean_drift_pct": 0.4482573555716085
     },
     {
       "case_id": "3d_gt_wing_v3_wide_stance_u70",
@@ -539,36 +747,54 @@
       "full_span": false,
       "q_inf_pa": 3001.25,
       "S_ref_m2": 0.34687395,
-      "downforce_N": 423.5621020736314,
-      "drag_N": 123.73315987074783,
-      "sideforce_N": -7.506083549662367,
-      "Fz_N": -423.5621020736314,
-      "Fx_N": 123.73315987074783,
-      "Fy_N": -7.506083549662367,
-      "CL": 0.4068583524062025,
-      "CD": 0.11885357381259373,
-      "L_over_D": 3.423189891182656,
-      "pitching_moment_clevis_Nm": -0.9473496905445788,
+      "downforce_N": 478.2447436178333,
+      "drag_N": 137.80496928118757,
+      "sideforce_N": -2.5560599957978543,
+      "Fz_N": -478.2447436178333,
+      "Fx_N": 137.80496928118757,
+      "Fy_N": -2.5560599957978543,
+      "CL": 0.45938450933802677,
+      "CD": 0.1323704422105845,
+      "L_over_D": 3.4704462844296056,
+      "pitching_moment_clevis_Nm": -2.206272089748178,
       "clevis_axis_xz_m": [
         0.10461500287055969,
         0.26567500829696655
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v3_wide_stance_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 94.09417372425739,
-        "endplates": 3.5281634774736768,
-        "uprights_clevises": 26.11082266901674,
+        "mainplane": 110.32238380344808,
+        "endplates": 2.6694474417553447,
+        "uprights_clevises": 24.813138035984128,
         "gurney": 0.0
       },
+      "component_downforce_N": {
+        "mainplane": 490.1477613657362,
+        "endplates": 0.12783187426992892,
+        "uprights_clevises": -12.030849622172784,
+        "gurney": -0.0
+      },
       "component_drag_pct": {
-        "mainplane": 76.04604442539781,
-        "endplates": 2.851429221689005,
-        "uprights_clevises": 21.10252635291317,
+        "mainplane": 80.05689807770142,
+        "endplates": 1.9371198699724714,
+        "uprights_clevises": 18.0059820523261,
         "gurney": 0.0
       },
       "component_sideforce_N": {
-        "mainplane": -2.326434286949603,
-        "endplates": -2.7143253910972467,
-        "uprights_clevises": -2.4653238716155172,
+        "mainplane": -1.4853534763398448,
+        "endplates": -1.496357482544754,
+        "uprights_clevises": 0.42565096308674755,
         "gurney": 0.0
       },
       "component_area_m2": {
@@ -582,9 +808,9 @@
         "gurney": 0.0
       },
       "suction_area_m2": 0.16976563803800002,
-      "separation_area_m2": 0.003710937785000001,
-      "separation_area_fraction": 0.021859180855959507,
-      "separation_area_fraction_plus_y": 0.021859180855959507,
+      "separation_area_m2": 0.0076953130910000014,
+      "separation_area_fraction": 0.045329038196042344,
+      "separation_area_fraction_plus_y": 0.045329038196042344,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.00035156252700000004,
       "throat_separation_area_fraction": 0.0,
@@ -592,7 +818,15 @@
       "throat_samples": 9,
       "suction_fluid_samples": 4346,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.543495774269104,
+      "force_history_last_cz": -1.9141597747802734,
+      "force_history_running_mean_cd": 0.5347797870635986,
+      "force_history_running_mean_cz": -1.8559245467185974,
+      "force_history_cd_drift_pct": 0.2328324778680971,
+      "force_history_cz_drift_pct": 0.4482573555716085,
+      "force_history_running_mean_drift_pct": 0.4482573555716085
     },
     {
       "case_id": "3d_gt_wing_v4_high_load_gurney_u30",
@@ -605,37 +839,55 @@
       "full_span": false,
       "q_inf_pa": 551.25,
       "S_ref_m2": 0.34354,
-      "downforce_N": 145.41411375353871,
-      "drag_N": 46.6653253459791,
-      "sideforce_N": 1.4066554100768307,
-      "Fz_N": -145.41411375353871,
-      "Fx_N": 46.6653253459791,
-      "Fy_N": 1.4066554100768307,
-      "CL": 0.7678575290115373,
-      "CD": 0.246415705365539,
-      "L_over_D": 3.1161062882435955,
-      "pitching_moment_clevis_Nm": 0.4161900751647347,
+      "downforce_N": 113.44118404059556,
+      "drag_N": 34.770073114135684,
+      "sideforce_N": 0.6018967203015184,
+      "Fz_N": -113.44118404059556,
+      "Fx_N": 34.770073114135684,
+      "Fy_N": 0.6018967203015184,
+      "CL": 0.5990248471561102,
+      "CD": 0.18360296491041947,
+      "L_over_D": 3.2626098791398954,
+      "pitching_moment_clevis_Nm": -0.2593524718312088,
       "clevis_axis_xz_m": [
         0.09319499880075455,
         0.2712000012397766
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v4_high_load_gurney_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 36.78209476528428,
-        "endplates": 0.8303493622662852,
-        "uprights_clevises": 7.788959470941189,
-        "gurney": 1.263921747487347
+        "mainplane": 27.576537858058888,
+        "endplates": 0.550653960828844,
+        "uprights_clevises": 5.146833340430091,
+        "gurney": 1.4960479548178611
+      },
+      "component_downforce_N": {
+        "mainplane": 115.08359521474358,
+        "endplates": 0.1612992593799697,
+        "uprights_clevises": -1.8037104335279832,
+        "gurney": -1.3942608913936816
       },
       "component_drag_pct": {
-        "mainplane": 78.82104001757183,
-        "endplates": 1.7793712057293776,
-        "uprights_clevises": 16.691107183317477,
-        "gurney": 2.7084815933813102
+        "mainplane": 79.31112991202689,
+        "endplates": 1.5837008999701443,
+        "uprights_clevises": 14.802480637688564,
+        "gurney": 4.302688550314398
       },
       "component_sideforce_N": {
-        "mainplane": -0.7564921976176978,
-        "endplates": 1.9380424241794465,
-        "uprights_clevises": 0.2686917041197536,
-        "gurney": -0.043586520604671095
+        "mainplane": -0.4358517533734082,
+        "endplates": -1.0896917261655839,
+        "uprights_clevises": 2.261200753017617,
+        "gurney": -0.13376055317710658
       },
       "component_area_m2": {
         "wing_main": 0.8595313160120002,
@@ -648,17 +900,25 @@
         "gurney": 0.018906251452000002
       },
       "suction_area_m2": 0.16699220032500003,
-      "separation_area_m2": 0.010976563343000002,
-      "separation_area_fraction": 0.06573099415204678,
-      "separation_area_fraction_plus_y": 0.06573099415204678,
+      "separation_area_m2": 0.008554688157000001,
+      "separation_area_fraction": 0.051228070175438595,
+      "separation_area_fraction_plus_y": 0.051228070175438595,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
-      "throat_max_reverse_frac": 0.0,
+      "throat_max_reverse_frac": 0.016710455141340695,
       "throat_samples": 15,
       "suction_fluid_samples": 4275,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5832327008247375,
+      "force_history_last_cz": -1.8889286518096924,
+      "force_history_running_mean_cd": 0.5967180654406548,
+      "force_history_running_mean_cz": -1.9468582570552826,
+      "force_history_cd_drift_pct": 0.32284604254340105,
+      "force_history_cz_drift_pct": 0.42507757625583414,
+      "force_history_running_mean_drift_pct": 0.42507757625583414
     },
     {
       "case_id": "3d_gt_wing_v4_high_load_gurney_u50",
@@ -671,37 +931,55 @@
       "full_span": false,
       "q_inf_pa": 1531.25,
       "S_ref_m2": 0.34354,
-      "downforce_N": 325.81591439359556,
-      "drag_N": 101.45012736497226,
-      "sideforce_N": -3.409364520630679,
-      "Fz_N": -325.81591439359556,
-      "Fx_N": 101.45012736497226,
-      "Fy_N": -3.409364520630679,
-      "CL": 0.6193681667699367,
-      "CD": 0.19285423648371236,
-      "L_over_D": 3.2115870413987295,
-      "pitching_moment_clevis_Nm": -0.47266493916345986,
+      "downforce_N": 315.1144001127655,
+      "drag_N": 96.58353642815467,
+      "sideforce_N": 1.6719353341708838,
+      "Fz_N": -315.1144001127655,
+      "Fx_N": 96.58353642815467,
+      "Fy_N": 1.6719353341708838,
+      "CL": 0.5990248471561104,
+      "CD": 0.18360296491041947,
+      "L_over_D": 3.2626098791398963,
+      "pitching_moment_clevis_Nm": -0.7204235328644666,
       "clevis_axis_xz_m": [
         0.09319499880075455,
         0.2712000012397766
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v4_high_load_gurney_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 78.45100673391386,
-        "endplates": 2.0495552044346366,
-        "uprights_clevises": 17.446078667368017,
-        "gurney": 3.5034867592557513
+        "mainplane": 76.60149405016358,
+        "endplates": 1.5295943356356778,
+        "uprights_clevises": 14.296759278972475,
+        "gurney": 4.155688763382948
+      },
+      "component_downforce_N": {
+        "mainplane": 319.6766533742877,
+        "endplates": 0.44805349827769336,
+        "uprights_clevises": -5.010306759799953,
+        "gurney": -3.872946920538004
       },
       "component_drag_pct": {
-        "mainplane": 77.32962862794855,
-        "endplates": 2.0202588776071733,
-        "uprights_clevises": 17.196704548831974,
-        "gurney": 3.4534079456123012
+        "mainplane": 79.3111299120269,
+        "endplates": 1.5837008999701445,
+        "uprights_clevises": 14.802480637688562,
+        "gurney": 4.302688550314399
       },
       "component_sideforce_N": {
-        "mainplane": -1.783134803145182,
-        "endplates": 1.1504849561946413,
-        "uprights_clevises": -2.655235108491133,
-        "gurney": -0.12147956518900487
+        "mainplane": -1.2106993149261338,
+        "endplates": -3.0269214615710665,
+        "uprights_clevises": 6.281113202826713,
+        "gurney": -0.3715570921586293
       },
       "component_area_m2": {
         "wing_main": 0.8595313160120002,
@@ -714,17 +992,25 @@
         "gurney": 0.018906251452000002
       },
       "suction_area_m2": 0.16699220032500003,
-      "separation_area_m2": 0.0053125004080000005,
-      "separation_area_fraction": 0.03181286549707602,
-      "separation_area_fraction_plus_y": 0.03181286549707602,
+      "separation_area_m2": 0.008554688157000001,
+      "separation_area_fraction": 0.051228070175438595,
+      "separation_area_fraction_plus_y": 0.051228070175438595,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
-      "throat_max_reverse_frac": 0.0,
+      "throat_max_reverse_frac": 0.016710455141340695,
       "throat_samples": 15,
       "suction_fluid_samples": 4275,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5832327008247375,
+      "force_history_last_cz": -1.8889286518096924,
+      "force_history_running_mean_cd": 0.5967180654406548,
+      "force_history_running_mean_cz": -1.9468582570552826,
+      "force_history_cd_drift_pct": 0.32284604254340105,
+      "force_history_cz_drift_pct": 0.42507757625583414,
+      "force_history_running_mean_drift_pct": 0.42507757625583414
     },
     {
       "case_id": "3d_gt_wing_v4_high_load_gurney_u70",
@@ -737,37 +1023,55 @@
       "full_span": false,
       "q_inf_pa": 3001.25,
       "S_ref_m2": 0.34354,
-      "downforce_N": 775.8405519878579,
-      "drag_N": 231.62200414305988,
-      "sideforce_N": -29.352800947499844,
-      "Fz_N": -775.8405519878579,
-      "Fx_N": 231.62200414305988,
-      "Fy_N": -29.352800947499844,
-      "CL": 0.7524765866465208,
-      "CD": 0.22464684866398127,
-      "L_over_D": 3.349597784797099,
-      "pitching_moment_clevis_Nm": 9.503214286156352,
+      "downforce_N": 617.6242242210203,
+      "drag_N": 189.30373139918322,
+      "sideforce_N": 3.2769932549749283,
+      "Fz_N": -617.6242242210203,
+      "Fx_N": 189.30373139918322,
+      "Fy_N": 3.2769932549749283,
+      "CL": 0.5990248471561103,
+      "CD": 0.18360296491041952,
+      "L_over_D": 3.262609879139895,
+      "pitching_moment_clevis_Nm": -1.4120301244143576,
       "clevis_axis_xz_m": [
         0.09319499880075455,
         0.2712000012397766
       ],
+      "surface_source": "surface_cp_avg.json",
+      "snapshot_source": "snapshot_avg_3d.bin",
+      "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v4_high_load_gurney_protocolA",
+      "grid": {
+        "nx": 352,
+        "ny": 176,
+        "nz": 144,
+        "lx": 2.2,
+        "ly": 1.1,
+        "lz": 0.9
+      },
+      "u_inflow_lat": 0.12,
       "component_drag_N": {
-        "mainplane": 190.261449711547,
-        "endplates": 3.898938964879857,
-        "uprights_clevises": 29.012446030786066,
-        "gurney": 8.44916943584693
+        "mainplane": 150.13892833832065,
+        "endplates": 2.9980048978459286,
+        "uprights_clevises": 28.021648186786052,
+        "gurney": 8.145149976230575
+      },
+      "component_downforce_N": {
+        "mainplane": 626.5662406136038,
+        "endplates": 0.8781848566242791,
+        "uprights_clevises": -9.820201249207907,
+        "gurney": -7.590975964254488
       },
       "component_drag_pct": {
-        "mainplane": 82.14308066950029,
-        "endplates": 1.683319760272734,
-        "uprights_clevises": 12.525772815982851,
-        "gurney": 3.6478267542441056
+        "mainplane": 79.3111299120269,
+        "endplates": 1.5837008999701438,
+        "uprights_clevises": 14.802480637688557,
+        "gurney": 4.302688550314397
       },
       "component_sideforce_N": {
-        "mainplane": -5.392453066909447,
-        "endplates": -15.36640658234304,
-        "uprights_clevises": -8.061861854578286,
-        "gurney": -0.5320794436690692
+        "mainplane": -2.372970657255223,
+        "endplates": -5.93276606467929,
+        "uprights_clevises": 12.310981877540359,
+        "gurney": -0.7282519006309136
       },
       "component_area_m2": {
         "wing_main": 0.8595313160120002,
@@ -780,17 +1084,25 @@
         "gurney": 0.018906251452000002
       },
       "suction_area_m2": 0.16699220032500003,
-      "separation_area_m2": 0.005781250444000001,
-      "separation_area_fraction": 0.03461988304093567,
-      "separation_area_fraction_plus_y": 0.03461988304093567,
+      "separation_area_m2": 0.008554688157000001,
+      "separation_area_fraction": 0.051228070175438595,
+      "separation_area_fraction_plus_y": 0.051228070175438595,
       "separation_area_fraction_minus_y": 0.0,
       "throat_area_m2": 0.0005859375450000001,
       "throat_separation_area_fraction": 0.0,
-      "throat_max_reverse_frac": 0.0,
+      "throat_max_reverse_frac": 0.016710455141340695,
       "throat_samples": 15,
       "suction_fluid_samples": 4275,
       "yaw_metrics": {},
-      "steps": 5000
+      "steps": 5200,
+      "force_history_samples": 8,
+      "force_history_last_cd": 0.5832327008247375,
+      "force_history_last_cz": -1.8889286518096924,
+      "force_history_running_mean_cd": 0.5967180654406548,
+      "force_history_running_mean_cz": -1.9468582570552826,
+      "force_history_cd_drift_pct": 0.32284604254340105,
+      "force_history_cz_drift_pct": 0.42507757625583414,
+      "force_history_running_mean_drift_pct": 0.42507757625583414
     }
   ],
   "yaw_case": {
@@ -804,37 +1116,55 @@
     "full_span": true,
     "q_inf_pa": 1531.25,
     "S_ref_m2": 0.34354,
-    "downforce_N": 354.7032372284604,
-    "drag_N": 117.00979090901049,
-    "sideforce_N": 5.4814464704941175,
-    "Fz_N": -354.7032372284604,
-    "Fx_N": 117.00979090901049,
-    "Fy_N": 5.4814464704941175,
-    "CL": 0.6742822682508963,
-    "CD": 0.2224327802536339,
-    "L_over_D": 3.031397923822339,
-    "pitching_moment_clevis_Nm": 1.9616123534982859,
+    "downforce_N": 328.49115562130567,
+    "drag_N": 104.9493856576624,
+    "sideforce_N": 12.16326544357387,
+    "Fz_N": -328.49115562130567,
+    "Fx_N": 104.9493856576624,
+    "Fy_N": 12.16326544357387,
+    "CL": 0.6244537355886302,
+    "CD": 0.19950624179730114,
+    "L_over_D": 3.129995983900477,
+    "pitching_moment_clevis_Nm": 0.3951182844269159,
     "clevis_axis_xz_m": [
       0.09319499880075455,
       0.2712000012397766
     ],
+    "surface_source": "surface_cp_avg.json",
+    "snapshot_source": "snapshot_avg_3d.bin",
+    "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v4_high_load_gurney_yaw5_protocolA",
+    "grid": {
+      "nx": 352,
+      "ny": 352,
+      "nz": 144,
+      "lx": 2.2,
+      "ly": 2.2,
+      "lz": 0.9
+    },
+    "u_inflow_lat": 0.12,
     "component_drag_N": {
-      "mainplane": 86.69436210985093,
-      "endplates": 4.061561460004556,
-      "uprights_clevises": 18.948016404646026,
-      "gurney": 7.305850934508987
+      "mainplane": 77.80248287215053,
+      "endplates": 3.185736341888898,
+      "uprights_clevises": 15.756952446818792,
+      "gurney": 8.20421399680417
+    },
+    "component_downforce_N": {
+      "mainplane": 332.5836402624735,
+      "endplates": 0.326616953016431,
+      "uprights_clevises": -4.4191015941843155,
+      "gurney": -4.500266878881945
     },
     "component_drag_pct": {
-      "mainplane": 74.0915451915186,
-      "endplates": 3.4711295768085937,
-      "uprights_clevises": 16.193530692983153,
-      "gurney": 6.24379453868966
+      "mainplane": 74.13333807015967,
+      "endplates": 3.03549784681975,
+      "uprights_clevises": 15.013858678712873,
+      "gurney": 7.817305404307696
     },
     "component_sideforce_N": {
-      "mainplane": -7.933296544221135,
-      "endplates": 1.9812620483107852,
-      "uprights_clevises": 11.785502399469985,
-      "gurney": -0.35202143306551736
+      "mainplane": -5.68888867498478,
+      "endplates": 3.9876758434623913,
+      "uprights_clevises": 13.859907470765728,
+      "gurney": 0.004570804330529865
     },
     "component_area_m2": {
       "wing_main": 0.8649610039290002,
@@ -847,10 +1177,10 @@
       "gurney": 0.033515627574000006
     },
     "suction_area_m2": 0.33398440065000007,
-    "separation_area_m2": 0.00742187557,
-    "separation_area_fraction": 0.022222222222222216,
-    "separation_area_fraction_plus_y": 0.019883040935672513,
-    "separation_area_fraction_minus_y": 0.024561403508771926,
+    "separation_area_m2": 0.012695313475000001,
+    "separation_area_fraction": 0.038011695906432746,
+    "separation_area_fraction_plus_y": 0.04584795321637426,
+    "separation_area_fraction_minus_y": 0.03017543859649122,
     "throat_area_m2": 0.0010156250780000002,
     "throat_separation_area_fraction": 0.0,
     "throat_max_reverse_frac": 0.0,
@@ -858,20 +1188,28 @@
     "suction_fluid_samples": 8550,
     "yaw_metrics": {
       "plus_y": {
-        "mean_cp": -0.5545099973356724,
-        "min_cp": -1.3841194,
+        "mean_cp": -0.6251141970701753,
+        "min_cp": -1.4987814,
         "area_m2": 0.16699220032500003,
-        "downforce_N": 141.79198072835618
+        "downforce_N": 159.84595518543966
       },
       "minus_y": {
-        "mean_cp": -0.5921083104943858,
-        "min_cp": -1.3731867,
+        "mean_cp": -0.6490936226071813,
+        "min_cp": -1.586396,
         "area_m2": 0.16699220032500003,
-        "downforce_N": 151.40612532526922
+        "downforce_N": 165.97765751715065
       },
-      "yaw_moment_z_Nm": -0.3181937201803644
+      "yaw_moment_z_Nm": -0.05311679056707003
     },
-    "steps": 5000
+    "steps": 5200,
+    "force_history_samples": 8,
+    "force_history_last_cd": 0.5917142033576965,
+    "force_history_last_cz": -1.8438249826431274,
+    "force_history_running_mean_cd": 0.5903709307312965,
+    "force_history_running_mean_cz": -1.8478586375713348,
+    "force_history_cd_drift_pct": 0.032504325585266,
+    "force_history_cz_drift_pct": 0.031184009782947154,
+    "force_history_running_mean_drift_pct": 0.032504325585266
   },
   "missing": []
 }

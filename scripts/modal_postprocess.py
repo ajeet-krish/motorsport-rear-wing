@@ -180,6 +180,12 @@ def main():
             CR_ROOT / "output/gt_wing_study/modal_v3/modal_summary.json",
             CR_ROOT / "output/gt_wing_study/modal_v3/modal_mode_shapes.bin",
         ),
+        (
+            "v1_swept_baseline_hollow",
+            CR_ROOT / "cad/gt_wing_v1_swept_baseline_full.msh",
+            CR_ROOT / "output/gt_wing_study/modal_v1_hollow/modal_summary.json",
+            CR_ROOT / "output/gt_wing_study/modal_v1_hollow/modal_mode_shapes.bin",
+        ),
     ]
     for tag, msh, summ, binp in configs:
         if not (summ.exists() and binp.exists()):

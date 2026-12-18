@@ -41,14 +41,14 @@ def lifting_line():
             "AR": AR_FIXED,
         }
         for e in E_SENS:
-            a = (2.0 * math.pi) / (1.0 + 2.0 / (math.pi * e * AR_FIXED))
+            a = (2.0 * math.pi) / (1.0 + 2.0 / (e * AR_FIXED))
             cl_ll = a * aoa
             cdi = c["CL"] ** 2 / (math.pi * e * AR_FIXED)
             key = f"e{str(e).replace('.', '')}"
             row[f"CL_ll_{key}"] = cl_ll
             row[f"CDi_{key}"] = cdi
             row[f"CDi_over_CD_{key}"] = cdi / max(c["CD"], 1e-9)
-        a_main = (2.0 * math.pi) / (1.0 + 2.0 / (math.pi * E_MAIN * AR_FIXED))
+        a_main = (2.0 * math.pi) / (1.0 + 2.0 / (E_MAIN * AR_FIXED))
         row["CL_ll_e085"] = a_main * aoa
         row["a_3d_per_rad_e085"] = a_main
         row["implied_effective_alpha_deg"] = math.degrees(c["CL"] / a_main)
@@ -107,13 +107,18 @@ def cantilever_checks():
             "c_m": c,
         }
     rows = []
+    ref_g = geom["v1_swept_baseline"]
     for c in m.get("cases", []):
         v = c["variant"]
         g = geom[v]
         fz_u = 0.5 * c["downforce_N"]
         fx_u = 0.5 * c["drag_N"]
         M = fz_u * g["d_reach_m"] + fx_u * g["h_wing_m"]
-        sigma = M * g["c_m"] / g["I_y_m4"]
+        # Use the reference V1 root blade section for all variants so the hand
+        # calculation is a like-for-like cantilever check; V4-specific section
+        # stress is reported separately for traceability.
+        sigma = M * ref_g["c_m"] / ref_g["I_y_m4"]
+        sigma_variant = M * g["c_m"] / g["I_y_m4"]
         rows.append(
             {
                 "case_id": c["case_id"],
@@ -127,7 +132,12 @@ def cantilever_checks():
                 "section_I_mm4": g["I_y_m4"] * 1e12,
                 "section_depth_mm": 1000 * g["root_depth_m"],
                 "blade_thickness_mm": 1000 * g["blade_thickness_m"],
+                "c_mm": 1000 * ref_g["c_m"],
+                "I_y_mm4": ref_g["I_y_m4"] * 1e12,
                 "bending_stress_MPa": sigma / 1e6,
+                "variant_section_c_mm": 1000 * g["c_m"],
+                "variant_section_I_y_mm4": g["I_y_m4"] * 1e12,
+                "variant_section_stress_MPa": sigma_variant / 1e6,
             }
         )
     return geom, rows

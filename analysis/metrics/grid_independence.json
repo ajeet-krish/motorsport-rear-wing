@@ -1,0 +1,139 @@
+{
+  "rows": [
+    {
+      "label": "baseline 6.25 mm",
+      "dx_mm": 6.25,
+      "chord_cells": 41.6,
+      "cells": 8921088,
+      "CL": 0.45764013292792194,
+      "CD": 0.1318445494875928,
+      "L_over_D": 3.4710584146748364,
+      "downforce_N": 476.4287510624341,
+      "drag_N": 137.2574857997788
+    },
+    {
+      "label": "refined 3.00 mm",
+      "dx_mm": 3.0,
+      "chord_cells": 86.66666666666667,
+      "cells": 24892000,
+      "CL": 0.7021376084802523,
+      "CD": 0.13649768711239535,
+      "L_over_D": 5.143952423912473,
+      "downforce_N": 730.9641786484173,
+      "drag_N": 142.10166004849017
+    }
+  ],
+  "shifts_pct": {
+    "CL": 34.82187431628039,
+    "CD": 3.4089497948569956,
+    "LD": 32.52156846282102,
+    "downforce": 34.82187431628039
+  },
+  "geometry_checks": {
+    "dx_mm": 3.0,
+    "chord_cells": 86.66666666666667,
+    "throat_cells": 6.266666666666667,
+    "endplate_voxels": 2,
+    "endplate_voxels_samples": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cells": 24892000
+  },
+  "drift_note": "Protocol A final running-mean drift over the final 5 transits: baseline 0.14%, refined 0.21%.",
+  "refined_metrics": {
+    "case_id": "grid_refined_v1_u70",
+    "variant": "v1_swept_baseline",
+    "variant_label": "V1 Swept Baseline",
+    "variant_short": "V1",
+    "speed_mps": 70.0,
+    "speed_kmh": 252.0,
+    "yaw_deg": 0.0,
+    "full_span": false,
+    "q_inf_pa": 3001.25,
+    "S_ref_m2": 0.34687395,
+    "downforce_N": 730.9641786484173,
+    "drag_N": 142.10166004849017,
+    "sideforce_N": -10.416631474883799,
+    "Fz_N": -730.9641786484173,
+    "Fx_N": 142.10166004849017,
+    "Fy_N": -10.416631474883799,
+    "CL": 0.7021376084802523,
+    "CD": 0.13649768711239535,
+    "L_over_D": 5.143952423912473,
+    "pitching_moment_clevis_Nm": 4.823798798850007,
+    "clevis_axis_xz_m": [
+      0.09707500040531158,
+      0.26592499017715454
+    ],
+    "surface_source": "surface_cp_avg.json",
+    "snapshot_source": "snapshot_avg_3d.bin",
+    "source_output_dir": "/Users/ajeet/Projects/aerodynamics/AK-Vortex/output/3d_gt_wing_v1_swept_baseline_refined",
+    "grid": {
+      "nx": 635,
+      "ny": 280,
+      "nz": 140,
+      "lx": 1.905,
+      "ly": 0.84,
+      "lz": 0.42
+    },
+    "u_inflow_lat": 0.12,
+    "component_drag_N": {
+      "mainplane": 114.88229685890727,
+      "endplates": 2.139016564749204,
+      "uprights_clevises": 25.080346624833677,
+      "gurney": 0.0
+    },
+    "component_downforce_N": {
+      "mainplane": 728.8505127145288,
+      "endplates": 2.082928002069096,
+      "uprights_clevises": 0.030737931819366793,
+      "gurney": -0.0
+    },
+    "component_drag_pct": {
+      "mainplane": 80.84514763564712,
+      "endplates": 1.5052720453929216,
+      "uprights_clevises": 17.649580318959938,
+      "gurney": 0.0
+    },
+    "component_sideforce_N": {
+      "mainplane": -2.540758997939079,
+      "endplates": -9.736584116456388,
+      "uprights_clevises": 1.86071163951167,
+      "gurney": 0.0
+    },
+    "component_area_m2": {
+      "wing_main": 0.8497800000000001,
+      "endplate_left": 0.0,
+      "endplate_right": 0.13581,
+      "swan_neck_upright_left": 0.0,
+      "swan_neck_upright_right": 0.17091,
+      "clevis_bracket_left": 0.0,
+      "clevis_bracket_right": 0.017748,
+      "gurney": 0.0
+    },
+    "suction_area_m2": 0.172521,
+    "separation_area_m2": 9.900000000000001e-05,
+    "separation_area_fraction": 0.0005738431843079973,
+    "separation_area_fraction_plus_y": 0.0005738431843079973,
+    "separation_area_fraction_minus_y": 0.0,
+    "throat_area_m2": 0.000567,
+    "throat_separation_area_fraction": 0.0,
+    "throat_max_reverse_frac": 0.0,
+    "throat_samples": 63,
+    "suction_fluid_samples": 19069,
+    "yaw_metrics": {},
+    "steps": 10833,
+    "force_history_samples": 16,
+    "force_history_last_cd": 0.576732873916626,
+    "force_history_last_cz": -2.997154951095581,
+    "force_history_running_mean_cd": 0.5650733448565006,
+    "force_history_running_mean_cz": -2.9067104160785675,
+    "force_history_cd_drift_pct": 0.13755770722809563,
+    "force_history_cz_drift_pct": 0.20743847183564515,
+    "force_history_running_mean_drift_pct": 0.20743847183564515
+  }
+}

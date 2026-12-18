@@ -76,6 +76,8 @@ def main():
                     "mapped_half_aero_fz_N": s["mapped_half_aero_fz_N"],
                     "mapped_half_aero_fx_N": s["mapped_half_aero_fx_N"],
                     "one_way_fsi_valid": s["one_way_fsi_valid"],
+                    "equilibrium_force_relative_residual": s.get("equilibrium_force_relative_residual"),
+                    "equilibrium_moment_relative_residual": s.get("equilibrium_moment_relative_residual"),
                     "msh_nodes": s["nodes"],
                     "msh_tet10": s["tet10_elements"],
                     "fsi_downforce_map_err_pct": s.get("fsi_audit", {}).get(

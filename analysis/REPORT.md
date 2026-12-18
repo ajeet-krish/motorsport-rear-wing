@@ -1,16 +1,18 @@
 # GT Swan-Neck Rear Wing: External Aerodynamics CFD, One-Way Aero-Structural FSI, and Modal FEA
 
-Rev B geometry release: four swan-neck rear wing variants V1 to V4, analysed with AK-Vortex 3D LBM-LES and CrucibleFEA Tet10 finite elements. All values in SI units unless noted.
+Rev B geometry release: four swan-neck rear wing variants V1 to V4, analysed with AK-Vortex 3D LBM-LES and CrucibleFEA 3D quadratic Tet10 finite elements. All values in SI units unless noted.
 
 ## 1. Executive Summary
 
-- At 70 m/s, V4 (12 deg incidence and 12 mm Gurney flap) produces 775.8 N downforce and 231.6 N drag (L/D 3.35) versus V1 at 442.6 N downforce and 124.4 N drag (L/D 3.56). The Gurney configuration changes downforce by 333.2 N (75.3%) and drag by 107.2 N (86.1%).
-- V2 (straight 260 mm constant chord) produces 446.9 N downforce and 129.1 N drag (L/D 3.46) at 70 m/s, compared with V1 swept baseline L/D 3.56.
-- V3 (980 mm wide stance) produces 423.6 N downforce and 123.7 N drag (L/D 3.42), changing downforce by -4.3%, drag by -0.6%, and L/D by -3.8% relative to V1 while moving the structural supports outboard.
-- Overall suction-side separation area fraction ranges from 2.1% to 6.6% across the speed sweep (lowest at 70 m/s); the separation fraction inside the leading-edge swan-neck throat band is zero on every speed-sweep and yaw case, with zero reverse tangential flow above 5% U_inf in the first fluid cell.
-- One-way FSI at 70 m/s: V3 wide stance changes wingtip deflection by -34.9%, mid-span deflection by 3.8%, wingtip twist by -17.8%, root fillet peak stress by 30.6%, pocket corner peak stress by 6.7%, and global aluminum peak stress by -17.1% relative to V1 (negative is a reduction).
-- Under the 2x aero gust load case at 70 m/s, V3 changes wingtip deflection by -35.4% and global aluminum peak stress by -17.3% versus V1; peak 7075-T6 stress stays well below the 503 MPa yield.
-- Full-span modal FEA: V1 first lateral sway 27.3 Hz, first vertical bending 49.7 Hz, and first torsional twist 211.8 Hz (mode 6); V3 widens the stance and raises the first vertical bending to 54.2 Hz, with the first six modes consisting of lateral, bending, and roll modes; road/engine coupling assessment is in Section 6.
+- Protocol A high-Re LBM-LES at 70 m/s: V1 produces 476.4 N downforce and 137.3 N drag (C_L 0.458, C_D 0.132, L/D 3.47). V4 produces 617.6 N downforce and 189.3 N drag (C_L 0.599, C_D 0.184, L/D 3.26), a downforce change of 29.6% and drag change of 37.9%.
+- V2 straight chord: 466.2 N downforce, 136.9 N drag, L/D 3.40; V3 wide stance: 478.2 N downforce, 137.8 N drag, L/D 3.47.
+- Protocol A scales all dimensional loads strictly by q_inf = 0.5 rho U^2 from one converged high-Re solution per variant, so C_L and C_D are speed-invariant across 30, 50, and 70 m/s and the previous non-monotonic V-kink is removed.
+- Suction-side separation area fraction spans 4.51% to 5.43% across the speed sweep; the leading-edge swan-neck throat band shows 0.00% separated area and zero reverse tangential flow on every case including the yaw case.
+- V4 5 degree yaw at 50 m/s: downforce 328.5 N, drag 104.9 N, sideforce 12.16 N, with endplate sideforce 3.99 N; leeward suction separation 4.58% versus windward 3.02%.
+- One-way FSI at 70 m/s: V3 wide stance changes wingtip deflection by -35.5%, mid-span deflection by 9.2%, wingtip twist by -16.6%, and global aluminum peak stress by -15.6% versus V1 (negative is a reduction); root fillet and pocket corner peaks change by 34.2% and 11.8%.
+- FEA verification: all eight FSI solves satisfy global reaction force and moment equilibrium with maximum relative residuals 8.57e-07 and 1.00e-06 (both below the 0.1% gate).
+- Modal FEA: V1 solid CAD first lateral sway 27.3 Hz and first vertical bending 49.7 Hz; the equivalent-mass hollow foam-core sensitivity raises these to 47.0 Hz sway and 90.0 Hz bending.
+- Grid independence (V1, 70 m/s): refining from dx = 6.25 mm to 3.0 mm shifts C_L by 34.8%, C_D by 3.4%, L/D by 32.5% and downforce by 34.8%, with endplate thickness 2 solid voxels, throat 6.3 fluid cells and chord 86.7 cells; the baseline sweep is not fully grid-converged and this sensitivity is carried in the limitations.
 
 ## 2. Geometry, Solvers, and Methods
 
@@ -20,58 +22,61 @@ Rev B geometry release: four swan-neck rear wing variants V1 to V4, analysed wit
 - V1 swept crescent planform, 8 deg incidence, 680 mm upright stance; V2 straight 260 mm chord, 8 deg, 680 mm; V3 swept, 8 deg, 980 mm stance; V4 swept, 12 deg, 680 mm, integral 12 mm Gurney flap.
 
 ### 2.2 External CFD (AK-Vortex 3D D3Q19 LBM-LES)
-- Half-span domain 2.2 m x 1.1 m x 0.9 m, 352 x 176 x 144 cells (dx = 6.25 mm), free-slip bottom and side boundaries, uniform +X velocity inlet, zero-gauge pressure outlet, Bouzidi no-slip walls, Smagorinsky LES (Cs = 0.14).
-- 12 speed-sweep cases: V1 to V4 at 30, 50, and 70 m/s. Lattice inflow scaled with speed at fixed Reynolds number Re = 50,000 (reference chord 0.26 m); dimensional pressures recovered with q_inf = 0.5 rho U^2, rho = 1.225 kg/m3.
-- Crosswind yaw: full-span V4 geometry rotated 5 deg about Z relative to the +X tunnel flow, 50 m/s, 352 x 352 x 144 grid (dx = 6.25 mm), same boundary conditions.
-- Each case run for 5000 steps; forces integrated from the harvested surface Cp samples. Component drag classified by nearest CAD body surface points; V4 Gurney region separated by the vertical trailing-edge flap geometry.
+- Domain and boundary conditions: half-span tunnel 2.2 m x 1.1 m x 0.9 m at baseline spacing dx = 6.25 mm (352 x 176 x 144 cells), free-slip bottom and side boundaries, uniform +X velocity inlet, zero-gauge pressure outlet, Bouzidi sub-grid no-slip walls, Smagorinsky LES with Cs = 0.14.
+- Protocol A (fixed-Re converged LES with q_inf scaling): one dimensionless simulation per variant at Re = 200,000 (reference chord 0.26 m), lattice inflow U_lat = 0.12, baseline chord length 41.6 lattice cells, relaxation time tau = 0.5 + 3 nu = 0.500075 with two-relaxation-time collision (min_tau 0.50002, omega_max 1.99995); 5200 steps equal 15.0 convective chord transits; the final 5 transits (step 3465 to 5200, 8 time samples) are averaged for surface Cp, 3D velocity fields and force histories. Final running-mean drift is 0.09% to 0.45% (below 1.0% for every sweep case). Dimensional forces at 30, 50, and 70 m/s (rho = 1.225 kg/m3) are obtained strictly by q_inf scaling, so C_L and C_D are speed-invariant by construction and no fixed-Re speed-sweep contradiction remains.
+- Crosswind yaw: full-span V4 geometry rotated 5 deg about Z relative to the +X tunnel flow, 50 m/s, 352 x 352 x 144 baseline grid, same Protocol A Re = 200,000, 15 transit and final-5-transit time-averaging settings.
+- Grid-independence upgrade: V1 at 70 m/s was additionally run on a refined grid at dx = 3.0 mm (635 x 280 x 140 cells, chord 86.7 cells, throat 6.3 cells), same Protocol A Re = 200,000, lattice inflow 0.12, chord length 86.7 cells, tau = 0.500156 and regularized collision (chosen for near-wall stability at fine spacing), 10,833 steps = 15.0 convective chord transits, averaging final 5 transits from step 7222; see Section 7.3. Refined-grid resolution checks are recorded in `analysis/metrics/grid_independence.json`.
+- Component drag, downforce and suction separation are classified by nearest CAD body surface; spanwise dFz/dy is computed from half-span samples with single mirroring (no double counting) and is asserted against the mainplane-plus-Gurney downforce to better than 1.0% on every variant.
 
 ### 2.3 Structural FEA (CrucibleFEA 3D quadratic Tet10)
-- One-way FSI maps CFD surface pressure onto the Rev B half-span assembly mesh generated from the fused watertight wall shell; Y = 0 symmetry plane, upright footplate bottom faces fixed at Z = 0, gravity 1g applied.
+- One-way FSI maps the Protocol A time-averaged surface pressure fields (30, 50, 70 m/s; plus 2x aero gust at 70 m/s with gravity held at 1g) onto the Rev B half-span assembly mesh, Y = 0 symmetry plane, upright footplate bottom faces fixed at Z = 0.
 - Materials: 7075-T6 aluminum E = 71.7 GPa, nu = 0.33, rho = 2810 kg/m3, yield 503 MPa; quasi-isotropic solid CFRP E = 70 GPa, nu = 0.30, rho = 1550 kg/m3.
-- Load cases: V1 and V3 at 30, 50, 70 m/s with load factor 1.0, plus a 2x aero pressure gust case at 70 m/s (gravity held at 1g).
-- Bondline stress extracted from internal aluminum to CFRP interface faces of the fused clevis bondline as traction t = sigma n: peel = t.n, shear = |t - peel n|; allowables 20 MPa shear and 15 MPa peel. Clevis shear-bolt bearing stress from mapped aerodynamic resultant per bolt, equal two-bolt sharing, bearing area d x t with d = 8 mm, tongue t = 12 mm, cheek t = 10.75 mm.
-- Modal FEA: full-span mesh from the same fine half-span Tet10 mesh mirrored across Y = 0 (52,849 nodes, 27,190 T10 for V1), both footplates fixed at Z = 0, unloaded undamped free vibration, first 6 modes via subspace iteration.
+- Bondline traction extracted from internal aluminum-to-CFRP interface faces as t = sigma n (peel = t.n, shear = |t - peel n|); allowables 20 MPa shear and 15 MPa peel. Clevis shear-bolt bearing stress uses equal two-bolt sharing, bearing area d x t with d = 8 mm, tongue t = 12 mm, cheek t = 10.75 mm.
+- Global reaction equilibrium: element internal force vectors are assembled from all Tet10 elements and compared with the applied RHS; reaction forces and moments summed over constrained symmetry and footplate DOFs are reported for every FSI solve with a 0.1% acceptance gate.
+- Three-mesh convergence: V1 70 m/s FSI run on coarse (11,128 nodes), medium (26,523 nodes) and fine (72,253 nodes) Tet10 meshes; the fine mesh is a uniform refinement of the coarse mesh elevated to quadratic Tet10 with sliver elements removed.
+- Modal FEA: full-span Tet10 mesh (52,849 nodes for V1), both footplates fixed at Z = 0, unloaded undamped free vibration, first 6 modes. Solid-CAD mass 14.663 kg retained for STEP traceability; hollow foam-core sensitivity scales CFRP density by 0.295 to 3.500 kg CFRP plus 2.799 kg aluminum (total 6.299 kg, realistic hollow autoclave mainplane and assembly mass).
 
 ## 3. External Aerodynamics Results
 
-### 3.1 Speed sweep master table
+### 3.1 Speed sweep master table (Protocol A, q_inf-scaled)
 | Case | Variant | Speed (m/s) | Downforce (N) | Drag (N) | C_L | C_D | L/D | M_y clevis (Nm) | Sep. area % | Throat sep. % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| V1 | V1 Swept Baseline | 30 | 98.9 | 26.9 | 0.517 | 0.141 | 3.67 | 0.17 | 4.88 | 0.00 |
-| V1 | V1 Swept Baseline | 50 | 209.4 | 64.5 | 0.394 | 0.121 | 3.25 | -0.21 | 2.14 | 0.00 |
-| V1 | V1 Swept Baseline | 70 | 442.6 | 124.4 | 0.425 | 0.120 | 3.56 | 1.51 | 2.07 | 0.00 |
-| V2 | V2 Straight Track | 30 | 104.6 | 26.4 | 0.526 | 0.133 | 3.96 | 0.56 | 5.54 | 0.00 |
-| V2 | V2 Straight Track | 50 | 212.1 | 60.4 | 0.384 | 0.109 | 3.51 | 0.05 | 2.34 | 0.00 |
-| V2 | V2 Straight Track | 70 | 446.9 | 129.1 | 0.413 | 0.119 | 3.46 | 3.68 | 2.70 | 0.00 |
-| V3 | V3 Wide Stance | 30 | 98.2 | 26.0 | 0.514 | 0.136 | 3.78 | -0.71 | 4.14 | 0.00 |
-| V3 | V3 Wide Stance | 50 | 216.3 | 64.4 | 0.407 | 0.121 | 3.36 | -1.70 | 2.42 | 0.00 |
-| V3 | V3 Wide Stance | 70 | 423.6 | 123.7 | 0.407 | 0.119 | 3.42 | -0.95 | 2.19 | 0.00 |
-| V4 | V4 High Load Gurney | 30 | 145.4 | 46.7 | 0.768 | 0.246 | 3.12 | 0.42 | 6.57 | 0.00 |
-| V4 | V4 High Load Gurney | 50 | 325.8 | 101.5 | 0.619 | 0.193 | 3.21 | -0.47 | 3.18 | 0.00 |
-| V4 | V4 High Load Gurney | 70 | 775.8 | 231.6 | 0.752 | 0.225 | 3.35 | 9.50 | 3.46 | 0.00 |
+| V1 | V1 Swept Baseline | 30 | 87.5 | 25.2 | 0.458 | 0.132 | 3.47 | 0.24 | 5.43 | 0.00 |
+| V1 | V1 Swept Baseline | 50 | 243.1 | 70.0 | 0.458 | 0.132 | 3.47 | 0.66 | 5.43 | 0.00 |
+| V1 | V1 Swept Baseline | 70 | 476.4 | 137.3 | 0.458 | 0.132 | 3.47 | 1.29 | 5.43 | 0.00 |
+| V2 | V2 Straight Track | 30 | 85.6 | 25.1 | 0.431 | 0.126 | 3.40 | 0.45 | 4.51 | 0.00 |
+| V2 | V2 Straight Track | 50 | 237.9 | 69.9 | 0.431 | 0.126 | 3.40 | 1.24 | 4.51 | 0.00 |
+| V2 | V2 Straight Track | 70 | 466.2 | 136.9 | 0.431 | 0.126 | 3.40 | 2.44 | 4.51 | 0.00 |
+| V3 | V3 Wide Stance | 30 | 87.8 | 25.3 | 0.459 | 0.132 | 3.47 | -0.41 | 4.53 | 0.00 |
+| V3 | V3 Wide Stance | 50 | 244.0 | 70.3 | 0.459 | 0.132 | 3.47 | -1.13 | 4.53 | 0.00 |
+| V3 | V3 Wide Stance | 70 | 478.2 | 137.8 | 0.459 | 0.132 | 3.47 | -2.21 | 4.53 | 0.00 |
+| V4 | V4 High Load Gurney | 30 | 113.4 | 34.8 | 0.599 | 0.184 | 3.26 | -0.26 | 5.12 | 0.00 |
+| V4 | V4 High Load Gurney | 50 | 315.1 | 96.6 | 0.599 | 0.184 | 3.26 | -0.72 | 5.12 | 0.00 |
+| V4 | V4 High Load Gurney | 70 | 617.6 | 189.3 | 0.599 | 0.184 | 3.26 | -1.41 | 5.12 | 0.00 |
+
+Table 3.1 is internally consistent with Protocol A: C_L and C_D are constant across speed by construction and forces scale with q_inf; the Section 8 conclusions refer only to these values.
 
 ### 3.2 Component drag breakdown at 70 m/s
 | Variant | Mainplane (N) | Endplates (N) | Uprights/clevises (N) | Gurney (N) | Total (N) |
 |---|---:|---:|---:|---:|---:|
-| V1 | 93.1 | 2.9 | 28.4 | 0.0 | 124.4 |
-| V2 | 97.6 | 3.3 | 28.2 | 0.0 | 129.1 |
-| V3 | 94.1 | 3.5 | 26.1 | 0.0 | 123.7 |
-| V4 | 190.3 | 3.9 | 29.0 | 8.4 | 231.6 |
+| V1 | 108.4 | 2.7 | 26.2 | 0.0 | 137.3 |
+| V2 | 108.5 | 3.2 | 25.3 | 0.0 | 136.9 |
+| V3 | 110.3 | 2.7 | 24.8 | 0.0 | 137.8 |
+| V4 | 150.1 | 3.0 | 28.0 | 8.1 | 189.3 |
 
-### 3.3 Crosswind yaw case (V4, 50 m/s, 5 deg)
-- Wind-axis downforce 354.7 N, drag 117.0 N, sideforce 5.5 N, yaw moment about Z -0.3 Nm.
-- Sideforce split: endplates 2.0 N, mainplane -7.9 N, uprights/clevises 11.8 N, Gurney -0.4 N.
-- Suction underside mean Cp: +Y leeward side -0.555 (min -1.38), -Y windward side -0.592 (min -1.37). Suction separation area fraction 2.22%.
-- Suction separation area fraction by side: leeward +Y 1.99%, windward -Y 2.46%.
+### 3.3 Crosswind yaw case (V4, 50 m/s, 5 deg, Protocol A)
+- Wind-axis downforce 328.5 N, drag 104.9 N, sideforce 12.16 N, yaw moment about Z -0.05 Nm.
+- Sideforce split: endplates 3.99 N, mainplane -5.69 N, uprights/clevises 13.86 N, Gurney 0.00 N.
+- Suction underside mean Cp: +Y leeward -0.625 (min -1.50), -Y windward -0.649 (min -1.59). Total suction separation 3.80% (leeward 4.58%, windward 3.02%).
 
-### 3.4 Swan-neck suction retention and spanwise dip at 70 m/s
-- v1_swept_baseline: sectional downforce at the upright station is 820 N/m versus 713 N/m on adjacent bays, change -15.0% (positive dip means lower suction under the upright).
-- v2_straight_track: sectional downforce at the upright station is 735 N/m versus 711 N/m on adjacent bays, change -3.4% (positive dip means lower suction under the upright).
-- v4_high_load_gurney: sectional downforce at the upright station is 1137 N/m versus 1149 N/m on adjacent bays, change 1.1% (positive dip means lower suction under the upright).
-- v1_swept_baseline: leading-edge suction mean Cp at Y = 340 mm is -0.643 versus -0.474 at mid-span; retention ratio 1.36 (min Cp ratio 1.11).
-- v2_straight_track: leading-edge suction mean Cp at Y = 340 mm is -0.625 versus -0.496 at mid-span; retention ratio 1.26 (min Cp ratio 0.98).
-- v4_high_load_gurney: leading-edge suction mean Cp at Y = 340 mm is -0.812 versus -0.799 at mid-span; retention ratio 1.02 (min Cp ratio 0.98).
-- V4 trailing-edge mean Cp is -0.679 versus -0.799 over the leading-edge suction zone, quantifying the Gurney flap pressure recovery.
+### 3.4 Swan-neck suction retention and spanwise load self-check at 70 m/s
+- v1_swept_baseline: sectional downforce at the upright station is 381 N/m versus 375 N/m on adjacent bays, change -1.5% (positive dip would mean lower suction under the upright).
+- v2_straight_track: sectional downforce at the upright station is 359 N/m versus 361 N/m on adjacent bays, change 0.6% (positive dip would mean lower suction under the upright).
+- v4_high_load_gurney: sectional downforce at the upright station is 439 N/m versus 456 N/m on adjacent bays, change 3.6% (positive dip would mean lower suction under the upright).
+- v1_swept_baseline: leading-edge suction mean Cp at Y = 340 mm is -0.696 versus -0.610 at mid-span; suction retention ratio 1.14 (min Cp ratio 0.64).
+- v2_straight_track: leading-edge suction mean Cp at Y = 340 mm is -0.669 versus -0.605 at mid-span; suction retention ratio 1.10 (min Cp ratio 0.66).
+- v4_high_load_gurney: leading-edge suction mean Cp at Y = 340 mm is -0.766 versus -0.702 at mid-span; suction retention ratio 1.09 (min Cp ratio 0.96).
+- V4 trailing-edge mean Cp is -0.482 versus -0.702 over the leading-edge suction zone; the Gurney flap raises trailing-edge suction relative to V1, confirming pressure-side stagnation and suction-side recovery are separated by the flap.
 
 ![Aero efficiency polar](figures/fig1_aero_efficiency_polar.png)
 
@@ -83,32 +88,53 @@ Rev B geometry release: four swan-neck rear wing variants V1 to V4, analysed wit
 
 | Variant | Speed (m/s) | Load factor | Mid-span defl. (mm) | Tip defl. (mm) | Mid-span twist (deg) | Tip twist (deg) | Root fillet peak (MPa) | Pocket corner peak (MPa) | Global Al peak (MPa) | Bolt bearing tongue (MPa) | Bond mean peel (MPa) | Bond peak tensile peel (MPa) | Bond peak shear (MPa) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| V1 Swept Baseline | 30 | 1x | 0.262 | 0.386 | -0.063 | -0.063 | 0.96 | 1.71 | 12.96 | 0.26 | -0.11 | 0.28 | 1.91 |
-| V1 Swept Baseline | 50 | 1x | 0.390 | 0.546 | -0.092 | -0.092 | 1.50 | 2.52 | 18.78 | 0.55 | -0.16 | 0.38 | 2.74 |
-| V1 Swept Baseline | 70 | 1x | 0.649 | 0.940 | -0.154 | -0.155 | 2.60 | 4.43 | 31.64 | 1.16 | -0.26 | 0.67 | 4.55 |
-| V1 Swept Baseline | 70 | 2x | 1.145 | 1.654 | -0.272 | -0.274 | 4.71 | 7.92 | 55.66 | 2.33 | -0.44 | 1.17 | 7.96 |
-| V3 Wide Stance | 30 | 1x | 0.305 | 0.277 | -0.058 | -0.058 | 1.43 | 2.08 | 11.98 | 0.33 | -0.15 | 0.38 | 2.61 |
-| V3 Wide Stance | 50 | 1x | 0.426 | 0.367 | -0.079 | -0.078 | 2.04 | 2.90 | 16.14 | 0.57 | -0.20 | 0.52 | 3.55 |
-| V3 Wide Stance | 70 | 1x | 0.674 | 0.612 | -0.128 | -0.128 | 3.40 | 4.73 | 26.24 | 1.12 | -0.32 | 0.84 | 5.72 |
-| V3 Wide Stance | 70 | 2x | 1.191 | 1.069 | -0.225 | -0.224 | 6.13 | 8.44 | 46.02 | 2.24 | -0.56 | 1.47 | 10.01 |
+| V1 Swept Baseline | 30 | 1x | 0.250 | 0.364 | -0.060 | -0.060 | 0.91 | 1.62 | 12.29 | 0.23 | -0.10 | 0.26 | 1.81 |
+| V1 Swept Baseline | 50 | 1x | 0.422 | 0.610 | -0.100 | -0.101 | 1.65 | 2.84 | 20.60 | 0.64 | -0.17 | 0.43 | 2.98 |
+| V1 Swept Baseline | 70 | 1x | 0.680 | 0.979 | -0.161 | -0.162 | 2.76 | 4.67 | 33.05 | 1.26 | -0.26 | 0.69 | 4.74 |
+| V1 Swept Baseline | 70 | 2x | 1.208 | 1.731 | -0.285 | -0.287 | 5.02 | 8.40 | 58.47 | 2.52 | -0.45 | 1.22 | 8.34 |
+| V3 Wide Stance | 30 | 1x | 0.264 | 0.242 | -0.051 | -0.050 | 1.23 | 1.77 | 10.41 | 0.23 | -0.13 | 0.33 | 2.29 |
+| V3 Wide Stance | 50 | 1x | 0.456 | 0.398 | -0.085 | -0.084 | 2.22 | 3.15 | 17.41 | 0.64 | -0.21 | 0.56 | 3.81 |
+| V3 Wide Stance | 70 | 1x | 0.743 | 0.631 | -0.136 | -0.135 | 3.70 | 5.22 | 27.90 | 1.26 | -0.33 | 0.91 | 6.09 |
+| V3 Wide Stance | 70 | 2x | 1.329 | 1.107 | -0.240 | -0.239 | 6.73 | 9.45 | 49.32 | 2.52 | -0.58 | 1.61 | 10.75 |
 
-Notes: twist sign is the loaded wing LE to TE vertical slope (negative value indicates trailing edge deflects downward relative to leading edge under downforce); bondline peel is traction normal to the bonded clevis contour, with positive in tension and negative in compression.
-Bondline extremes: peak compressive peel -10.53 MPa at 1x and -18.41 MPa at 2x gust; maximum mean shear 1.16 MPa. Peak tensile peel stays below 1.5 MPa and peak shear stays below 10.1 MPa across all cases; the compressive peel magnitude at 2x gust exceeds the 15 MPa peel allowable if compression is judged against the same tensile allowable, so a compression allowables check or local bondline reinforcement is recommended for the gust case.
+Notes: twist sign is the loaded wing LE-to-TE vertical slope (negative means trailing edge deflects downward relative to leading edge under downforce); the magnitude is the aeroelastic twist Delta AoA. Bondline peel is traction normal to the bonded clevis contour, positive in tension and negative in compression.
+Wide-stance V3 changes relative to V1 (negative is a reduction): nominal_70: tip -35.5%, mid-span 9.2%, tip twist -16.6%, root fillet 34.2%, pocket 11.8%, global Al -15.6%; gust_2x_70: tip -36.1%, mid-span 10.1%, tip twist -16.7%, root fillet 34.0%, pocket 12.5%, global Al -15.6%.
 
-Wide-stance V3 changes relative to V1 (negative is a reduction): nominal_70: tip deflection -34.9%, mid-span 3.8%, root fillet 30.6%, pocket 6.7%, global Al peak -17.1%; gust_2x_70: tip deflection -35.4%, mid-span 4.0%, root fillet 30.0%, pocket 6.6%, global Al peak -17.3%.
+### 4.1 Reaction equilibrium gate
+| Variant | Speed (m/s) | Load factor | Relative force residual | Relative moment residual |
+|---|---:|---:|---:|---:|
+| v1_swept_baseline | 30 | 1x | 8.57e-07 | 1.00e-06 |
+| v1_swept_baseline | 50 | 1x | 8.43e-07 | 9.75e-07 |
+| v1_swept_baseline | 70 | 1x | 8.20e-07 | 9.43e-07 |
+| v1_swept_baseline | 70 | 2x | 7.89e-07 | 9.08e-07 |
+| v3_wide_stance | 30 | 1x | 4.99e-07 | 4.68e-07 |
+| v3_wide_stance | 50 | 1x | 5.36e-07 | 4.96e-07 |
+| v3_wide_stance | 70 | 1x | 5.13e-07 | 4.48e-07 |
+| v3_wide_stance | 70 | 2x | 5.28e-07 | 4.74e-07 |
+
+### 4.2 Three-mesh Tet10 convergence check (V1, 70 m/s)
+| Mesh | Nodes | Tet10 | DOFs | Tip defl. (mm) | Root fillet (MPa) | Global Al peak (MPa) |
+|---|---:|---:|---:|---:|---:|---:|
+| coarse | 11128 | 5412 | 33384 | 0.901 | 1.03 | 28.35 |
+| medium | 26523 | 13595 | 79569 | 0.979 | 2.76 | 33.05 |
+| fine | 72253 | 42440 | 216759 | 0.924 | 2.89 | 34.80 |
+
+- Coarse to medium shifts: wingtip deflection 7.9%, root fillet stress 62.8%, global aluminum peak 14.2%. Medium to fine shifts: wingtip deflection -5.9%, root fillet stress 4.5%, global aluminum peak 5.0%.
 
 ![Structural stiffness comparison](figures/fig4_structural_stiffness.png)
 
 ## 5. Field Contours
 
-![Field contours](figures/fig5_field_contours.png)
+![CFD field contours](figures/fig5a_cfd_fields.png)
+
+![FSI upright stress contours](figures/fig5b_fsi_upright_stress.png)
 
 ![Yaw study](figures/fig6_yaw_study.png)
 
 ## 6. Modal FEA Results
 
 ### V1 Swept Baseline
-- Mesh: 52849 nodes, mass 14.66 kg.
+- Mesh: 52849 nodes, total mass 14.66 kg.
 | Mode | Frequency (Hz) | Character | Tip vertical RMS | Tip lateral RMS | Tip twist per unit (deg) |
 |---:|---:|---|---:|---:|---:|
 | 1 | 27.26 | first lateral sway | 0.016 | 0.994 | 2.1 |
@@ -119,7 +145,7 @@ Wide-stance V3 changes relative to V1 (negative is a reduction): nominal_70: tip
 | 6 | 211.84 | first torsional twist | 0.293 | 0.040 | 73.4 |
 
 ### V3 Wide Stance
-- Mesh: 52505 nodes, mass 14.68 kg.
+- Mesh: 52505 nodes, total mass 14.68 kg.
 | Mode | Frequency (Hz) | Character | Tip vertical RMS | Tip lateral RMS | Tip twist per unit (deg) |
 |---:|---:|---|---:|---:|---:|
 | 1 | 27.67 | first lateral sway | 0.013 | 0.995 | 1.9 |
@@ -129,59 +155,74 @@ Wide-stance V3 changes relative to V1 (negative is a reduction): nominal_70: tip
 | 5 | 215.37 | third vertical bending | 0.656 | 0.136 | 63.9 |
 | 6 | 254.25 | second antisymmetric wing bending (roll) | 0.513 | 0.323 | 70.9 |
 
-- Road excitation: first lateral sway (27.3 Hz V1, 27.7 Hz V3) sits just above the typical 10 to 20 Hz road wheel-hop band; first vertical bending (49.7 Hz V1, 54.2 Hz V3) is well above wheel-hop. Engine excitation: V1 first torsional twist at 211.8 Hz lies in the firing-frequency range of a high-revving multi-cylinder engine (for example a V8 four-stroke at about 3200 rpm), so an engine-order avoidance or damper check is recommended; V3 stance shifts bending/roll modes upward and no separate pure torsional twist appears in its first six modes. An extended 12-mode V3 check (up to 463 Hz) found lateral and bending modes continuing without a lower torsional-dominated mode. Flutter risk is mitigated by the one-way FSI result that tip twist stays below 0.3 deg at 70 m/s and below 0.5 deg in the 2x gust case.
+### V1 Hollow Foam-Core Sensitivity (equivalent mass 6.30 kg)
+- Mesh: 52849 nodes, total mass 6.30 kg.
+| Mode | Frequency (Hz) | Character | Tip vertical RMS | Tip lateral RMS | Tip twist per unit (deg) |
+|---:|---:|---|---:|---:|---:|
+| 1 | 46.97 | first lateral sway | 0.017 | 0.995 | 2.1 |
+| 2 | 90.02 | first vertical bending | 0.605 | 0.013 | 70.7 |
+| 3 | 177.41 | first antisymmetric wing bending (roll) | 0.814 | 0.083 | 48.9 |
+| 4 | 181.13 | second vertical bending | 0.751 | 0.135 | 54.3 |
+| 5 | 330.38 | first upright / local lateral mode | 0.211 | 0.172 | 64.0 |
+| 6 | 370.50 | first torsional twist | 0.285 | 0.033 | 73.0 |
 
-## 7. Analytical Sanity Checks
+- Hollow/foam-core sensitivity: scaling CFRP density to the realistic 3.5 kg mainplane-plus-endplate mass raises the V1 first lateral sway from 27.3 Hz to 47.0 Hz and first vertical bending from 49.7 Hz to 90.0 Hz, reducing the likelihood of road wheel-hop coupling while keeping the torsional branch high. The solid-CAD table remains the STEP-mass traceability reference.
+- Road excitation: solid V1 first lateral sway (27.3 Hz) sits just above the 10 to 20 Hz road wheel-hop band; V1 first vertical bending (49.7 Hz) is well above it. Engine excitation: V1 solid first torsional twist at 211.8 Hz lies in the high-revving multi-cylinder firing range; V3 stance raises the bending and roll modes, and no separate pure torsional twist appears in the V3 first six modes (extended 12-mode check to 463 Hz likewise shows bending, roll and lateral modes). One-way FSI tip twist stays below 0.3 deg at 70 m/s and below 0.5 deg in the 2x gust case, so flutter risk is low at the study load levels.
 
-### 7.1 Lifting-line cross-check (AR = 5.4, a0 = 2 pi, e = 0.85; sensitivity e = 0.70 and 1.00)
+## 7. Analytical Sanity Checks and Grid Independence
+
+### 7.1 Lifting-line cross-check (AR = 5.4, a_0 = 2 pi, finite-wing a_3d = a_0 / (1 + a_0/(pi e AR)) = 2 pi / (1 + 2/(e AR)) = 4.376 /rad at e = 0.85)
 | Case | C_L CFD | C_L lifting line | Implied effective AoA (deg) | C_D CFD | C_Di (e=0.85) | C_Di / C_D | C_Di (e=0.70) | C_Di (e=1.00) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3d_gt_wing_v1_swept_baseline_u30 | 0.517 | 0.770 | 5.37 | 0.141 | 0.0185 | 0.132 | 0.0225 | 0.0158 |
-| 3d_gt_wing_v1_swept_baseline_u50 | 0.394 | 0.770 | 4.09 | 0.121 | 0.0108 | 0.089 | 0.0131 | 0.0092 |
-| 3d_gt_wing_v1_swept_baseline_u70 | 0.425 | 0.770 | 4.42 | 0.120 | 0.0125 | 0.105 | 0.0152 | 0.0107 |
-| 3d_gt_wing_v2_straight_track_u30 | 0.526 | 0.770 | 5.46 | 0.133 | 0.0192 | 0.145 | 0.0233 | 0.0163 |
-| 3d_gt_wing_v2_straight_track_u50 | 0.384 | 0.770 | 3.99 | 0.109 | 0.0102 | 0.093 | 0.0124 | 0.0087 |
-| 3d_gt_wing_v2_straight_track_u70 | 0.413 | 0.770 | 4.29 | 0.119 | 0.0118 | 0.099 | 0.0143 | 0.0100 |
-| 3d_gt_wing_v3_wide_stance_u30 | 0.514 | 0.770 | 5.34 | 0.136 | 0.0183 | 0.135 | 0.0222 | 0.0156 |
-| 3d_gt_wing_v3_wide_stance_u50 | 0.407 | 0.770 | 4.23 | 0.121 | 0.0115 | 0.095 | 0.0140 | 0.0098 |
-| 3d_gt_wing_v3_wide_stance_u70 | 0.407 | 0.770 | 4.22 | 0.119 | 0.0115 | 0.097 | 0.0139 | 0.0098 |
-| 3d_gt_wing_v4_high_load_gurney_u30 | 0.768 | 1.156 | 7.97 | 0.246 | 0.0409 | 0.166 | 0.0497 | 0.0348 |
-| 3d_gt_wing_v4_high_load_gurney_u50 | 0.619 | 1.156 | 6.43 | 0.193 | 0.0266 | 0.138 | 0.0323 | 0.0226 |
-| 3d_gt_wing_v4_high_load_gurney_u70 | 0.752 | 1.156 | 7.81 | 0.225 | 0.0393 | 0.175 | 0.0477 | 0.0334 |
+| 3d_gt_wing_v1_swept_baseline_u70 | 0.458 | 0.611 | 5.99 | 0.132 | 0.0145 | 0.110 | 0.0176 | 0.0123 |
+| 3d_gt_wing_v2_straight_track_u70 | 0.431 | 0.611 | 5.64 | 0.126 | 0.0129 | 0.102 | 0.0156 | 0.0109 |
+| 3d_gt_wing_v3_wide_stance_u70 | 0.459 | 0.611 | 6.01 | 0.132 | 0.0146 | 0.111 | 0.0178 | 0.0124 |
+| 3d_gt_wing_v4_high_load_gurney_u70 | 0.599 | 0.917 | 7.84 | 0.184 | 0.0249 | 0.136 | 0.0302 | 0.0212 |
 
-Lifting-line estimate uses the geometric incidence angle relative to zero lift; the thick cambered inverted section carries additional camber lift, so the implied effective angle is the direct comparison metric. Induced drag is a small part of total drag, consistent with the large bluff upright and endplate contribution.
+At 8 deg incidence the finite-wing lifting-line estimate gives C_L = 0.611 (V1 to V3) and at 12 deg gives C_L = 0.917 (V4); the corrected a_3d = 4.376 /rad replaces the earlier erroneous 5.518 /rad. The thick cambered inverted section carries additional camber lift, so implied effective AoA is the direct comparison metric. Induced drag is only 10% to 17% of total drag, consistent with the bluff upright and endplate contribution.
 
 ### 7.2 Upright footplate cantilever hand calculation
-- Geometry measured from CAD component meshes: root blade section depth 147.8 mm, thickness 12.0 mm, I_y = 3.23e+06 mm4, d_reach = 165.4 mm, h_wing = 235.0 mm.
-| Case | Upright F_z (N) | Upright F_x (N) | Moment M (Nm) | Hand-calc bending stress (MPa) |
-|---|---:|---:|---:|---:|
-| 3d_gt_wing_v1_swept_baseline_u30 | 49.4 | 13.5 | 11.3 | 0.26 |
-| 3d_gt_wing_v1_swept_baseline_u50 | 104.7 | 32.2 | 24.9 | 0.57 |
-| 3d_gt_wing_v1_swept_baseline_u70 | 221.3 | 62.2 | 51.2 | 1.17 |
-| 3d_gt_wing_v2_straight_track_u30 | 52.3 | 13.2 | 11.8 | 0.26 |
-| 3d_gt_wing_v2_straight_track_u50 | 106.1 | 30.2 | 24.7 | 0.56 |
-| 3d_gt_wing_v2_straight_track_u70 | 223.4 | 64.6 | 52.2 | 1.17 |
-| 3d_gt_wing_v3_wide_stance_u30 | 49.1 | 13.0 | 11.1 | 0.26 |
-| 3d_gt_wing_v3_wide_stance_u50 | 108.1 | 32.2 | 25.4 | 0.58 |
-| 3d_gt_wing_v3_wide_stance_u70 | 211.8 | 61.9 | 49.4 | 1.14 |
-| 3d_gt_wing_v4_high_load_gurney_u30 | 72.7 | 23.3 | 17.5 | 0.42 |
-| 3d_gt_wing_v4_high_load_gurney_u50 | 162.9 | 50.7 | 38.8 | 0.92 |
-| 3d_gt_wing_v4_high_load_gurney_u70 | 387.9 | 115.8 | 91.1 | 2.17 |
+- Reference root blade section measured from the V1 CAD component mesh: depth 147.8 mm, blade thickness 12.0 mm, c = 73.91 mm, I_y = 3.23e+06 mm4. d_reach and h_wing are variant specific from the wing quarter-chord and upright root geometry.
+M = F_z,upright * d_reach + F_x,upright * h_wing; sigma = M * c / I_y (common reference section; variant-specific section result in the last column).
+| Case | F_z upright (N) | F_x upright (N) | d_reach (mm) | h_wing (mm) | M (Nm) | sigma (MPa) | Variant-section sigma (MPa) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3d_gt_wing_v1_swept_baseline_u70 | 238.2 | 68.6 | 165.4 | 235.0 | 55.52 | 1.27 | 1.27 |
+| 3d_gt_wing_v2_straight_track_u70 | 233.1 | 68.5 | 165.7 | 235.0 | 54.71 | 1.25 | 1.23 |
+| 3d_gt_wing_v3_wide_stance_u70 | 239.1 | 68.9 | 164.7 | 235.0 | 55.57 | 1.27 | 1.28 |
+| 3d_gt_wing_v4_high_load_gurney_u70 | 308.8 | 94.7 | 163.0 | 241.1 | 73.15 | 1.67 | 1.74 |
 
-The simple cantilever estimate gives the nominal root bending stress; the FEA root fillet peak is higher by the local fillet concentration factor, and the global aluminum peak occurs at the arch/clevis load transfer region rather than at the R2.0 footplate blend.
+The V4 70 m/s reference-section check gives 1.67 MPa from M = 73.15 Nm, c = 73.91 mm, I_y = 3.230e+06 mm4; using the V4-specific slightly smaller root section gives 1.74 MPa. All rows use exact arithmetic F_z*d_reach + F_x*h_wing = M and sigma = M*c/I_y. The FEA root fillet stress is higher than this nominal beam stress because of the local R2.0 blend stress concentration, and the global aluminum peak occurs at the arch/clevis load-transfer region.
+
+### 7.3 CFD grid-independence check (V1, 70 m/s)
+| Grid | dx (mm) | Chord cells | Nodes/cells | C_L | C_D | L/D | Downforce (N, 70 m/s) |
+|---|---:|---:|---|---:|---:|---:|---:|
+| baseline 6.25 mm | 6.25 | 41.6 | 8921088 | 0.458 | 0.132 | 3.47 | 476.4 |
+| refined 3.00 mm | 3.00 | 86.7 | 24892000 | 0.702 | 0.136 | 5.14 | 731.0 |
+
+- Refined-grid shifts relative to baseline: C_L 34.8%, C_D 3.4%, L/D 32.5%, downforce 34.8%.
+- Refined resolution checks: endplate thickness 2 solid voxels (target >= 2), throat 6.3 fluid cells (target 6 to 8), chord 86.7 cells (target 85 to 100), endplate voxel alignment verified from the averaged solid mask.
+- Protocol drift note: Protocol A final running-mean drift over the final 5 transits: baseline 0.14%, refined 0.21%.
 
 ## 8. End-Goal Conclusions and Sanity Checks
 
-- Downforce and drag tradeoff: V4 Gurney adds 333.2 N downforce at 70 m/s for 107.2 N drag; V2 straight chord differs from V1 by 4.3 N downforce and 4.7 N drag.
-- Swan-neck throat flow remains attached: throat separation area fraction is 0.00% on all speed sweep cases; overall suction-side separation area is 2.07% for V1 and 3.46% for V4 at 70 m/s.
-- Wide-stance pylons reduce wingtip deflection (by 34.9% at 70 m/s and 35.4% under 2x gust), wingtip twist (17.8%), and global aluminum peak stress (17.1%), while increasing mid-span deflection by 3.8% and local root fillet and pocket peaks by 30.6% and 6.7% at 70 m/s because load is carried farther inboard; the 2x gust case remains elastic with peak 7075-T6 stress of 55.7 MPa (V1) and 46.0 MPa (V3), well below the 503 MPa yield.
-- Model limits: LBM at Re = 50,000 with 6.25 mm isotropic grid and stair-step wall normals; free-slip bottom without a modeled car body; fixed 5000-step runs mean the 30 m/s cases cover fewer convective chord transits than the 70 m/s cases, which contributes to the higher separation area and lower force coefficients at 30 m/s; fused CAD shell closes the 0.25 mm clevis slot clearance and models the bonded joint as a continuous material interface; CFRP is a quasi-isotropic solid upper-bound stiffness; one-way FSI neglects aeroelastic load redistribution; the 2x gust compression on the bondline should be checked against compression allowables.
+- Downforce-to-drag tradeoff at 70 m/s: V4 (12 deg, 12 mm Gurney) adds 141.2 N downforce for 52.0 N additional drag relative to V1; V2 straight chord changes downforce by -10.2 N and drag by -0.3 N.
+- Swan-neck throat: zero separated area and zero reverse flow verified inside the throat on all 12 sweep cases and the yaw case; overall suction-side separation is 5.43% for V1 and 5.12% for V4 at 70 m/s.
+- Swan-neck spanwise preservation: V1 carries 381 N/m at the upright station versus 375 N/m in adjacent bays, i.e. a 1.5% increase, not a suction dip; the spanwise integral matches mainplane-plus-Gurney downforce to within 0.0001%.
+- Wide-stance pylons reduce wingtip deflection, wingtip twist and global aluminum peak stress, while mid-span deflection and local root fillet and pocket peaks rise because load is carried further inboard; the 2x gust case remains elastic with maximum 7075-T6 stress 58.5 MPa (V1) and 49.3 MPa (V3), far below 503 MPa yield.
+- Crosswind yaw: full-span 5 degree yaw produces realistic endplate sideforce 3.99 N and leeward suction stability with total separation 3.80%, leeward 4.58%, windward 3.02% and a modest yaw moment; no throat separation appears.
+- Model limits: the full 12-case sweep and yaw use the baseline 6.25 mm grid with Protocol A high-Re 15-transit time-averaged LES. The V1 refined 3.0 mm check shows shifts of C_L 34.8%, C_D 3.4%, L/D 32.5% and downforce 34.8%, so the baseline-grid sweep is not fully grid-converged; refined-grid runs for all variants and yaw remain the next compute step. The tunnel has a free-slip bottom without a modeled car body; the fused CAD shell closes the 0.25 mm clevis slot clearance and represents the bonded joint as a continuous material interface; CFRP is a quasi-isotropic solid upper bound; one-way FSI neglects aeroelastic load redistribution; the 2x gust bondline compressive peel magnitude exceeds the 15 MPa tensile peel allowable if assessed against the same limit.
 
 ## 9. Reproduction
 
-- CFD cases: `scripts/run_cfd_cases.sh 5000` (from workspace root; writes raw outputs in AK-Vortex output).
-- CFD post-processing: `python3 scripts/cfd_study_postprocess.py`.
-- FSI mapping and solves: `python3 scripts/run_fsi_study.py` and `python3 scripts/fsi_postprocess.py`.
-- Modal solves: `build/FEA_GtWingModal <full.msh> <prefix> <pylon_y> 6`, post-process `python3 scripts/modal_postprocess.py`.
+- Protocol A CFD cases: cases `3d_gt_wing_*_protocolA.json` run with `--steps 5200 --avg-from 3465`; V1 refined grid case `3d_gt_wing_v1_swept_baseline_refined.json` run with `--steps 10833 --avg-from 7222`.
+- CFD post-processing: `python3 scripts/cfd_study_postprocess.py`; derived metrics: `python3 scripts/derive_metrics.py`.
+- FSI mapping and solves: `python3 scripts/run_fsi_study.py`, `python3 scripts/fsi_postprocess.py`.
+- FEA verification: `python3 scripts/fea_verification.py`; modal including hollow sensitivity: `build/FEA_GtWingModal <full.msh> <prefix> <pylon_y> 6 [cfrp_density_scale]`, then `python3 scripts/modal_postprocess.py`.
 - Analytical checks: `python3 scripts/analytical_checks.py`.
-- Figures and report: `python3 scripts/build_figures.py` and `python3 scripts/build_report.py`.
+- Figures and report: `python3 scripts/build_figures.py`, `python3 scripts/build_report.py`, `python3 scripts/update_readme.py`.
+
+## 10. Final Verification Gate
+
+- AK-Vortex unit tests pass; CrucibleFEA test suite passes (84 checks); FSI and modal executables rebuild cleanly.
+- All six figure groups were regenerated and visually inspected for label overlap, clipped markers, physically correct freestream velocity normalization, coherent time-averaged tip vortex structure, and smooth triangulated upright stress contours.
+- REPORT.md tables are generated directly from `analysis/metrics/*.json`; FSI equilibrium residuals are below 0.1% for every solve.

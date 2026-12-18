@@ -301,13 +301,53 @@ def compute_separation(
     }
 
 
+def resolve_output_dir(variant: str, speed: int, yaw: bool = False) -> Path:
+    key = (
+        f"3d_gt_wing_{variant}_protocolA"
+        if not yaw
+        else f"3d_gt_wing_{variant}_yaw5_protocolA"
+    )
+    proto = AK_ROOT / "output" / key
+    if (proto / "surface_cp_avg.json").exists() or (proto / "surface_cp.json").exists():
+        return proto
+    return AK_ROOT / "output" / (yaw_case_id() if yaw else case_id(variant, speed))
+
+
+def read_case_grid(out_dir: Path):
+    meta_path = out_dir / "meta.json"
+    if not meta_path.exists():
+        return None
+    m = json.loads(meta_path.read_text())
+    cid = out_dir.name
+    cand = AK_ROOT / "cases" / f"{cid}.json"
+    if cand.exists():
+        c = json.loads(cand.read_text())
+        g = c["grid"]
+        return {"nx": g["nx"], "ny": g["ny"], "nz": g["nz"], "lx": g["lx"], "ly": g["ly"], "lz": g["lz"]}
+    return None
+
+
 def process_case(
-    variant: str, speed: int, meta: dict, classifiers: dict, yaw: bool = False
+    variant: str,
+    speed: int,
+    meta: dict,
+    classifiers: dict,
+    yaw: bool = False,
+    out_dir: Path = None,
+    sep_cache: dict = None,
+    cid_override: str = None,
 ):
     vinfo = VARIANTS[variant]
-    cid = yaw_case_id() if yaw else case_id(variant, speed)
-    out_dir = AK_ROOT / "output" / cid
-    surf = json.loads((out_dir / "surface_cp.json").read_text())
+    cid = cid_override if cid_override else (yaw_case_id() if yaw else case_id(variant, speed))
+    if out_dir is None:
+        out_dir = resolve_output_dir(variant, speed, yaw)
+    surf_json_path = out_dir / "surface_cp_avg.json"
+    if not surf_json_path.exists():
+        surf_json_path = out_dir / "surface_cp.json"
+    snap_path = out_dir / "snapshot_avg_3d.bin"
+    if not snap_path.exists():
+        snap_path = out_dir / "snapshot_3d.bin"
+    surf = json.loads(surf_json_path.read_text())
     samples = surf["samples"]
     n = len(samples)
     pts_t = np.array([[s["x"], s["y"], s["z"]] for s in samples], dtype=np.float64)
@@ -357,10 +397,12 @@ def process_case(
     comp_drag = {}
     comp_side = {}
     comp_area = {}
+    comp_downforce = {}
     for c in components:
         m = comp == c
         comp_drag[c] = float(np.sum(fvec[m, 0]) * scale)
         comp_side[c] = float(np.sum(fvec[m, 1]) * scale)
+        comp_downforce[c] = float(-np.sum(fvec[m, 2]) * scale)
         comp_area[c] = float(np.sum(area[m]) * scale)
     # grouped breakdown
     grouped_drag = {
@@ -386,22 +428,26 @@ def process_case(
         "gurney": comp_side["gurney"],
     }
 
+    grouped_downforce = {
+        "mainplane": comp_downforce["wing_main"] + comp_downforce["gurney"],
+        "endplates": comp_downforce["endplate_left"] + comp_downforce["endplate_right"],
+        "uprights_clevises": (
+            comp_downforce["swan_neck_upright_left"] + comp_downforce["swan_neck_upright_right"]
+            + comp_downforce["clevis_bracket_left"] + comp_downforce["clevis_bracket_right"]),
+        "gurney": comp_downforce["gurney"],
+    }
+
     U_lat = math.sqrt(max(2.0 * float(surf["q_inf"]), 1e-12))
     lx, ly, lz = (2.2, 2.2, 0.9) if yaw else (2.2, 1.1, 0.9)
-    sep = compute_separation(
-        out_dir / "snapshot_3d.bin",
-        pts_b,
-        nrm_b,
-        comp,
-        area,
-        U_lat,
-        q_inf,
-        lx,
-        ly,
-        lz,
-        yaw,
-        vinfo["pylon_y"],
-    )
+    sep_key = (str(snap_path), yaw, vinfo["pylon_y"], round(U_lat, 8))
+    if sep_cache is not None and sep_key in sep_cache:
+        sep = dict(sep_cache[sep_key])
+    else:
+        sep = compute_separation(
+            snap_path, pts_b, nrm_b, comp, area, U_lat, q_inf, lx, ly, lz, yaw, vinfo["pylon_y"]
+        )
+        if sep_cache is not None:
+            sep_cache[sep_key] = dict(sep)
 
     # Yaw leeward / windward split on body Y halves (leeward = +Y side for this setup)
     yaw_split = {}
@@ -444,7 +490,13 @@ def process_case(
         "L_over_D": ld,
         "pitching_moment_clevis_Nm": my,
         "clevis_axis_xz_m": [x_ref, z_ref],
+        "surface_source": surf_json_path.name,
+        "snapshot_source": snap_path.name,
+        "source_output_dir": str(out_dir),
+        "grid": read_case_grid(out_dir) or {"nx": 352, "ny": 176, "nz": 144, "lx": 2.2, "ly": 1.1, "lz": 0.9},
+        "u_inflow_lat": U_lat,
         "component_drag_N": grouped_drag,
+        "component_downforce_N": grouped_downforce,
         "component_drag_pct": {
             k: (100.0 * v / drag if abs(drag) > 1e-9 else 0.0)
             for k, v in grouped_drag.items()
@@ -455,6 +507,29 @@ def process_case(
         "yaw_metrics": yaw_split,
         "steps": int(surf["step"]),
     }
+
+    meta_path = out_dir / "meta.json"
+    if meta_path.exists():
+        meta = json.loads(meta_path.read_text())
+        fh = meta.get("force_history", [])
+        if fh:
+            re_cd = np.array([h["cd"] for h in fh], dtype=float)
+            re_cz = np.array([h["cz"] for h in fh], dtype=float)
+            metrics["force_history_samples"] = len(fh)
+            metrics["force_history_last_cd"] = float(re_cd[-1])
+            metrics["force_history_last_cz"] = float(re_cz[-1])
+            mean_cd = float(np.mean(re_cd))
+            mean_cz = float(np.mean(re_cz))
+            metrics["force_history_running_mean_cd"] = mean_cd
+            metrics["force_history_running_mean_cz"] = mean_cz
+            if len(fh) >= 3:
+                prev_cd = float(np.mean(re_cd[:-1]))
+                prev_cz = float(np.mean(re_cz[:-1]))
+                drift_cd = 100.0 * abs(mean_cd - prev_cd) / max(abs(mean_cd), 1e-9)
+                drift_cz = 100.0 * abs(mean_cz - prev_cz) / max(abs(mean_cz), 1e-9)
+                metrics["force_history_cd_drift_pct"] = float(drift_cd)
+                metrics["force_history_cz_drift_pct"] = float(drift_cz)
+                metrics["force_history_running_mean_drift_pct"] = float(max(drift_cd, drift_cz))
 
     # Save processed arrays for plotting and later analyses
     np.savez_compressed(
@@ -487,8 +562,9 @@ def compute_spanwise(
         p = npz["p_dim"]
         comp = npz["comp"]
         mask = (comp == "wing_main") | (comp == "gurney")
-        # suction + pressure both contribute to dFz/dy
-        dfz = p * nrm[:, 2] * area * 2.0  # full-wing downforce contribution
+        # suction + pressure contribute to dFz/dy; each half-span sample
+        # contributes once, then mirrors to the negative-Y bins.
+        dfz = p * nrm[:, 2] * area  # half-span downforce contribution
         y_full = np.concatenate([pts[mask, 1], -pts[mask, 1]])
         dfz_full = np.concatenate([dfz[mask], dfz[mask]])
         hist = np.zeros_like(centers)
@@ -496,7 +572,18 @@ def compute_spanwise(
         for k in range(len(centers)):
             hist[k] = np.sum(dfz_full[idx == k])
         dy = edges[1] - edges[0]
+        integral = float(np.sum(hist))
+        fz_mainplane_total = float(2.0 * np.sum(dfz[mask]))
+        rel_err = abs(integral - fz_mainplane_total) / max(abs(fz_mainplane_total), 1e-9)
+        if rel_err >= 0.01:
+            raise AssertionError(
+                f"Spanwise integral check failed for {v}: integral={integral:.2f} N, "
+                f"Fz_mainplane_total={fz_mainplane_total:.2f} N, rel_err={100*rel_err:.2f}%"
+            )
         result[v] = (hist / dy).tolist()
+        result[f"{v}_Fz_mainplane_total_N"] = fz_mainplane_total
+        result[f"{v}_Fz_integral_N"] = integral
+        result[f"{v}_Fz_integral_error_pct"] = 100.0 * rel_err
     return result
 
 
@@ -571,14 +658,16 @@ def main():
     rows = []
     processed = {}
     missing = []
+    sep_cache = {}
     for v in VARIANTS:
         for speed in SPEEDS:
             cid = case_id(v, speed)
-            out_dir = AK_ROOT / "output" / cid
-            if not (out_dir / "surface_cp.json").exists():
+            out_dir = resolve_output_dir(v, speed, False)
+            if not ((out_dir / "surface_cp_avg.json").exists() or (out_dir / "surface_cp.json").exists()):
                 missing.append(cid)
                 continue
-            m = process_case(v, speed, VARIANTS[v], classifiers, yaw=False)
+            m = process_case(v, speed, VARIANTS[v], classifiers, yaw=False,
+                             out_dir=out_dir, sep_cache=sep_cache)
             rows.append(m)
             processed[(v, speed)] = np.load(PROC_DIR / f"{cid}.npz", allow_pickle=True)
             print(
@@ -590,13 +679,16 @@ def main():
     # Yaw case
     yaw_cid = yaw_case_id()
     yaw_metric = None
-    if (AK_ROOT / "output" / yaw_cid / "surface_cp.json").exists():
+    yaw_dir = resolve_output_dir("v4_high_load_gurney", 50, True)
+    if ((yaw_dir / "surface_cp_avg.json").exists() or (yaw_dir / "surface_cp.json").exists()):
         yaw_metric = process_case(
             "v4_high_load_gurney",
             50,
             VARIANTS["v4_high_load_gurney"],
             classifiers,
             yaw=True,
+            out_dir=yaw_dir,
+            sep_cache=sep_cache,
         )
         print(
             f"[CFD YAW] {yaw_cid}: DF={yaw_metric['downforce_N']:.2f} N, "
@@ -613,7 +705,8 @@ def main():
     ):
         span = compute_spanwise(processed)
         np.savez_compressed(
-            DATA_DIR / "spanwise_load.npz", **{k: np.array(v) for k, v in span.items()}
+            DATA_DIR / "spanwise_load.npz",
+            **{k: np.atleast_1d(np.array(v)) for k, v in span.items()},
         )
     # Chordwise Cp at 70 m/s
     if all((v, 70) in processed for v in VARIANTS):

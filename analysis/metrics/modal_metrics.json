@@ -222,5 +222,117 @@
       }
     ],
     "mass_total_kg": 14.6804
+  },
+  "v1_swept_baseline_hollow": {
+    "tag": "v1_swept_baseline_hollow",
+    "msh": "/Users/ajeet/Projects/Crucible-FEA/cad/gt_wing_v1_swept_baseline_full.msh",
+    "nodes": 52849,
+    "frequencies_hz": [
+      46.9684,
+      90.0178,
+      177.406,
+      181.132,
+      330.385,
+      370.499
+    ],
+    "modes": [
+      {
+        "vertical_tip_rms": 0.017355704680085182,
+        "lateral_tip_rms": 0.9949306845664978,
+        "tip_twist_deg_per_unit": 2.0520345760356316,
+        "twist_ratio": 0.00931183752630349,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.016982857137918472,
+        "max_uz": 0.028258156031370163,
+        "max_uy": 0.9997434616088867,
+        "le_te_vertical_diff": 0.011728758923709393,
+        "mean_tip_abs_uz": 0.01710793748497963,
+        "sym_uz_product": -3.925434430129826e-05,
+        "sym_uy_product": 0.9638592004776001,
+        "frequency_hz": 46.9684,
+        "character": "first lateral sway"
+      },
+      {
+        "vertical_tip_rms": 0.604519784450531,
+        "lateral_tip_rms": 0.013497729785740376,
+        "tip_twist_deg_per_unit": 70.73011635692478,
+        "twist_ratio": 0.32096308679390795,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.16853606700897217,
+        "max_uz": 1.0,
+        "max_uy": 0.02194478176534176,
+        "le_te_vertical_diff": 0.936322033405304,
+        "mean_tip_abs_uz": 0.5480054020881653,
+        "sym_uz_product": 0.10677856206893921,
+        "sym_uy_product": -1.0830088967850315e-06,
+        "frequency_hz": 90.0178,
+        "character": "first vertical bending"
+      },
+      {
+        "vertical_tip_rms": 0.8141245245933533,
+        "lateral_tip_rms": 0.08269059658050537,
+        "tip_twist_deg_per_unit": 48.93542086694271,
+        "twist_ratio": 0.22206189589387285,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.1496150940656662,
+        "max_uz": 1.0,
+        "max_uy": 0.13397210836410522,
+        "le_te_vertical_diff": 0.37570905685424805,
+        "mean_tip_abs_uz": 0.8115613162517548,
+        "sym_uz_product": -0.08913996815681458,
+        "sym_uy_product": 5.133099421072984e-07,
+        "frequency_hz": 177.406,
+        "character": "first antisymmetric wing bending (roll)"
+      },
+      {
+        "vertical_tip_rms": 0.7510815858840942,
+        "lateral_tip_rms": 0.13546855747699738,
+        "tip_twist_deg_per_unit": 54.25263829382456,
+        "twist_ratio": 0.24619066319116112,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.23780393600463867,
+        "max_uz": 1.0,
+        "max_uy": 0.22416897118091583,
+        "le_te_vertical_diff": 0.4547523856163025,
+        "mean_tip_abs_uz": 0.7531130313873291,
+        "sym_uz_product": 0.00032411370193585753,
+        "sym_uy_product": -0.00018337041547056288,
+        "frequency_hz": 181.132,
+        "character": "second vertical bending"
+      },
+      {
+        "vertical_tip_rms": 0.21109522879123688,
+        "lateral_tip_rms": 0.17204993963241577,
+        "tip_twist_deg_per_unit": 63.95818536614871,
+        "twist_ratio": 0.2902330387421488,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.9133741855621338,
+        "max_uz": 0.43580594658851624,
+        "max_uy": 0.3966277837753296,
+        "le_te_vertical_diff": 0.669920802116394,
+        "mean_tip_abs_uz": 0.11184908077120781,
+        "sym_uz_product": -0.0034060305915772915,
+        "sym_uy_product": 0.0010001921327784657,
+        "frequency_hz": 330.385,
+        "character": "first upright / local lateral mode"
+      },
+      {
+        "vertical_tip_rms": 0.28542792797088623,
+        "lateral_tip_rms": 0.03326519951224327,
+        "tip_twist_deg_per_unit": 73.02911958496632,
+        "twist_ratio": 0.33139563251315624,
+        "max_abs_disp": 1.000000000001,
+        "max_ux": 0.8621640801429749,
+        "max_uz": 0.7991921305656433,
+        "max_uy": 0.2900909185409546,
+        "le_te_vertical_diff": 1.0727101564407349,
+        "mean_tip_abs_uz": 0.04179963655769825,
+        "sym_uz_product": 0.03357033059000969,
+        "sym_uy_product": -0.0002053664647974074,
+        "frequency_hz": 370.499,
+        "character": "first torsional twist"
+      }
+    ],
+    "mass_total_kg": 6.29865
   }
 }

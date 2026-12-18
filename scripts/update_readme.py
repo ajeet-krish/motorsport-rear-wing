@@ -112,6 +112,15 @@ def main():
             f"- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce {yaw['downforce_N']:.1f} N, drag {yaw['drag_N']:.1f} N, sideforce {yaw['sideforce_N']:.2f} N, suction separation {100 * yaw['separation_area_fraction']:.2f}% (leeward {100 * yaw['separation_area_fraction_plus_y']:.2f}%, windward {100 * yaw['separation_area_fraction_minus_y']:.2f}%)."
         )
         lines.append("")
+    gi_path = METRICS / "grid_independence.json"
+    if gi_path.exists():
+        gi = json.loads(gi_path.read_text())
+        sh = gi.get("shifts_pct", {})
+        gc = gi.get("geometry_checks", {})
+        lines.append(
+            f"- Grid independence (V1, 70 m/s): baseline 6.25 mm vs refined dx = {gc.get('dx_mm', 3.0):.2f} mm; C_L shift {sh.get('CL', 0):.1f}%, C_D shift {sh.get('CD', 0):.1f}%, L/D shift {sh.get('LD', 0):.1f}%; refined mesh resolution: endplate {gc.get('endplate_voxels', 0)} solid voxels, throat {gc.get('throat_cells', 0):.1f} fluid cells, chord {gc.get('chord_cells', 0):.1f} cells."
+        )
+        lines.append("")
     lines.append(
         "Reproduce: `bash scripts/run_cfd_cases.sh 5000`, `python3 scripts/run_fsi_study.py`, `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md for modal and analytical check commands)."
     )
