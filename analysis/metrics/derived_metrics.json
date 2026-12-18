@@ -1,0 +1,77 @@
+{
+  "spanwise_dip": {
+    "v1_swept_baseline": {
+      "station_mean_dFz_dy_N_per_m": 820.3590774536126,
+      "neighbor_mean_dFz_dy_N_per_m": 713.3363876342767,
+      "dip_pct": -15.003116576496001
+    },
+    "v2_straight_track": {
+      "station_mean_dFz_dy_N_per_m": 735.402641296386,
+      "neighbor_mean_dFz_dy_N_per_m": 711.0259857177728,
+      "dip_pct": -3.4283775935425753
+    },
+    "v4_high_load_gurney": {
+      "station_mean_dFz_dy_N_per_m": 1136.6363334655753,
+      "neighbor_mean_dFz_dy_N_per_m": 1149.3117599487298,
+      "dip_pct": 1.1028710333321534
+    }
+  },
+  "suction_retention": {
+    "v1_swept_baseline": {
+      "midspan": {
+        "mean_cp_le": -0.474279383854831,
+        "min_cp_le": -0.7490058541297913,
+        "mean_cp_te": -0.33744019865989683
+      },
+      "upright_station": {
+        "mean_cp_le": -0.6434947708073784,
+        "min_cp_le": -0.8285729885101318,
+        "mean_cp_te": -0.4300629377365112
+      },
+      "suction_retention_ratio": 1.356784192425158,
+      "min_cp_retention_ratio": 1.1062303237573266
+    },
+    "v2_straight_track": {
+      "midspan": {
+        "mean_cp_le": -0.4964532313101432,
+        "min_cp_le": -0.7987641096115112,
+        "mean_cp_te": -0.40146151185035706
+      },
+      "upright_station": {
+        "mean_cp_le": -0.62480849553557,
+        "min_cp_le": -0.7813270092010498,
+        "mean_cp_te": -0.4390487551689148
+      },
+      "suction_retention_ratio": 1.2585445236939974,
+      "min_cp_retention_ratio": 0.97816989997342
+    },
+    "v4_high_load_gurney": {
+      "midspan": {
+        "mean_cp_le": -0.7989269617725822,
+        "min_cp_le": -1.092980146408081,
+        "mean_cp_te": -0.6788885096708933
+      },
+      "upright_station": {
+        "mean_cp_le": -0.8116529058007633,
+        "min_cp_le": -1.0683494806289673,
+        "mean_cp_te": -0.6362423896789551
+      },
+      "suction_retention_ratio": 1.0159287952930591,
+      "min_cp_retention_ratio": 0.9774646722906551
+    }
+  },
+  "gurney_recovery": {
+    "v1_swept_baseline": {
+      "midspan_mean_cp_te": -0.33744019865989683,
+      "midspan_mean_cp_le": -0.474279383854831
+    },
+    "v2_straight_track": {
+      "midspan_mean_cp_te": -0.40146151185035706,
+      "midspan_mean_cp_le": -0.4964532313101432
+    },
+    "v4_high_load_gurney": {
+      "midspan_mean_cp_te": -0.6788885096708933,
+      "midspan_mean_cp_le": -0.7989269617725822
+    }
+  }
+}

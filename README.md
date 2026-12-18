@@ -232,11 +232,36 @@ The external aerodynamic hand-off geometry for each variant is the single closed
 4. Structural FEA: fix the four base mounting hole regions and Z = 0 footplate plane, apply mapped aerodynamic pressure and shear, and evaluate upright root stress at the R2.0 fillet, tongue bearing stress at the M8 precision shoulder shear bolts, and wing deflection at the tip endplates.
 5. Verification loop: compare variant rankings for downforce, drag, mass, maximum deflection and root stress, and feed any required local reinforcement back into hardpoint sizing without altering the suction-side surface.
 
-No CFD or FSI result notebooks are committed in this repository at the Rev B release; the geometry, STEP exports, audit data and this hand-off specification are complete, and the simulation results remain a downstream hand-off task. Reproduction steps:
+The external CFD, one-way FSI, and modal FEA results for the Rev B geometry are documented in `analysis/REPORT.md` with figures in `analysis/figures/` and metrics in `analysis/metrics/`. The geometry, STEP exports, audit data, and the hand-off specification below remain the input basis. Reproduction steps:
 
 1. Validate any native model with the SolidCraft CLI evaluation command on the variant `.sc` file and inspect body closure, volume and mass.
 2. Regenerate all Rev B2 drawing PDFs, 300 DPI PNGs, and the merged package by running `uv run --with reportlab --with pymupdf --with numpy python scripts/generate_drawings.py all`.
 3. Regenerate the matched screenshot set by exporting the seven named Rev B bodies per variant to `<stl_dir>/<variant>__<body>.stl`, rendering the jobs in `scripts/render_jobs.json` with `MESH_DIR=<stl_dir> blender --background --factory-startup --python scripts/render_blender.py -- scripts/render_jobs.json <raw_dir>`, and running `RAW_DIR=<raw_dir> python scripts/compose_screenshots.py` with Pillow and numpy installed.
+
+<!-- ANALYSIS_RESULTS_START -->
+
+### 8.1 Completed CFD, One-Way FSI, and Modal Study (Rev B)
+
+Full report: [analysis/REPORT.md](analysis/REPORT.md). Figures: `analysis/figures/`. Metrics: `analysis/metrics/`.
+
+| 70 m/s case | Downforce (N) | Drag (N) | C_L | C_D | L/D | Suction sep. area % | Throat sep. area % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V1 Swept Baseline | 442.6 | 124.4 | 0.425 | 0.120 | 3.56 | 2.07 | 0.00 |
+| V2 Straight Track | 446.9 | 129.1 | 0.413 | 0.119 | 3.46 | 2.70 | 0.00 |
+| V3 Wide Stance | 423.6 | 123.7 | 0.407 | 0.119 | 3.42 | 2.19 | 0.00 |
+| V4 High-Load Gurney | 775.8 | 231.6 | 0.752 | 0.225 | 3.35 | 3.46 | 0.00 |
+
+- One-way FSI at 70 m/s (7075-T6 uprights, fixed footplates): V1 mid-span deflection 0.649 mm, tip deflection 0.940 mm, mid-span twist -0.154 deg, tip twist -0.155 deg, root fillet peak 2.60 MPa, pocket corner peak 4.43 MPa.
+- V3 wide stance at 70 m/s: mid-span deflection 0.674 mm, tip deflection 0.612 mm, mid-span twist -0.128 deg, tip twist -0.128 deg, root fillet peak 3.40 MPa, pocket corner peak 4.73 MPa.
+- Wide-stance change vs V1: tip deflection -34.9%, mid-span deflection 3.8%, wingtip twist -17.8%, root fillet stress 30.6%, pocket corner stress 6.7%, global aluminum peak -17.1% (negative is a reduction).
+
+- Full-span modal first six modes: V1: 27.3 Hz first lateral sway, 49.7 Hz first vertical bending, 97.3 Hz first antisymmetric wing bending (roll), 99.0 Hz second vertical bending, 187.5 Hz second antisymmetric wing bending (roll), 211.8 Hz first torsional twist; V3: 27.7 Hz first lateral sway, 54.2 Hz first vertical bending, 90.0 Hz second vertical bending, 146.9 Hz first antisymmetric wing bending (roll), 215.4 Hz third vertical bending, 254.3 Hz second antisymmetric wing bending (roll).
+
+- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce 354.7 N, drag 117.0 N, sideforce 5.48 N, suction separation 2.22% (leeward 1.99%, windward 2.46%).
+
+Reproduce: `bash scripts/run_cfd_cases.sh 5000`, `python3 scripts/run_fsi_study.py`, `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md for modal and analytical check commands).
+
+<!-- ANALYSIS_RESULTS_END -->
 
 ## References
 
