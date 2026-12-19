@@ -1,0 +1,132 @@
+{
+  "variants": [
+    {
+      "variant": "v1_swept_baseline",
+      "dx_mm": 3.0,
+      "endplate_voxels": 2,
+      "endplate_voxels_samples": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "throat_fluid_cells": 8,
+      "throat_fluid_cells_samples": [
+        9,
+        9,
+        8,
+        9,
+        11
+      ],
+      "chord_cells": 86.66666666666667,
+      "gurney_12mm_cells_nominal": null,
+      "gurney_vertical_cells_above_290mm": null,
+      "drift_pct": 0.20743847183564515
+    },
+    {
+      "variant": "v2_straight_track",
+      "dx_mm": 3.0,
+      "endplate_voxels": 2,
+      "endplate_voxels_samples": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "throat_fluid_cells": 8,
+      "throat_fluid_cells_samples": [
+        9,
+        9,
+        8,
+        9,
+        11
+      ],
+      "chord_cells": 86.66666666666667,
+      "gurney_12mm_cells_nominal": null,
+      "gurney_vertical_cells_above_290mm": null,
+      "drift_pct": 0.17541330346506895
+    },
+    {
+      "variant": "v3_wide_stance",
+      "dx_mm": 3.0,
+      "endplate_voxels": 2,
+      "endplate_voxels_samples": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "throat_fluid_cells": 8,
+      "throat_fluid_cells_samples": [
+        9,
+        8,
+        8,
+        8,
+        10
+      ],
+      "chord_cells": 86.66666666666667,
+      "gurney_12mm_cells_nominal": null,
+      "gurney_vertical_cells_above_290mm": null,
+      "drift_pct": 0.3328966311352693
+    },
+    {
+      "variant": "v4_high_load_gurney",
+      "dx_mm": 3.0,
+      "endplate_voxels": 2,
+      "endplate_voxels_samples": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "throat_fluid_cells": 8,
+      "throat_fluid_cells_samples": [
+        10,
+        9,
+        8,
+        9,
+        10
+      ],
+      "chord_cells": 86.66666666666667,
+      "gurney_12mm_cells_nominal": 4.0,
+      "gurney_vertical_cells_above_290mm": 5,
+      "drift_pct": 0.18385610031903812
+    }
+  ],
+  "yaw_refined": {
+    "dx_mm": 6.086261980830671,
+    "endplate_voxels": 1,
+    "endplate_voxels_samples": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "chord_cells": 42.71916010498688,
+    "drift_pct": 0.008367882283566956
+  },
+  "checks": [
+    {
+      "variant": "v1_swept_baseline",
+      "passed": true
+    },
+    {
+      "variant": "v2_straight_track",
+      "passed": true
+    },
+    {
+      "variant": "v3_wide_stance",
+      "passed": true
+    },
+    {
+      "variant": "v4_high_load_gurney",
+      "passed": true
+    }
+  ]
+}

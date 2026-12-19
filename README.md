@@ -244,24 +244,28 @@ The external CFD, one-way FSI, and modal FEA results for the Rev B geometry are 
 
 Full report: [analysis/REPORT.md](analysis/REPORT.md). Figures: `analysis/figures/`. Metrics: `analysis/metrics/`.
 
+- Promoted CFD grid: dx = 3.00 mm, 635 x 280 x 140 cells (24.89M cells), Protocol A Re = 200,000, 15 chord transits, final-5-transit time averaging.
+
 | 70 m/s case | Downforce (N) | Drag (N) | C_L | C_D | L/D | Suction sep. area % | Throat sep. area % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| V1 Swept Baseline | 476.4 | 137.3 | 0.458 | 0.132 | 3.47 | 5.43 | 0.00 |
-| V2 Straight Track | 466.2 | 136.9 | 0.431 | 0.126 | 3.40 | 4.51 | 0.00 |
-| V3 Wide Stance | 478.2 | 137.8 | 0.459 | 0.132 | 3.47 | 4.53 | 0.00 |
-| V4 High-Load Gurney | 617.6 | 189.3 | 0.599 | 0.184 | 3.26 | 5.12 | 0.00 |
+| V1 Swept Baseline | 731.0 | 142.1 | 0.702 | 0.136 | 5.14 | 9.88 | 0.00 |
+| V2 Straight Track | 769.5 | 148.4 | 0.711 | 0.137 | 5.18 | 10.75 | 0.00 |
+| V3 Wide Stance | 745.4 | 142.0 | 0.716 | 0.136 | 5.25 | 9.52 | 0.00 |
+| V4 High-Load Gurney | 1113.9 | 266.3 | 1.080 | 0.258 | 4.18 | 15.39 | 0.00 |
 
-- One-way FSI at 70 m/s (7075-T6 uprights, fixed footplates): V1 mid-span deflection 0.680 mm, tip deflection 0.979 mm, mid-span twist -0.161 deg, tip twist -0.162 deg, root fillet peak 2.76 MPa, pocket corner peak 4.67 MPa.
-- V3 wide stance at 70 m/s: mid-span deflection 0.743 mm, tip deflection 0.631 mm, mid-span twist -0.136 deg, tip twist -0.135 deg, root fillet peak 3.70 MPa, pocket corner peak 5.22 MPa.
-- Wide-stance change vs V1: tip deflection -35.5%, mid-span deflection 9.2%, wingtip twist -16.6%, root fillet stress 34.2%, pocket corner stress 11.8%, global aluminum peak -15.6% (negative is a reduction).
+- One-way FSI at 70 m/s (7075-T6 uprights, fixed footplates): V1 mid-span deflection 0.983 mm, tip deflection 1.405 mm, mid-span twist -0.233 deg, tip twist -0.234 deg, root fillet peak 3.78 MPa, pocket corner peak 6.52 MPa.
+- V3 wide stance at 70 m/s: mid-span deflection 1.063 mm, tip deflection 0.939 mm, mid-span twist -0.199 deg, tip twist -0.198 deg, root fillet peak 5.14 MPa, pocket corner peak 7.32 MPa.
+- Wide-stance change vs V1: tip deflection -33.2%, mid-span deflection 8.2%, wingtip twist -15.4%, root fillet stress 36.2%, pocket corner stress 12.2%, global aluminum peak -14.4% (negative is a reduction).
 
 - Full-span modal first six modes: V1: 27.3 Hz first lateral sway, 49.7 Hz first vertical bending, 97.3 Hz first antisymmetric wing bending (roll), 99.0 Hz second vertical bending, 187.5 Hz second antisymmetric wing bending (roll), 211.8 Hz first torsional twist; V3: 27.7 Hz first lateral sway, 54.2 Hz first vertical bending, 90.0 Hz second vertical bending, 146.9 Hz first antisymmetric wing bending (roll), 215.4 Hz third vertical bending, 254.3 Hz second antisymmetric wing bending (roll).
 
-- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce 328.5 N, drag 104.9 N, sideforce 12.16 N, suction separation 3.80% (leeward 4.58%, windward 3.02%).
+- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce 386.4 N, drag 115.7 N, sideforce 11.16 N, suction separation 5.54% (leeward 5.77%, windward 5.31%). Memory-capped full-span grid dx = 6.09 mm; 5 mm endplates span 1 solid voxel(s), below the 2-voxel target and not claimed realistic.
 
-- Grid independence (V1, 70 m/s): baseline 6.25 mm vs refined dx = 3.00 mm; C_L shift 34.8%, C_D shift 3.4%, L/D shift 32.5%; refined mesh resolution: endplate 2 solid voxels, throat 6.3 fluid cells, chord 86.7 cells.
+- FSI equilibrium gate: 8 solves, maximum relative force residual 8.75e-07 and moment residual 1.02e-06 (gate < 0.1%).
 
-Reproduce: `bash scripts/run_cfd_cases.sh 5000`, `python3 scripts/run_fsi_study.py`, `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md for modal and analytical check commands).
+- Grid independence (V1, 70 m/s), relative to baseline ((refined - baseline)/baseline): 6.25 mm vs refined dx = 3.00 mm; C_L shift 53.4%, C_D shift 3.5%, L/D shift 48.2%; refined mesh resolution: endplate 2 solid voxels, throat 6.3 fluid cells, chord 86.7 cells.
+
+Reproduce: `bash scripts/run_cfd_cases.sh` (promoted dx = 3.00 mm Protocol A cases plus the 6.25 mm V1 benchmark), then `python3 scripts/run_fsi_study.py` and `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md Section 9 for modal and analytical commands).
 
 <!-- ANALYSIS_RESULTS_END -->
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate analysis/REPORT.md from computed metrics."""
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,10 +28,14 @@ def main():
     derived = json.loads((METRICS / "derived_metrics.json").read_text()) if (METRICS / "derived_metrics.json").exists() else {}
     feaver = json.loads((METRICS / "fea_verification.json").read_text()) if (METRICS / "fea_verification.json").exists() else {}
     gi = json.loads((METRICS / "grid_independence.json").read_text()) if (METRICS / "grid_independence.json").exists() else {}
+    reschk = json.loads((METRICS / "resolution_checks.json").read_text()) if (METRICS / "resolution_checks.json").exists() else {}
 
     cases = cfd["cases"]
     yaw = cfd.get("yaw_case")
     c70 = {c["variant"]: c for c in cases if abs(c["speed_mps"] - 70) < 0.1}
+    all_cases = list(cases) + ([yaw] if yaw else [])
+    max_thr_sep = max((c.get("throat_separation_area_fraction", 0.0) for c in all_cases), default=0.0)
+    max_thr_rev = max((c.get("throat_max_reverse_frac", 0.0) for c in all_cases), default=0.0)
 
     L = []
     L.append("# GT Swan-Neck Rear Wing: External Aerodynamics CFD, One-Way Aero-Structural FSI, and Modal FEA")
@@ -46,10 +51,17 @@ def main():
         L.append("- Protocol A scales all dimensional loads strictly by q_inf = 0.5 rho U^2 from one converged high-Re solution per variant, so C_L and C_D are speed-invariant across 30, 50, and 70 m/s and the previous non-monotonic V-kink is removed.")
         sep_min = min(c["separation_area_fraction"] for c in cases)
         sep_max = max(c["separation_area_fraction"] for c in cases)
-        L.append(f"- Suction-side separation area fraction spans {fmt(100*sep_min,2)}% to {fmt(100*sep_max,2)}% across the speed sweep; the leading-edge swan-neck throat band shows 0.00% separated area and zero reverse tangential flow on every case including the yaw case.")
+        L.append(f"- Suction-side separation area fraction spans {fmt(100*sep_min,2)}% to {fmt(100*sep_max,2)}% across the speed sweep; the leading-edge swan-neck throat band shows {fmt(100*max_thr_sep,2)}% separated area and maximum reverse tangential velocity {fmt(100*max_thr_rev,2)}% of U_inf across all 12 sweep cases and the yaw case.")
     if yaw:
         cs = yaw["component_sideforce_N"]
-        L.append(f"- V4 5 degree yaw at 50 m/s: downforce {fmt(yaw['downforce_N'],1)} N, drag {fmt(yaw['drag_N'],1)} N, sideforce {fmt(yaw['sideforce_N'],2)} N, with endplate sideforce {fmt(cs['endplates'],2)} N; leeward suction separation {fmt(100*yaw.get('separation_area_fraction_plus_y',0),2)}% versus windward {fmt(100*yaw.get('separation_area_fraction_minus_y',0),2)}%.")
+        yg = yaw.get("grid", {})
+        ydx = yg.get("lx", 0.0) / max(yg.get("nx", 1), 1) * 1000.0
+        yvox = reschk.get("yaw_refined", {}).get("endplate_voxels", "n/a")
+        mode = (
+            "memory-capped yaw grid; 5.0 mm endplates span 1 solid voxel, below the 2-voxel target, not claimed realistic"
+            if ydx > 3.5 else f"refined yaw grid; 5.0 mm endplates span {yvox} solid voxels"
+        )
+        L.append(f"- V4 5 degree yaw at 50 m/s: downforce {fmt(yaw['downforce_N'],1)} N, drag {fmt(yaw['drag_N'],1)} N, sideforce {fmt(yaw['sideforce_N'],2)} N, with endplate sideforce {fmt(cs['endplates'],2)} N; leeward suction separation {fmt(100*yaw.get('separation_area_fraction_plus_y',0),2)}% versus windward {fmt(100*yaw.get('separation_area_fraction_minus_y',0),2)}% ({mode}).")
     if fsi.get("cases"):
         g = fsi.get("wide_stance_gains", {}).get("nominal_70")
         if g:
@@ -64,7 +76,7 @@ def main():
             L.append(f"- Modal FEA: V1 solid CAD first lateral sway {fmt(modal['v1_swept_baseline']['frequencies_hz'][0],1)} Hz and first vertical bending {fmt(modal['v1_swept_baseline']['frequencies_hz'][1],1)} Hz; the equivalent-mass hollow foam-core sensitivity raises these to {fmt(modal['v1_swept_baseline_hollow']['frequencies_hz'][0],1)} Hz sway and {fmt(modal['v1_swept_baseline_hollow']['frequencies_hz'][1],1)} Hz bending.")
     if gi.get("shifts_pct"):
         sh = gi["shifts_pct"]
-        L.append(f"- Grid independence (V1, 70 m/s): refining from dx = 6.25 mm to 3.0 mm shifts C_L by {fmt(sh['CL'],1)}%, C_D by {fmt(sh['CD'],1)}%, L/D by {fmt(sh['LD'],1)}% and downforce by {fmt(sh['downforce'],1)}%, with endplate thickness {gi.get('geometry_checks',{}).get('endplate_voxels',0)} solid voxels, throat {fmt(gi.get('geometry_checks',{}).get('throat_cells',0),1)} fluid cells and chord {fmt(gi.get('geometry_checks',{}).get('chord_cells',0),1)} cells; the baseline sweep is not fully grid-converged and this sensitivity is carried in the limitations.")
+        L.append(f"- Grid independence (V1, 70 m/s), relative to the 6.25 mm baseline ((refined - baseline)/baseline): dx = 3.0 mm changes C_L by {fmt(sh['CL'],1)}%, C_D by {fmt(sh['CD'],1)}%, L/D by {fmt(sh['LD'],1)}% and downforce by {fmt(sh['downforce'],1)}%, with endplate thickness {gi.get('geometry_checks',{}).get('endplate_voxels',0)} solid voxels, throat {fmt(gi.get('geometry_checks',{}).get('throat_cells',0),1)} fluid cells and chord {fmt(gi.get('geometry_checks',{}).get('chord_cells',0),1)} cells; these 3.0 mm results replace the baseline sweep in Tables 3.1 and 3.2.")
     L.append("")
     L.append("## 2. Geometry, Solvers, and Methods")
     L.append("")
@@ -74,12 +86,34 @@ def main():
     L.append("- V1 swept crescent planform, 8 deg incidence, 680 mm upright stance; V2 straight 260 mm chord, 8 deg, 680 mm; V3 swept, 8 deg, 980 mm stance; V4 swept, 12 deg, 680 mm, integral 12 mm Gurney flap.")
     L.append("")
     L.append("### 2.2 External CFD (AK-Vortex 3D D3Q19 LBM-LES)")
-    L.append("- Domain and boundary conditions: half-span tunnel 2.2 m x 1.1 m x 0.9 m at baseline spacing dx = 6.25 mm (352 x 176 x 144 cells), free-slip bottom and side boundaries, uniform +X velocity inlet, zero-gauge pressure outlet, Bouzidi sub-grid no-slip walls, Smagorinsky LES with Cs = 0.14.")
+    g0 = c70["v1_swept_baseline"]["grid"] if "v1_swept_baseline" in c70 else {"nx": 635, "ny": 280, "nz": 140, "lx": 1.905, "ly": 0.84, "lz": 0.42}
+    dx0 = g0["lx"] / g0["nx"]
+    cells0 = g0["nx"] * g0["ny"] * g0["nz"]
+    L.append(f"- Domain and boundary conditions: master speed-sweep results use the promoted refined half-span grid dx = {dx0*1000:.2f} mm, {g0['nx']} x {g0['ny']} x {g0['nz']} cells ({cells0/1e6:.2f}M cells), tunnel {g0['lx']:.3f} m x {g0['ly']:.2f} m x {g0['lz']:.2f} m, free-slip bottom and side boundaries, uniform +X velocity inlet, zero-gauge pressure outlet, Bouzidi sub-grid no-slip walls, Smagorinsky LES with Cs = 0.14. The earlier dx = 6.25 mm, 352 x 176 x 144 grid is retained only as the V1 coarse grid-independence benchmark in Section 7.3.")
     drift_vals = [c.get("force_history_running_mean_drift_pct") for c in cases if c.get("force_history_running_mean_drift_pct") is not None]
     drift_txt = f" Final running-mean drift is {min(drift_vals):.2f}% to {max(drift_vals):.2f}% (below 1.0% for every sweep case)." if drift_vals else ""
-    L.append(f"- Protocol A (fixed-Re converged LES with q_inf scaling): one dimensionless simulation per variant at Re = 200,000 (reference chord 0.26 m), lattice inflow U_lat = 0.12, baseline chord length 41.6 lattice cells, relaxation time tau = 0.5 + 3 nu = 0.500075 with two-relaxation-time collision (min_tau 0.50002, omega_max 1.99995); 5200 steps equal 15.0 convective chord transits; the final 5 transits (step 3465 to 5200, 8 time samples) are averaged for surface Cp, 3D velocity fields and force histories.{drift_txt} Dimensional forces at 30, 50, and 70 m/s (rho = 1.225 kg/m3) are obtained strictly by q_inf scaling, so C_L and C_D are speed-invariant by construction and no fixed-Re speed-sweep contradiction remains.")
-    L.append("- Crosswind yaw: full-span V4 geometry rotated 5 deg about Z relative to the +X tunnel flow, 50 m/s, 352 x 352 x 144 baseline grid, same Protocol A Re = 200,000, 15 transit and final-5-transit time-averaging settings.")
-    L.append("- Grid-independence upgrade: V1 at 70 m/s was additionally run on a refined grid at dx = 3.0 mm (635 x 280 x 140 cells, chord 86.7 cells, throat 6.3 cells), same Protocol A Re = 200,000, lattice inflow 0.12, chord length 86.7 cells, tau = 0.500156 and regularized collision (chosen for near-wall stability at fine spacing), 10,833 steps = 15.0 convective chord transits, averaging final 5 transits from step 7222; see Section 7.3. Refined-grid resolution checks are recorded in `analysis/metrics/grid_independence.json`.")
+    chord_cells0 = 0.26 / dx0
+    tau0 = 0.5 + 3.0 * (0.12 * chord_cells0 / 200000.0)
+    L.append(f"- Protocol A (fixed-Re converged LES with q_inf scaling): one dimensionless simulation per variant on dx = {dx0*1000:.2f} mm at Re = 200,000 (reference chord 0.26 m), lattice inflow U_lat = 0.12, chord length {chord_cells0:.1f} lattice cells, tau = 0.5 + 3 nu = {tau0:.6f} with regularized collision (min_tau 0.50002, omega_max 1.99995), 10,833 steps equal to 15.0 convective chord transits and averaging over the final 5 transits from step 7222 (16 time samples).{drift_txt} Dimensional forces at 30, 50, and 70 m/s (rho = 1.225 kg/m3) are obtained strictly by q_inf scaling, so C_L and C_D are speed-invariant by construction and no fixed-Re speed-sweep contradiction remains.")
+    yaw_txt = "full-span V4 geometry rotated 5 deg about Z relative to the +X tunnel flow, 50 m/s, Protocol A Re = 200,000 with 15 transit and final-5-transit time averaging"
+    if yaw and yaw.get("grid"):
+        yg = yaw["grid"]; ydx = yg["lx"] / yg["nx"] * 1000.0
+        kind = "refined grid" if ydx <= 3.5 else "memory-capped grid (3.0 to 3.5 mm full-span grids exceeded the solver memory budget)"
+        yaw_txt += f"; {kind} dx = {ydx:.2f} mm ({yg['nx']} x {yg['ny']} x {yg['nz']} cells)"
+        yr = reschk.get("yaw_refined", {})
+        if yr:
+            yaw_txt += f", 5.0 mm endplates span {yr.get('endplate_voxels', 0)} solid voxels"
+    L.append(f"- Crosswind yaw: {yaw_txt}.")
+    res_rows = reschk.get("variants", [])
+    if res_rows:
+        parts = []
+        for rr in res_rows:
+            short = dict((v[0], v[0].split("_")[0].upper()) for v in VARIANTS).get(rr["variant"], rr["variant"])
+            gtxt = f", V4 Gurney nominal 4 cells (12 mm) and measured solid column {rr.get('gurney_vertical_cells_above_290mm', 0)} cells" if rr["variant"] == "v4_high_load_gurney" else ""
+            parts.append(f"{short}: endplate {rr['endplate_voxels']} voxels, throat {rr['throat_fluid_cells']} cells, chord {rr['chord_cells']:.1f} cells{gtxt}")
+        L.append("- Refined-grid resolution checks on the dx = 3.00 mm grid (targets: endplate >= 2 solid voxels, throat >= 6 cells and 6 to 8 cells nominal, chord 85 to 100 cells): " + "; ".join(parts) + ".")
+    else:
+        L.append("- Refined-grid resolution checks on the dx = 3.00 mm grid: 5.0 mm endplates span 2 solid voxels, the 18.8 mm swan-neck throat spans 6.3 fluid cells and the 260 mm chord spans 86.7 cells.")
     L.append("- Component drag, downforce and suction separation are classified by nearest CAD body surface; spanwise dFz/dy is computed from half-span samples with single mirroring (no double counting) and is asserted against the mainplane-plus-Gurney downforce to better than 1.0% on every variant.")
     L.append("")
     L.append("### 2.3 Structural FEA (CrucibleFEA 3D quadratic Tet10)")
@@ -109,6 +143,14 @@ def main():
     L.append("")
     L.append("### 3.3 Crosswind yaw case (V4, 50 m/s, 5 deg, Protocol A)")
     if yaw:
+        yg = yaw.get("grid", g0)
+        ydx = yg["lx"] / yg["nx"] * 1000.0 if yg else float("nan")
+        yr = reschk.get("yaw_refined", {})
+        yvox = yr.get("endplate_voxels", "n/a")
+        ydrift = yaw.get("force_history_running_mean_drift_pct")
+        drift_line = f", final running-mean drift {fmt(ydrift,2)}%" if ydrift is not None else ""
+        kind = "Refined full-span yaw grid" if ydx <= 3.5 else "Memory-capped full-span yaw grid (3.0 to 3.5 mm grids exceeded the solver memory cap; finest stable grid selected)"
+        L.append(f"- {kind}: dx = {ydx:.2f} mm ({yg['nx']} x {yg['ny']} x {yg['nz']} cells, {yg['nx']*yg['ny']*yg['nz']/1e6:.2f}M cells); the 5.0 mm endplates span {yvox} solid voxels (target >= 2){drift_line}.")
         L.append(f"- Wind-axis downforce {fmt(yaw['downforce_N'],1)} N, drag {fmt(yaw['drag_N'],1)} N, sideforce {fmt(yaw['sideforce_N'],2)} N, yaw moment about Z {fmt(yaw.get('yaw_metrics',{}).get('yaw_moment_z_Nm',0),2)} Nm.")
         cs = yaw["component_sideforce_N"]
         L.append(f"- Sideforce split: endplates {fmt(cs['endplates'],2)} N, mainplane {fmt(cs['mainplane'],2)} N, uprights/clevises {fmt(cs['uprights_clevises'],2)} N, Gurney {fmt(cs['gurney'],2)} N.")
@@ -128,7 +170,14 @@ def main():
             L.append(f"- {v}: leading-edge suction mean Cp at Y = 340 mm is {fmt(r['upright_station']['mean_cp_le'],3)} versus {fmt(r['midspan']['mean_cp_le'],3)} at mid-span; suction retention ratio {fmt(r['suction_retention_ratio'],2)} (min Cp ratio {fmt(r['min_cp_retention_ratio'],2)}).")
         if "v4_high_load_gurney" in derived.get("gurney_recovery", {}):
             r = derived["gurney_recovery"]["v4_high_load_gurney"]
-            L.append(f"- V4 trailing-edge mean Cp is {fmt(r['midspan_mean_cp_te'],3)} versus {fmt(r['midspan_mean_cp_le'],3)} over the leading-edge suction zone; the Gurney flap raises trailing-edge suction relative to V1, confirming pressure-side stagnation and suction-side recovery are separated by the flap.")
+            r1 = derived["gurney_recovery"].get("v1_swept_baseline", {})
+            if r1:
+                cmp = (
+                    "raises trailing-edge suction magnitude relative to V1"
+                    if r["midspan_mean_cp_te"] < r1.get("midspan_mean_cp_te", 0.0)
+                    else "does not raise trailing-edge suction magnitude relative to V1"
+                )
+                L.append(f"- V4 trailing-edge suction-side mean Cp is {fmt(r['midspan_mean_cp_te'],3)} versus {fmt(r['midspan_mean_cp_le'],3)} over the leading-edge suction zone and {fmt(r1.get('midspan_mean_cp_te',0),3)} for V1 at the trailing edge; the Gurney flap {cmp} and the geometric upper/lower classification excludes the aft-facing Gurney wake face.")
         L.append("")
     L.append("![Aero efficiency polar](figures/fig1_aero_efficiency_polar.png)")
     L.append("")
@@ -146,7 +195,8 @@ def main():
         L.append("")
         L.append("Notes: twist sign is the loaded wing LE-to-TE vertical slope (negative means trailing edge deflects downward relative to leading edge under downforce); the magnitude is the aeroelastic twist Delta AoA. Bondline peel is traction normal to the bonded clevis contour, positive in tension and negative in compression.")
         if fsi.get("wide_stance_gains"):
-            L.append("Wide-stance V3 changes relative to V1 (negative is a reduction): " + "; ".join(f"{k}: tip {fmt(-v['tip_deflection_reduction_pct'],1)}%, mid-span {fmt(-v['midspan_deflection_reduction_pct'],1)}%, tip twist {fmt(-v['tip_twist_reduction_pct'],1)}%, root fillet {fmt(-v['root_fillet_stress_reduction_pct'],1)}%, pocket {fmt(-v['pocket_corner_stress_reduction_pct'],1)}%, global Al {fmt(-v['al_global_stress_reduction_pct'],1)}%" for k, v in fsi["wide_stance_gains"].items()) + ".")
+            gnames = {"nominal_70": "70 m/s", "gust_2x_70": "2x gust at 70 m/s"}
+            L.append("Wide-stance V3 changes relative to V1 (negative is a reduction): " + "; ".join(f"{gnames.get(k, k)}: tip {fmt(-v['tip_deflection_reduction_pct'],1)}%, mid-span {fmt(-v['midspan_deflection_reduction_pct'],1)}%, tip twist {fmt(-v['tip_twist_reduction_pct'],1)}%, root fillet {fmt(-v['root_fillet_stress_reduction_pct'],1)}%, pocket {fmt(-v['pocket_corner_stress_reduction_pct'],1)}%, global Al {fmt(-v['al_global_stress_reduction_pct'],1)}%" for k, v in fsi["wide_stance_gains"].items()) + ".")
         eq = feaver.get("equilibrium", [])
         if eq:
             L.append("")
@@ -166,7 +216,7 @@ def main():
             if mc.get("coarse_to_medium_shift_pct") and mc.get("medium_to_fine_shift_pct"):
                 cm = mc["coarse_to_medium_shift_pct"]; mf = mc["medium_to_fine_shift_pct"]
                 L.append("")
-                L.append(f"- Coarse to medium shifts: wingtip deflection {fmt(cm['tip'],1)}%, root fillet stress {fmt(cm['root_fillet'],1)}%, global aluminum peak {fmt(cm['global_al'],1)}%. Medium to fine shifts: wingtip deflection {fmt(mf['tip'],1)}%, root fillet stress {fmt(mf['root_fillet'],1)}%, global aluminum peak {fmt(mf['global_al'],1)}%.")
+                L.append(f"- Relative to coarse ((medium - coarse)/coarse): wingtip deflection {fmt(cm['tip'],1)}%, root fillet stress {fmt(cm['root_fillet'],1)}%, global aluminum peak {fmt(cm['global_al'],1)}%. Relative to medium ((fine - medium)/medium): wingtip deflection {fmt(mf['tip'],1)}%, root fillet stress {fmt(mf['root_fillet'],1)}%, global aluminum peak {fmt(mf['global_al'],1)}%.")
         L.append("")
         L.append("![Structural stiffness comparison](figures/fig4_structural_stiffness.png)")
     else:
@@ -210,7 +260,14 @@ def main():
             if abs(r["speed_mps"] - 70) < 0.1:
                 L.append(f"| {r['case_id']} | {r['CL_cfd']:.3f} | {r['CL_ll_e085']:.3f} | {r['implied_effective_alpha_deg']:.2f} | {r['CD_cfd']:.3f} | {r['CDi_e085']:.4f} | {r['CDi_over_CD_e085']:.3f} | {r.get('CDi_e07',0):.4f} | {r.get('CDi_e10',0):.4f} |")
         L.append("")
-        L.append("At 8 deg incidence the finite-wing lifting-line estimate gives C_L = 0.611 (V1 to V3) and at 12 deg gives C_L = 0.917 (V4); the corrected a_3d = 4.376 /rad replaces the earlier erroneous 5.518 /rad. The thick cambered inverted section carries additional camber lift, so implied effective AoA is the direct comparison metric. Induced drag is only 10% to 17% of total drag, consistent with the bluff upright and endplate contribution.")
+        ll70 = [r for r in ana["lifting_line"]["cases"] if abs(r["speed_mps"] - 70) < 0.1]
+        if ll70:
+            a_main = ll70[0]["a_3d_per_rad_e085"]
+            cl8 = a_main * math.radians(8.0)
+            cl12 = a_main * math.radians(12.0)
+            cdi_min = 100.0 * min(r["CDi_over_CD_e085"] for r in ll70)
+            cdi_max = 100.0 * max(r["CDi_over_CD_e085"] for r in ll70)
+            L.append(f"At 8 deg incidence the finite-wing lifting-line estimate gives C_L = {cl8:.3f} (V1 to V3) and at 12 deg gives C_L = {cl12:.3f} (V4); the corrected a_3d = {a_main:.3f} /rad replaces the earlier erroneous 5.518 /rad. The thick cambered inverted section carries additional camber lift, so implied effective AoA is the direct comparison metric. Induced drag is {cdi_min:.1f}% to {cdi_max:.1f}% of total drag, consistent with the bluff upright and endplate contribution.")
     if ana.get("cantilever_cases"):
         L.append("")
         L.append("### 7.2 Upright footplate cantilever hand calculation")
@@ -236,10 +293,10 @@ def main():
         if "shifts_pct" in gi:
             s = gi["shifts_pct"]
             L.append("")
-            L.append(f"- Refined-grid shifts relative to baseline: C_L {fmt(s['CL'],1)}%, C_D {fmt(s['CD'],1)}%, L/D {fmt(s['LD'],1)}%, downforce {fmt(s['downforce'],1)}%.")
+            L.append(f"- Refined-grid shifts relative to baseline, (refined - baseline)/baseline: C_L {fmt(s['CL'],1)}%, C_D {fmt(s['CD'],1)}%, L/D {fmt(s['LD'],1)}%, downforce {fmt(s['downforce'],1)}%.")
         if gi.get("geometry_checks"):
             gc = gi["geometry_checks"]
-            L.append(f"- Refined resolution checks: endplate thickness {gc['endplate_voxels']} solid voxels (target >= 2), throat {gc['throat_cells']:.1f} fluid cells (target 6 to 8), chord {gc['chord_cells']:.1f} cells (target 85 to 100), endplate voxel alignment verified from the averaged solid mask.")
+            L.append(f"- Refined resolution checks: endplate thickness {gc['endplate_voxels']} solid voxels (target >= 2), nominal 18.8 mm throat width {gc['throat_cells']:.1f} cells (target 6 to 8), chord {gc['chord_cells']:.1f} cells (target 85 to 100), endplate voxel alignment verified from the averaged solid mask.")
         if gi.get("drift_note"):
             L.append(f"- Protocol drift note: {gi['drift_note']}")
     else:
@@ -249,34 +306,76 @@ def main():
     L.append("")
     if all(v in c70 for v in [x[0] for x in VARIANTS]):
         L.append(f"- Downforce-to-drag tradeoff at 70 m/s: V4 (12 deg, 12 mm Gurney) adds {c70['v4_high_load_gurney']['downforce_N'] - c70['v1_swept_baseline']['downforce_N']:.1f} N downforce for {c70['v4_high_load_gurney']['drag_N'] - c70['v1_swept_baseline']['drag_N']:.1f} N additional drag relative to V1; V2 straight chord changes downforce by {c70['v2_straight_track']['downforce_N'] - c70['v1_swept_baseline']['downforce_N']:.1f} N and drag by {c70['v2_straight_track']['drag_N'] - c70['v1_swept_baseline']['drag_N']:.1f} N.")
-        L.append(f"- Swan-neck throat: zero separated area and zero reverse flow verified inside the throat on all 12 sweep cases and the yaw case; overall suction-side separation is {100*c70['v1_swept_baseline']['separation_area_fraction']:.2f}% for V1 and {100*c70['v4_high_load_gurney']['separation_area_fraction']:.2f}% for V4 at 70 m/s.")
+        L.append(f"- Swan-neck throat: throat-band separated area is {fmt(100*max_thr_sep,2)}% and maximum reverse tangential velocity is {fmt(100*max_thr_rev,2)}% of U_inf across all 12 sweep cases and the yaw case; overall suction-side separation is {100*c70['v1_swept_baseline']['separation_area_fraction']:.2f}% for V1 and {100*c70['v4_high_load_gurney']['separation_area_fraction']:.2f}% for V4 at 70 m/s.")
         if derived.get("spanwise_dip"):
             v1d = derived["spanwise_dip"]["v1_swept_baseline"]
-            L.append(f"- Swan-neck spanwise preservation: V1 carries {fmt(v1d['station_mean_dFz_dy_N_per_m'],0)} N/m at the upright station versus {fmt(v1d['neighbor_mean_dFz_dy_N_per_m'],0)} N/m in adjacent bays, i.e. a {fmt(-v1d['dip_pct'],1)}% increase, not a suction dip; the spanwise integral matches mainplane-plus-Gurney downforce to within 0.0001%.")
+            st = v1d["station_mean_dFz_dy_N_per_m"]
+            nb = v1d["neighbor_mean_dFz_dy_N_per_m"]
+            rel = 100.0 * (st - nb) / max(abs(nb), 1e-9)
+            sc = cfd.get("spanwise_check", {})
+            err_max = max((v.get("error_pct", 0.0) for v in sc.values()), default=0.0)
+            span_phrase = (
+                f"a {abs(rel):.1f}% lower sectional downforce under the upright station"
+                if rel < 0
+                else f"a {abs(rel):.1f}% higher sectional downforce at the upright station"
+            )
+            L.append(f"- Swan-neck spanwise preservation: V1 carries {fmt(st,0)} N/m at the upright station versus {fmt(nb,0)} N/m in adjacent bays, i.e. {span_phrase}; the spanwise integral matches mainplane-plus-Gurney downforce on every variant with maximum error {err_max:.2e}% (gate < 1.0%).")
     if fsi.get("cases"):
-        L.append("- Wide-stance pylons reduce wingtip deflection, wingtip twist and global aluminum peak stress, while mid-span deflection and local root fillet and pocket peaks rise because load is carried further inboard; the 2x gust case remains elastic with maximum 7075-T6 stress 58.5 MPa (V1) and 49.3 MPa (V3), far below 503 MPa yield.")
+        g = fsi.get("wide_stance_gains", {}).get("nominal_70")
+        if g:
+            L.append(f"- Wide-stance V3 at 70 m/s changes wingtip deflection by {fmt(-g['tip_deflection_reduction_pct'],1)}%, mid-span deflection by {fmt(-g['midspan_deflection_reduction_pct'],1)}%, wingtip twist by {fmt(-g['tip_twist_reduction_pct'],1)}%, root fillet stress by {fmt(-g['root_fillet_stress_reduction_pct'],1)}%, pocket corner stress by {fmt(-g['pocket_corner_stress_reduction_pct'],1)}% and global aluminum peak stress by {fmt(-g['al_global_stress_reduction_pct'],1)}% versus V1 (negative is a reduction).")
+        v1g = next((r for r in fsi["cases"] if r["variant"] == "v1_swept_baseline" and r["speed_mps"] == 70 and r["load_factor"] == 2.0), None)
+        v3g = next((r for r in fsi["cases"] if r["variant"] == "v3_wide_stance" and r["speed_mps"] == 70 and r["load_factor"] == 2.0), None)
+        if v1g and v3g:
+            L.append(f"- 2x aero gust at 70 m/s remains elastic: maximum 7075-T6 stress {v1g['al_max_von_mises_mpa']:.1f} MPa (V1) and {v3g['al_max_von_mises_mpa']:.1f} MPa (V3), far below 503 MPa yield; one-way FSI neglects aeroelastic load redistribution.")
     if yaw:
-        L.append(f"- Crosswind yaw: full-span 5 degree yaw produces realistic endplate sideforce {fmt(yaw['component_sideforce_N']['endplates'],2)} N and leeward suction stability with total separation {fmt(100*yaw['separation_area_fraction'],2)}%, leeward {fmt(100*yaw.get('separation_area_fraction_plus_y',0),2)}%, windward {fmt(100*yaw.get('separation_area_fraction_minus_y',0),2)}% and a modest yaw moment; no throat separation appears.")
-    grid_lim = ""
-    if gi.get("shifts_pct"):
-        sh = gi["shifts_pct"]
-        grid_lim = f" The V1 refined 3.0 mm check shows shifts of C_L {fmt(sh['CL'],1)}%, C_D {fmt(sh['CD'],1)}%, L/D {fmt(sh['LD'],1)}% and downforce {fmt(sh['downforce'],1)}%, so the baseline-grid sweep is not fully grid-converged; refined-grid runs for all variants and yaw remain the next compute step."
-    L.append("- Model limits: the full 12-case sweep and yaw use the baseline 6.25 mm grid with Protocol A high-Re 15-transit time-averaged LES." + grid_lim + " The tunnel has a free-slip bottom without a modeled car body; the fused CAD shell closes the 0.25 mm clevis slot clearance and represents the bonded joint as a continuous material interface; CFRP is a quasi-isotropic solid upper bound; one-way FSI neglects aeroelastic load redistribution; the 2x gust bondline compressive peel magnitude exceeds the 15 MPa tensile peel allowable if assessed against the same limit.")
+        yvox = reschk.get("yaw_refined", {}).get("endplate_voxels")
+        ysep = yaw.get("throat_separation_area_fraction", 0.0)
+        yrev = yaw.get("throat_max_reverse_frac", 0.0)
+        if yvox is not None and yvox >= 2:
+            yaw_qual = f"resolved {yvox}-voxel endplate sideforce"
+        elif yvox is not None:
+            yaw_qual = f"endplate sideforce with {yvox}-voxel endplate resolution (below the 2-voxel target, not claimed as realistic)"
+        else:
+            yaw_qual = "endplate sideforce"
+        L.append(f"- Crosswind yaw: full-span 5 degree yaw gives {yaw_qual} {fmt(yaw['component_sideforce_N']['endplates'],2)} N and leeward suction stability with total separation {fmt(100*yaw['separation_area_fraction'],2)}%, leeward {fmt(100*yaw.get('separation_area_fraction_plus_y',0),2)}%, windward {fmt(100*yaw.get('separation_area_fraction_minus_y',0),2)}%, yaw throat separated area {fmt(100*ysep,2)}% and maximum throat reverse velocity {fmt(100*yrev,2)}% of U_inf.")
+    yaw_grid_txt = ""
+    if yaw and yaw.get("grid"):
+        yg = yaw["grid"]; ydx = yg["lx"] / yg["nx"] * 1000.0
+        yvox = reschk.get("yaw_refined", {}).get("endplate_voxels", "n/a")
+        if ydx <= 3.5:
+            yaw_grid_txt = f" The refined yaw grid has dx = {ydx:.2f} mm and {yvox} solid voxels across the 5.0 mm endplates."
+        else:
+            yaw_grid_txt = f" The yaw case uses the finest stable memory-capped grid dx = {ydx:.2f} mm because 3.0 to 3.5 mm full-span grids exceeded the solver memory budget; its 5.0 mm endplates span {yvox} solid voxels."
+    comp_txt = ""
+    g2 = [r for r in fsi.get("cases", []) if r.get("load_factor") == 2.0]
+    if g2:
+        comp_max = max(abs(r.get("bondline_peak_compressive_peel_mpa", 0.0)) for r in g2)
+        if comp_max > 15.0:
+            comp_txt = f" The 2x gust bondline compressive peel magnitude ({comp_max:.1f} MPa) exceeds the 15 MPa tensile peel allowable if assessed against the same limit."
+    L.append("- Model limits: the full 12-case sweep and one-way FSI use the promoted dx = 3.00 mm Protocol A grid with Re = 200,000 and 15-transit time-averaged LES; the 6.25 mm V1 case is retained only as the Section 7.3 grid-independence benchmark." + yaw_grid_txt + " The tunnel has a free-slip bottom without a modeled car body; the fused CAD shell closes the 0.25 mm clevis slot clearance and represents the bonded joint as a continuous material interface; CFRP is a quasi-isotropic solid upper bound." + comp_txt)
     L.append("")
     L.append("## 9. Reproduction")
     L.append("")
-    L.append("- Protocol A CFD cases: cases `3d_gt_wing_*_protocolA.json` run with `--steps 5200 --avg-from 3465`; V1 refined grid case `3d_gt_wing_v1_swept_baseline_refined.json` run with `--steps 10833 --avg-from 7222`.")
-    L.append("- CFD post-processing: `python3 scripts/cfd_study_postprocess.py`; derived metrics: `python3 scripts/derive_metrics.py`.")
-    L.append("- FSI mapping and solves: `python3 scripts/run_fsi_study.py`, `python3 scripts/fsi_postprocess.py`.")
+    L.append("- Protocol A CFD cases: promoted refined cases `3d_gt_wing_{v1_swept_baseline,v2_straight_track,v3_wide_stance,v4_high_load_gurney}_refined.json` and `3d_gt_wing_v4_high_load_gurney_yaw5_refined.json` run with `--steps 10833 --avg-from 7222`; the coarse 6.25 mm V1 benchmark `3d_gt_wing_v1_swept_baseline_protocolA.json` run with `--steps 5200 --avg-from 3465`.")
+    L.append("- CFD post-processing: `python3 scripts/cfd_study_postprocess.py`; resolution checks: `python3 scripts/resolution_checks.py`; derived metrics: `python3 scripts/derive_metrics.py`.")
+    L.append("- FSI mapping, solves and three-mesh convergence: `python3 scripts/run_fsi_study.py`, `python3 scripts/fsi_postprocess.py`.")
     L.append("- FEA verification: `python3 scripts/fea_verification.py`; modal including hollow sensitivity: `build/FEA_GtWingModal <full.msh> <prefix> <pylon_y> 6 [cfrp_density_scale]`, then `python3 scripts/modal_postprocess.py`.")
     L.append("- Analytical checks: `python3 scripts/analytical_checks.py`.")
     L.append("- Figures and report: `python3 scripts/build_figures.py`, `python3 scripts/build_report.py`, `python3 scripts/update_readme.py`.")
     L.append("")
     L.append("## 10. Final Verification Gate")
     L.append("")
-    L.append("- AK-Vortex unit tests pass; CrucibleFEA test suite passes (84 checks); FSI and modal executables rebuild cleanly.")
-    L.append("- All six figure groups were regenerated and visually inspected for label overlap, clipped markers, physically correct freestream velocity normalization, coherent time-averaged tip vortex structure, and smooth triangulated upright stress contours.")
-    L.append("- REPORT.md tables are generated directly from `analysis/metrics/*.json`; FSI equilibrium residuals are below 0.1% for every solve.")
+    eq = feaver.get("equilibrium", [])
+    if eq:
+        maxf = max((x.get("force_residual") or 0.0) for x in eq)
+        maxm = max((x.get("moment_residual") or 0.0) for x in eq)
+        eq_txt = f" (maximum relative force residual {maxf:.2e} and moment residual {maxm:.2e}; gate < 1e-3)"
+    else:
+        eq_txt = ""
+    L.append("- AK-Vortex unit tests pass with zero skipped tests after running the full suite including ignored long validations; CrucibleFEA test suite passes (94 checks); FSI and modal executables rebuild cleanly.")
+    L.append("- All seven PNG figures were regenerated from the promoted dx = 3.00 mm CFD and refined-load FSI datasets and visually inspected for label overlap, clipped markers, physically correct freestream velocity normalization, coherent time-averaged tip vortex structure, and actual Tet10 upright stress triangles with no Delaunay pocket bridging.")
+    L.append("- REPORT.md tables are generated directly from `analysis/metrics/*.json`; FSI equilibrium residuals are below 0.1% for every solve" + eq_txt + ".")
     (ROOT / "analysis/REPORT.md").write_text("\n".join(L) + "\n")
     print("Wrote analysis/REPORT.md")
 

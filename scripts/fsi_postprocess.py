@@ -43,6 +43,12 @@ def main():
                 s = load_summary(vd["short"], speed, gust)
                 if s is None:
                     continue
+                for rk in ("equilibrium_force_relative_residual", "equilibrium_moment_relative_residual"):
+                    rv = s.get(rk)
+                    if rv is None or abs(float(rv)) >= 1.0e-3:
+                        raise AssertionError(
+                            f"FSI equilibrium gate failed for {vkey} {speed} m/s gust={gust}: {rk}={rv}"
+                        )
                 row = {
                     "variant": vkey,
                     "variant_label": vd["label"],

@@ -57,14 +57,16 @@ def check_geometry(out_dir: Path, case_json: Path):
 def main():
     import cfd_study_postprocess as csp
 
-    cfd = json.loads((METRICS / "cfd_metrics.json").read_text())
-    base = next(c for c in cfd["cases"] if c["variant"] == "v1_swept_baseline" and abs(c["speed_mps"] - 70) < 0.1)
+    baseline_dir = AK_ROOT / "output/3d_gt_wing_v1_swept_baseline_protocolA"
     refined_dir = AK_ROOT / "output/3d_gt_wing_v1_swept_baseline_refined"
     refined_case = AK_ROOT / "cases/3d_gt_wing_v1_swept_baseline_refined.json"
     if not (refined_dir / "surface_cp_avg.json").exists() and not (refined_dir / "surface_cp.json").exists():
         print("Refined V1 output missing; cannot build grid independence table")
         return
     clf = csp.ComponentClassifier("v1_swept_baseline")
+    base = csp.process_case("v1_swept_baseline", 70, csp.VARIANTS["v1_swept_baseline"],
+                            {"v1_swept_baseline": clf}, out_dir=baseline_dir,
+                            cid_override="grid_baseline_v1_u70")
     ref = csp.process_case("v1_swept_baseline", 70, csp.VARIANTS["v1_swept_baseline"],
                            {"v1_swept_baseline": clf}, out_dir=refined_dir,
                            cid_override="grid_refined_v1_u70")
@@ -79,11 +81,13 @@ def main():
          "CL": ref["CL"], "CD": ref["CD"], "L_over_D": ref["L_over_D"],
          "downforce_N": ref["downforce_N"], "drag_N": ref["drag_N"]},
     ]
+    # Convention: shift relative to the baseline/coarse solution.
     shifts = {
-        "CL": 100.0 * (rows[1]["CL"] - rows[0]["CL"]) / rows[1]["CL"],
-        "CD": 100.0 * (rows[1]["CD"] - rows[0]["CD"]) / rows[1]["CD"],
-        "LD": 100.0 * (rows[1]["L_over_D"] - rows[0]["L_over_D"]) / rows[1]["L_over_D"],
-        "downforce": 100.0 * (rows[1]["downforce_N"] - rows[0]["downforce_N"]) / rows[1]["downforce_N"],
+        "CL": 100.0 * (rows[1]["CL"] - rows[0]["CL"]) / rows[0]["CL"],
+        "CD": 100.0 * (rows[1]["CD"] - rows[0]["CD"]) / rows[0]["CD"],
+        "LD": 100.0 * (rows[1]["L_over_D"] - rows[0]["L_over_D"]) / rows[0]["L_over_D"],
+        "downforce": 100.0 * (rows[1]["downforce_N"] - rows[0]["downforce_N"]) / rows[0]["downforce_N"],
+        "convention": "relative to baseline/coarse, (refined - baseline) / baseline * 100",
     }
     geom = check_geometry(refined_dir, refined_case)
     out = {

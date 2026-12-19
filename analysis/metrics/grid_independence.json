@@ -24,10 +24,11 @@
     }
   ],
   "shifts_pct": {
-    "CL": 34.82187431628039,
-    "CD": 3.4089497948569956,
-    "LD": 32.52156846282102,
-    "downforce": 34.82187431628039
+    "CL": 53.425706785824794,
+    "CD": 3.5292605139057547,
+    "LD": 48.19550146909154,
+    "downforce": 53.42570678582478,
+    "convention": "relative to baseline/coarse, (refined - baseline) / baseline * 100"
   },
   "geometry_checks": {
     "dx_mm": 3.0,
@@ -116,15 +117,15 @@
       "gurney": 0.0
     },
     "suction_area_m2": 0.172521,
-    "separation_area_m2": 9.900000000000001e-05,
-    "separation_area_fraction": 0.0005738431843079973,
-    "separation_area_fraction_plus_y": 0.0005738431843079973,
+    "separation_area_m2": 0.017046,
+    "separation_area_fraction": 0.09880536282539516,
+    "separation_area_fraction_plus_y": 0.09880536282539516,
     "separation_area_fraction_minus_y": 0.0,
     "throat_area_m2": 0.000567,
     "throat_separation_area_fraction": 0.0,
     "throat_max_reverse_frac": 0.0,
     "throat_samples": 63,
-    "suction_fluid_samples": 19069,
+    "suction_fluid_samples": 19169,
     "yaw_metrics": {},
     "steps": 10833,
     "force_history_samples": 16,

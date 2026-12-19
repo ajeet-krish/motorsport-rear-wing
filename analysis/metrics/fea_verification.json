@@ -4,57 +4,57 @@
       "variant": "v1_swept_baseline",
       "speed_mps": 30,
       "load_factor": 1.0,
-      "force_residual": 8.56559e-07,
-      "moment_residual": 9.99632e-07
+      "force_residual": 8.69309e-07,
+      "moment_residual": 1.02145e-06
     },
     {
       "variant": "v1_swept_baseline",
       "speed_mps": 50,
       "load_factor": 1.0,
-      "force_residual": 8.43223e-07,
-      "moment_residual": 9.75058e-07
+      "force_residual": 8.564e-07,
+      "moment_residual": 1.01592e-06
     },
     {
       "variant": "v1_swept_baseline",
       "speed_mps": 70,
       "load_factor": 1.0,
-      "force_residual": 8.19623e-07,
-      "moment_residual": 9.4269e-07
+      "force_residual": 8.39244e-07,
+      "moment_residual": 9.81714e-07
     },
     {
       "variant": "v1_swept_baseline",
       "speed_mps": 70,
       "load_factor": 2.0,
-      "force_residual": 7.89391e-07,
-      "moment_residual": 9.07682e-07
+      "force_residual": 8.75223e-07,
+      "moment_residual": 1.01871e-06
     },
     {
       "variant": "v3_wide_stance",
       "speed_mps": 30,
       "load_factor": 1.0,
-      "force_residual": 4.99148e-07,
-      "moment_residual": 4.67885e-07
+      "force_residual": 5.18917e-07,
+      "moment_residual": 5.0062e-07
     },
     {
       "variant": "v3_wide_stance",
       "speed_mps": 50,
       "load_factor": 1.0,
-      "force_residual": 5.35547e-07,
-      "moment_residual": 4.96116e-07
+      "force_residual": 5.17618e-07,
+      "moment_residual": 4.88153e-07
     },
     {
       "variant": "v3_wide_stance",
       "speed_mps": 70,
       "load_factor": 1.0,
-      "force_residual": 5.12879e-07,
-      "moment_residual": 4.47717e-07
+      "force_residual": 5.30017e-07,
+      "moment_residual": 4.76241e-07
     },
     {
       "variant": "v3_wide_stance",
       "speed_mps": 70,
       "load_factor": 2.0,
-      "force_residual": 5.28483e-07,
-      "moment_residual": 4.74176e-07
+      "force_residual": 5.43347e-07,
+      "moment_residual": 4.94129e-07
     }
   ],
   "mesh_convergence": {
@@ -64,53 +64,55 @@
         "nodes": 11128,
         "tet10": 5412,
         "dofs": 33384,
-        "tip_mm": 0.901271,
-        "mid_mm": 0.619833,
-        "tip_twist_deg": -0.147741,
-        "root_fillet_mpa": 1.02633,
-        "pocket_corner_mpa": 4.28077,
-        "global_al_mpa": 28.3527,
-        "equilibrium_force_residual": 5.11383e-07,
-        "equilibrium_moment_residual": 6.60059e-07
+        "tip_mm": 1.29053,
+        "mid_mm": 0.895151,
+        "tip_twist_deg": -0.212774,
+        "root_fillet_mpa": 1.38821,
+        "pocket_corner_mpa": 6.01316,
+        "global_al_mpa": 40.843,
+        "equilibrium_force_residual": 5.34137e-07,
+        "equilibrium_moment_residual": 6.92266e-07
       },
       {
         "level": "medium",
         "nodes": 26523,
         "tet10": 13595,
         "dofs": 79569,
-        "tip_mm": 0.978539,
-        "mid_mm": 0.680118,
-        "tip_twist_deg": -0.161932,
-        "root_fillet_mpa": 2.75835,
-        "pocket_corner_mpa": 4.66664,
-        "global_al_mpa": 33.0473,
-        "equilibrium_force_residual": 8.17287e-07,
-        "equilibrium_moment_residual": 9.54594e-07
+        "tip_mm": 1.40548,
+        "mid_mm": 0.982633,
+        "tip_twist_deg": -0.233581,
+        "root_fillet_mpa": 3.77663,
+        "pocket_corner_mpa": 6.52372,
+        "global_al_mpa": 47.7662,
+        "equilibrium_force_residual": 8.73418e-07,
+        "equilibrium_moment_residual": 1.00764e-06
       },
       {
         "level": "fine",
         "nodes": 72253,
         "tet10": 42440,
         "dofs": 216759,
-        "tip_mm": 0.923708,
-        "mid_mm": 0.636719,
-        "tip_twist_deg": -0.152062,
-        "root_fillet_mpa": 2.88839,
-        "pocket_corner_mpa": 4.98284,
-        "global_al_mpa": 34.7979,
-        "equilibrium_force_residual": 9.96042e-09,
-        "equilibrium_moment_residual": 1.41307e-08
+        "tip_mm": 1.32072,
+        "mid_mm": 0.916855,
+        "tip_twist_deg": -0.218339,
+        "root_fillet_mpa": 3.9894,
+        "pocket_corner_mpa": 6.97658,
+        "global_al_mpa": 50.0517,
+        "equilibrium_force_residual": 9.82795e-09,
+        "equilibrium_moment_residual": 1.42437e-08
       }
     ],
     "medium_to_fine_shift_pct": {
-      "tip": -5.935966777379873,
-      "root_fillet": 4.502162104147976,
-      "global_al": 5.030763350661961
+      "tip": -6.030679910066324,
+      "root_fillet": 5.633858757675491,
+      "global_al": 4.78476412191047,
+      "convention": "relative to medium, (fine - medium) / medium * 100"
     },
     "coarse_to_medium_shift_pct": {
-      "tip": 7.896261671737151,
-      "root_fillet": 62.79188645385828,
-      "global_al": 14.205699104011527
+      "tip": 8.907193168698141,
+      "root_fillet": 172.05033820531474,
+      "global_al": 16.950762676590834,
+      "convention": "relative to coarse, (medium - coarse) / coarse * 100"
     }
   }
 }

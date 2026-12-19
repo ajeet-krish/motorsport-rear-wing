@@ -35,6 +35,14 @@ def main():
         "Full report: [analysis/REPORT.md](analysis/REPORT.md). Figures: `analysis/figures/`. Metrics: `analysis/metrics/`."
     )
     lines.append("")
+    if c70:
+        g0 = next(iter(c70.values()))["grid"]
+        dx0 = g0["lx"] / g0["nx"] * 1000.0
+        cells0 = g0["nx"] * g0["ny"] * g0["nz"]
+        lines.append(
+            f"- Promoted CFD grid: dx = {dx0:.2f} mm, {g0['nx']} x {g0['ny']} x {g0['nz']} cells ({cells0/1e6:.2f}M cells), Protocol A Re = 200,000, 15 chord transits, final-5-transit time averaging."
+        )
+        lines.append("")
     if all(
         v in c70
         for v in (
@@ -108,21 +116,42 @@ def main():
         lines.append("")
     yaw = cfd.get("yaw_case")
     if yaw:
+        yaw_suffix = ""
+        if yaw.get("grid"):
+            ydx = yaw["grid"]["lx"] / yaw["grid"]["nx"] * 1000.0
+            res_path = METRICS / "resolution_checks.json"
+            vox = None
+            if res_path.exists():
+                vox = json.loads(res_path.read_text()).get("yaw_refined", {}).get("endplate_voxels")
+            if ydx > 3.5:
+                yaw_suffix = f" Memory-capped full-span grid dx = {ydx:.2f} mm; 5 mm endplates span {vox} solid voxel(s), below the 2-voxel target and not claimed realistic."
+            else:
+                yaw_suffix = f" Refined grid dx = {ydx:.2f} mm; 5 mm endplates span {vox} solid voxels."
         lines.append(
-            f"- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce {yaw['downforce_N']:.1f} N, drag {yaw['drag_N']:.1f} N, sideforce {yaw['sideforce_N']:.2f} N, suction separation {100 * yaw['separation_area_fraction']:.2f}% (leeward {100 * yaw['separation_area_fraction_plus_y']:.2f}%, windward {100 * yaw['separation_area_fraction_minus_y']:.2f}%)."
+            f"- Crosswind yaw case (V4, 50 m/s, 5 deg): downforce {yaw['downforce_N']:.1f} N, drag {yaw['drag_N']:.1f} N, sideforce {yaw['sideforce_N']:.2f} N, suction separation {100 * yaw['separation_area_fraction']:.2f}% (leeward {100 * yaw['separation_area_fraction_plus_y']:.2f}%, windward {100 * yaw['separation_area_fraction_minus_y']:.2f}%)." + yaw_suffix
         )
         lines.append("")
+    feaver_path = METRICS / "fea_verification.json"
+    if feaver_path.exists():
+        eq = json.loads(feaver_path.read_text()).get("equilibrium", [])
+        if eq:
+            maxf = max((x.get("force_residual") or 0.0) for x in eq)
+            maxm = max((x.get("moment_residual") or 0.0) for x in eq)
+            lines.append(
+                f"- FSI equilibrium gate: {len(eq)} solves, maximum relative force residual {maxf:.2e} and moment residual {maxm:.2e} (gate < 0.1%)."
+            )
+            lines.append("")
     gi_path = METRICS / "grid_independence.json"
     if gi_path.exists():
         gi = json.loads(gi_path.read_text())
         sh = gi.get("shifts_pct", {})
         gc = gi.get("geometry_checks", {})
         lines.append(
-            f"- Grid independence (V1, 70 m/s): baseline 6.25 mm vs refined dx = {gc.get('dx_mm', 3.0):.2f} mm; C_L shift {sh.get('CL', 0):.1f}%, C_D shift {sh.get('CD', 0):.1f}%, L/D shift {sh.get('LD', 0):.1f}%; refined mesh resolution: endplate {gc.get('endplate_voxels', 0)} solid voxels, throat {gc.get('throat_cells', 0):.1f} fluid cells, chord {gc.get('chord_cells', 0):.1f} cells."
+            f"- Grid independence (V1, 70 m/s), relative to baseline ((refined - baseline)/baseline): 6.25 mm vs refined dx = {gc.get('dx_mm', 3.0):.2f} mm; C_L shift {sh.get('CL', 0):.1f}%, C_D shift {sh.get('CD', 0):.1f}%, L/D shift {sh.get('LD', 0):.1f}%; refined mesh resolution: endplate {gc.get('endplate_voxels', 0)} solid voxels, throat {gc.get('throat_cells', 0):.1f} fluid cells, chord {gc.get('chord_cells', 0):.1f} cells."
         )
         lines.append("")
     lines.append(
-        "Reproduce: `bash scripts/run_cfd_cases.sh 5000`, `python3 scripts/run_fsi_study.py`, `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md for modal and analytical check commands)."
+        "Reproduce: `bash scripts/run_cfd_cases.sh` (promoted dx = 3.00 mm Protocol A cases plus the 6.25 mm V1 benchmark), then `python3 scripts/run_fsi_study.py` and `bash scripts/run_all_analysis.sh` (see analysis/REPORT.md Section 9 for modal and analytical commands)."
     )
     lines.append("")
     lines.append(END_MARK)

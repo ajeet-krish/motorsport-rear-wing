@@ -40,17 +40,26 @@ def main():
         fine = rows[-1]
         med = rows[-2]
         out["mesh_convergence"]["medium_to_fine_shift_pct"] = {
-            "tip": 100.0 * (fine["tip_mm"] - med["tip_mm"]) / fine["tip_mm"],
-            "root_fillet": 100.0 * (fine["root_fillet_mpa"] - med["root_fillet_mpa"]) / fine["root_fillet_mpa"],
-            "global_al": 100.0 * (fine["global_al_mpa"] - med["global_al_mpa"]) / fine["global_al_mpa"],
+            "tip": 100.0 * (fine["tip_mm"] - med["tip_mm"]) / med["tip_mm"],
+            "root_fillet": 100.0 * (fine["root_fillet_mpa"] - med["root_fillet_mpa"]) / med["root_fillet_mpa"],
+            "global_al": 100.0 * (fine["global_al_mpa"] - med["global_al_mpa"]) / med["global_al_mpa"],
+            "convention": "relative to medium, (fine - medium) / medium * 100",
         }
         if len(rows) >= 3:
             coarse = rows[0]
             out["mesh_convergence"]["coarse_to_medium_shift_pct"] = {
-                "tip": 100.0 * (med["tip_mm"] - coarse["tip_mm"]) / med["tip_mm"],
-                "root_fillet": 100.0 * (med["root_fillet_mpa"] - coarse["root_fillet_mpa"]) / med["root_fillet_mpa"],
-                "global_al": 100.0 * (med["global_al_mpa"] - coarse["global_al_mpa"]) / med["global_al_mpa"],
+                "tip": 100.0 * (med["tip_mm"] - coarse["tip_mm"]) / coarse["tip_mm"],
+                "root_fillet": 100.0 * (med["root_fillet_mpa"] - coarse["root_fillet_mpa"]) / coarse["root_fillet_mpa"],
+                "global_al": 100.0 * (med["global_al_mpa"] - coarse["global_al_mpa"]) / coarse["global_al_mpa"],
+                "convention": "relative to coarse, (medium - coarse) / coarse * 100",
             }
+    for e in out["equilibrium"]:
+        f_res = e.get("force_residual")
+        m_res = e.get("moment_residual")
+        if f_res is None or m_res is None or abs(f_res) >= 1.0e-3 or abs(m_res) >= 1.0e-3:
+            raise AssertionError(
+                f"FSI equilibrium residual gate failed for {e['variant']} {e['speed_mps']} m/s x{e['load_factor']}: force={f_res}, moment={m_res}"
+            )
     (METRICS / "fea_verification.json").write_text(json.dumps(out, indent=2) + "\n")
     print("Wrote FEA verification metrics")
 

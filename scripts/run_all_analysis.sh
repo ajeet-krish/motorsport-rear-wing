@@ -10,6 +10,7 @@ python3 scripts/modal_postprocess.py
 python3 scripts/analytical_checks.py
 python3 scripts/derive_metrics.py
 python3 scripts/grid_independence.py
+python3 scripts/resolution_checks.py
 python3 scripts/build_figures.py
 python3 scripts/build_report.py
 python3 scripts/update_readme.py

@@ -16,6 +16,9 @@ from matplotlib.cm import ScalarMappable
 from matplotlib.lines import Line2D
 from matplotlib.tri import Triangulation
 import numpy as np
+from scipy.interpolate import griddata
+from scipy.ndimage import gaussian_filter
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 AK_ROOT = Path("/Users/ajeet/Projects/aerodynamics/AK-Vortex")
@@ -70,27 +73,22 @@ def fig1_polar(metrics):
     all_cl = [c["CL"] for c in cases]
     cd_max = max(all_cd) * 1.16
     cl_max = max(all_cl) * 1.18
+    x_lab = 0.18 * cd_max
     for ld in (2, 3, 4, 5):
         x = np.linspace(0, min(cd_max, cl_max / ld), 80)
         ax.plot(x, ld * x, ls=(0, (1, 2)), lw=0.8, color="#9ca3af")
-        if ld in (4, 5):
-            # place labels inside the top and right border
-            x_lab = min(cd_max * 0.97, cl_max * 0.96 / ld)
-            ax.text(
-                x_lab,
-                ld * x_lab * 0.96,
-                f"L/D = {ld}",
-                fontsize=7,
-                color="#6b7280",
-                ha="right",
-                va="top",
-            )
-    offsets = {
-        "v1_swept_baseline": (-54, -28),
-        "v2_straight_track": (14, -30),
-        "v3_wide_stance": (-20, 24),
-        "v4_high_load_gurney": (-78, 12),
-    }
+        ax.text(
+            x_lab,
+            ld * x_lab + 0.018 * cl_max,
+            f"L/D = {ld}",
+            fontsize=7,
+            color="#6b7280",
+            ha="left",
+            va="bottom",
+            bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.75),
+        )
+    cluster_labels = []
+    v4_label = None
     for v in VCOL:
         rows = sorted(
             [c for c in cases if c["variant"] == v], key=lambda r: r["speed_mps"]
@@ -114,20 +112,53 @@ def fig1_polar(metrics):
                 linewidth=0.6,
                 zorder=4,
             )
-        # Label the 70 m/s design point, not the 30 m/s point.
         r70 = next((r for r in rows if abs(r["speed_mps"] - 70.0) < 0.1), rows[-1])
-        xytext = offsets.get(v, (8, 8))
+        text = f"{VSHORT[v]} (70 m/s, L/D={r70['L_over_D']:.2f})"
+        if v == "v4_high_load_gurney":
+            v4_label = (r70["CD"], r70["CL"], text, VCOL[v])
+        else:
+            cluster_labels.append((r70["CL"], r70["CD"], text, VCOL[v]))
+
+    # V1-V3 cluster in the same high-efficiency pocket: place their labels in
+    # one left-hand column sorted by actual C_L so leaders never cross.
+    cluster_labels.sort(key=lambda t: t[0], reverse=True)
+    if cluster_labels:
+        mid_cl = float(np.mean([t[0] for t in cluster_labels]))
+        spacing = max(0.075 * cl_max, 0.055)
+        n = len(cluster_labels)
+        for i, (cl_v, cd_v, text, col) in enumerate(cluster_labels):
+            y_lab = mid_cl + 0.5 * (n - 1) * spacing - i * spacing
+            ax.annotate(
+                text,
+                xy=(cd_v, cl_v),
+                xytext=(0.47 * cd_max, y_lab),
+                textcoords="data",
+                color=col,
+                fontsize=8,
+                fontweight="bold",
+                ha="right",
+                va="center",
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.82),
+                arrowprops=dict(
+                    arrowstyle="-", color=col, lw=0.8, shrinkA=0, shrinkB=2
+                ),
+                zorder=6,
+            )
+    if v4_label is not None:
+        cd_v, cl_v, text, col = v4_label
         ax.annotate(
-            f"{VSHORT[v]} (70 m/s, L/D={r70['L_over_D']:.2f})",
-            (r70["CD"], r70["CL"]),
-            xytext=xytext,
+            text,
+            xy=(cd_v, cl_v),
+            xytext=(-12, 18),
             textcoords="offset points",
-            color=VCOL[v],
+            color=col,
             fontsize=8,
             fontweight="bold",
-            arrowprops=dict(
-                arrowstyle="-", color=VCOL[v], lw=0.8, shrinkA=0, shrinkB=2
-            ),
+            ha="right",
+            va="bottom",
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.82),
+            arrowprops=dict(arrowstyle="-", color=col, lw=0.8, shrinkA=0, shrinkB=2),
+            zorder=6,
         )
     handles = [
         Line2D(
@@ -265,7 +296,7 @@ def fig3_cp():
         ax.set_title(title, fontweight="bold")
         ax.set_xlim(*xlim)
         ax.set_ylim(1.2, -2.2)  # aero convention: negative Cp upward
-    axes[0].set_ylabel("Pressure coefficient  $C_p$ (negative suction upward)")
+    axes[0].set_ylabel("Pressure coefficient  $C_p$ (suction / negative $C_p$ upward)")
     # Third panel: trailing-edge / Gurney recovery zoom, same Cp orientation.
     ax = axes[2]
     for v in ("v1_swept_baseline", "v4_high_load_gurney"):
@@ -319,150 +350,96 @@ def load_fsi_summary(vshort, speed, gust=False):
 
 def fig4_stiffness():
     speeds = [30, 50, 70]
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.6), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.8), dpi=300)
     max_y = 0.0
-    for vkey, vshort, marker in [
-        ("v1_swept_baseline", "v1", "o"),
-        ("v3_wide_stance", "v3", "s"),
-    ]:
+    gust_labels = []
+    gust_twist_labels = []
+    for vkey, vshort, marker in [("v1_swept_baseline", "v1", "o"), ("v3_wide_stance", "v3", "s")]:
         mids, tips, twists = [], [], []
         for sp in speeds:
             s = load_fsi_summary(vshort, sp)
             if s is None:
-                mids.append(np.nan)
-                tips.append(np.nan)
-                twists.append(np.nan)
+                mids.append(np.nan); tips.append(np.nan); twists.append(np.nan)
             else:
                 mids.append(s["midspan_deflection_mm"])
                 tips.append(s["tip_deflection_mm"])
                 twists.append(abs(s["tip_twist_deg"]))
         sg = load_fsi_summary(vshort, 70, gust=True)
         label = VLAB[vkey]
-        axes[0].plot(
-            speeds,
-            mids,
-            marker=marker,
-            color=VCOL[vkey],
-            lw=1.6,
-            label=f"{label} mid-span",
-            markersize=5,
-        )
-        axes[0].plot(
-            speeds,
-            tips,
-            marker=marker,
-            color=VCOL[vkey],
-            lw=1.0,
-            ls=(0, (4, 2)),
-            alpha=0.8,
-            label=f"{label} wingtip",
-            markersize=5,
-        )
-        axes[1].plot(
-            speeds,
-            twists,
-            marker=marker,
-            color=VCOL[vkey],
-            lw=1.6,
-            label=label,
-            markersize=5,
-        )
+        axes[0].plot(speeds, mids, marker=marker, color=VCOL[vkey], lw=1.6,
+                     label=f"{label} mid-span", markersize=5)
+        axes[0].plot(speeds, tips, marker=marker, color=VCOL[vkey], lw=1.0,
+                     ls=(0, (4, 2)), alpha=0.8, label=f"{label} wingtip", markersize=5)
+        axes[1].plot(speeds, twists, marker=marker, color=VCOL[vkey], lw=1.6, label=label, markersize=5)
+        max_y = max(max_y, max([x for x in mids if np.isfinite(x)] + [x for x in tips if np.isfinite(x)] + [0.0]))
         if sg:
-            gm = sg["midspan_deflection_mm"]
-            gt = sg["tip_deflection_mm"]
+            gm = sg["midspan_deflection_mm"]; gt = sg["tip_deflection_mm"]
             gtw = abs(sg["tip_twist_deg"])
             max_y = max(max_y, gm, gt)
-            axes[0].scatter(
-                [70],
-                [gm],
-                facecolors="none",
-                edgecolors=VCOL[vkey],
-                s=64,
-                marker=marker,
-                lw=1.4,
-                zorder=5,
-            )
-            axes[0].scatter(
-                [70],
-                [gt],
-                facecolors="none",
-                edgecolors=VCOL[vkey],
-                s=64,
-                marker=marker,
-                lw=1.4,
-                zorder=5,
-            )
-            axes[0].annotate(
-                f"{VSHORT[vkey]} gust mid {gm:.2f}",
-                (70, gm),
-                xytext=(-70, 10 if vkey == "v1_swept_baseline" else -14),
-                textcoords="offset points",
-                fontsize=6.6,
-                color=VCOL[vkey],
-            )
-            axes[0].annotate(
-                f"{VSHORT[vkey]} gust tip {gt:.2f}",
-                (70, gt),
-                xytext=(-74, 4 if vkey == "v3_wide_stance" else -12),
-                textcoords="offset points",
-                fontsize=6.6,
-                color=VCOL[vkey],
-            )
-            axes[1].scatter(
-                [70],
-                [gtw],
-                facecolors="none",
-                edgecolors=VCOL[vkey],
-                s=64,
-                marker=marker,
-                lw=1.4,
-                zorder=5,
-            )
-            axes[1].annotate(
-                f"{VSHORT[vkey]} gust {gtw:.3f}",
-                (70, gtw),
-                xytext=(-64, 8),
-                textcoords="offset points",
-                fontsize=6.6,
-                color=VCOL[vkey],
-            )
+            axes[0].scatter([70], [gm], facecolors="none", edgecolors=VCOL[vkey], s=64,
+                            marker=marker, lw=1.4, zorder=5)
+            axes[0].scatter([70], [gt], facecolors="none", edgecolors=VCOL[vkey], s=64,
+                            marker=marker, lw=1.4, zorder=5)
+            gust_labels.append((gm, f"{VSHORT[vkey]} gust mid {gm:.2f}", VCOL[vkey]))
+            gust_labels.append((gt, f"{VSHORT[vkey]} gust tip {gt:.2f}", VCOL[vkey]))
+            axes[1].scatter([70], [gtw], facecolors="none", edgecolors=VCOL[vkey], s=64,
+                            marker=marker, lw=1.4, zorder=5)
+            gust_twist_labels.append((gtw, f"{VSHORT[vkey]} gust {gtw:.3f}", VCOL[vkey]))
     max_y = max(max_y, 1.0)
-    axes[0].set_ylim(0, 1.15 * max_y)
-    axes[0].set_xlim(25, 78)
+    y_top = 1.18 * max_y
+    axes[0].set_ylim(0, y_top)
+    axes[0].set_xlim(25, 80)
+    # Anchor each gust label directly to its exact (70, y_val) marker.
+    # Labels are sorted by actual y_val and given a minimum vertical gap so
+    # they can never swap or overlap.
+    gust_labels.sort(key=lambda t: t[0])
+    n = len(gust_labels)
+    if n:
+        min_gap = 0.055 * y_top
+        label_ys = [t[0] for t in gust_labels]
+        for i in range(1, n):
+            if label_ys[i] - label_ys[i - 1] < min_gap:
+                label_ys[i] = label_ys[i - 1] + min_gap
+        if label_ys[-1] > 0.97 * y_top:
+            shift = label_ys[-1] - 0.97 * y_top
+            label_ys = [ly - shift for ly in label_ys]
+        for i in range(n - 2, -1, -1):
+            if label_ys[i + 1] - label_ys[i] < min_gap:
+                label_ys[i] = label_ys[i + 1] - min_gap
+        for (yv, text, col), ly in zip(gust_labels, label_ys):
+            axes[0].annotate(text, xy=(70, yv), xytext=(57.5, ly),
+                             textcoords="data", fontsize=6.4, color=col,
+                             va="center", ha="right",
+                             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
+                             arrowprops=dict(arrowstyle="-", color=col, lw=0.6, alpha=0.8))
     axes[0].set_xlabel("Vehicle speed (m/s)")
     axes[0].set_ylabel("Vertical deflection (mm)")
-    axes[0].set_title(
-        "Bending Stiffness: Mid-span and Wingtip Deflection", fontweight="bold"
-    )
+    axes[0].set_title("Bending Stiffness: Mid-span and Wingtip Deflection", fontweight="bold")
     axes[0].set_xticks(speeds)
+    gust_twist_labels.sort(key=lambda t: t[0])
+    max_tw = max([t[0] for t in gust_twist_labels] + [max(abs(load_fsi_summary(s, sp)["tip_twist_deg"]) for s in ("v1", "v3") if load_fsi_summary(s, sp)) for sp in (30, 50, 70)] + [0.12])
+    axes[1].set_ylim(0.035, 1.25 * max(0.20, max_tw))
+    tw_labels = sorted(gust_twist_labels, key=lambda t: t[0])
+    if tw_labels:
+        min_gap_tw = 0.035 * max(0.20, max_tw)
+        tw_ys = [t[0] for t in tw_labels]
+        for i in range(1, len(tw_ys)):
+            if tw_ys[i] - tw_ys[i - 1] < min_gap_tw:
+                tw_ys[i] = tw_ys[i - 1] + min_gap_tw
+        for (yv, text, col), ly in zip(tw_labels, tw_ys):
+            axes[1].annotate(text, xy=(70, yv), xytext=(56.5, ly),
+                             textcoords="data", fontsize=6.4, color=col, va="center", ha="right",
+                             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
+                             arrowprops=dict(arrowstyle="-", color=col, lw=0.6, alpha=0.8))
     axes[1].set_xlabel("Vehicle speed (m/s)")
     axes[1].set_ylabel("|Aeroelastic twist at wingtip| (deg)")
-    axes[1].set_title(
-        "Aeroelastic Twist vs Speed (open symbols = 2x gust)", fontweight="bold"
-    )
+    axes[1].set_title("Aeroelastic Twist vs Speed (open symbols = 2x gust)", fontweight="bold")
     axes[1].set_xticks(speeds)
-    axes[1].set_xlim(25, 78)
-    axes[1].set_ylim(
-        0.035,
-        1.18
-        * max(
-            [
-                abs(load_fsi_summary("v1", 70, True)["tip_twist_deg"])
-                if load_fsi_summary("v1", 70, True)
-                else 0.16,
-                abs(load_fsi_summary("v3", 70, True)["tip_twist_deg"])
-                if load_fsi_summary("v3", 70, True)
-                else 0.16,
-            ]
-        ),
-    )
+    axes[1].set_xlim(25, 80)
     axes[0].legend(fontsize=6.5, frameon=False, loc="upper left")
     axes[1].legend(fontsize=7, frameon=False, loc="upper left")
-    fig.suptitle(
-        "Structural Stiffness Comparison: V1 (680 mm stance) vs V3 (980 mm stance)",
-        fontweight="bold",
-        y=0.99,
-    )
+    fig.suptitle("Structural Stiffness Comparison: V1 (680 mm stance) vs V3 (980 mm stance)",
+                 fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.savefig(FIG_DIR / "fig4_structural_stiffness.png", dpi=300)
     plt.close(fig)
@@ -475,6 +452,8 @@ def open_snapshot(path: Path):
     nx, ny, nz, step = struct.unpack_from("<IIIQ", header, 4)
     n = nx * ny * nz
     fields = data[: 6 * n].reshape(6, nz, ny, nx)
+    solid = np.memmap(path, dtype=np.uint8, mode="r", offset=24 + 6 * n * 4,
+                      shape=(nz, ny, nx))
     return {
         "nx": nx,
         "ny": ny,
@@ -484,6 +463,7 @@ def open_snapshot(path: Path):
         "w": fields[2],
         "speed": fields[3],
         "pressure": fields[5],
+        "solid": solid,
     }
 
 
@@ -499,13 +479,38 @@ def find_case_metrics(metrics, variant, speed=70):
 
 
 def field_source_paths(case):
-    src = AK_ROOT / "output" / case["case_id"]
-    if not src.exists() and case.get("source_output_dir"):
-        src = Path(case["source_output_dir"])
-    snap = src / "snapshot_avg_3d.bin"
-    if not snap.exists():
-        snap = src / "snapshot_3d.bin"
-    return src, snap
+    # Prefer the directory the case was actually post-processed from (refined
+    # promoted grid), then fall back to the canonical case output folder.
+    candidates = []
+    if case.get("source_output_dir"):
+        candidates.append(Path(case["source_output_dir"]))
+    candidates.append(AK_ROOT / "output" / case["case_id"])
+    candidates.append(AK_ROOT / "output" / f"3d_gt_wing_{case['variant']}_refined")
+    candidates.append(AK_ROOT / "output" / f"3d_gt_wing_{case['variant']}_protocolA")
+    for src in candidates:
+        for name in ("snapshot_avg_3d.bin", "snapshot_3d.bin"):
+            snap = src / name
+            if snap.exists():
+                return src, snap
+    src = candidates[0]
+    return src, src / "snapshot_avg_3d.bin"
+
+
+def _assert_inlet_freestream(snap, grid, u_lat, label):
+    nx, ny, nz = snap["nx"], snap["ny"], snap["nz"]
+    dx, dy, dz = grid["lx"] / nx, grid["ly"] / ny, grid["lz"] / nz
+    # Undisturbed inlet band around x_body = -250 mm, z = 300 mm (wing LE datum X=0).
+    ix0, ix1 = int(0.25 / dx), min(nx, int(0.35 / dx))
+    iz0, iz1 = int(0.295 / dz), min(nz, int(0.305 / dz))
+    iy1 = min(ny, int(0.70 / dy))
+    u = snap["u"][iz0:iz1, 0:iy1, ix0:ix1] / u_lat
+    v = snap["v"][iz0:iz1, 0:iy1, ix0:ix1] / u_lat
+    w = snap["w"][iz0:iz1, 0:iy1, ix0:ix1] / u_lat
+    spd = np.sqrt(u * u + v * v + w * w)
+    mean_val = float(np.mean(spd))
+    print(f"[inlet assertion] {label}: mean |V|/U_inf = {mean_val:.4f} (gate 0.97 to 1.03)")
+    assert 0.97 <= mean_val <= 1.03, f"{label}: inlet freestream mean {mean_val:.4f} outside 0.97-1.03"
+    return mean_val
 
 
 def fig5a_cfd_fields(metrics):
@@ -520,33 +525,37 @@ def fig5a_cfd_fields(metrics):
     ax_vel = fig.add_subplot(outer[1, 0])
     ax_vort = fig.add_subplot(outer[1, 1])
     ax_tip = fig.add_subplot(outer[2, :])
-    for ax, (npz_path, title) in zip(
-        [ax_cp1, ax_cp4],
-        [
-            (proc_v1, "V1 suction underside Cp @ 70 m/s"),
-            (proc_v4, "V4 suction underside Cp @ 70 m/s"),
-        ],
-    ):
+    for ax, (npz_path, title) in zip([ax_cp1, ax_cp4],
+                                     [(proc_v1, "V1 suction underside Cp @ 70 m/s, dx = 3.0 mm"),
+                                      (proc_v4, "V4 suction underside Cp @ 70 m/s, dx = 3.0 mm")]):
         d = np.load(npz_path, allow_pickle=True)
-        pts = d["pts_body"]
-        nrm = d["nrm_tunnel"]
-        cp = d["cp"]
-        comp = d["comp"]
+        pts = d["pts_body"]; nrm = d["nrm_tunnel"]; cp = d["cp"]; comp = d["comp"]
         mask = ((comp == "wing_main") | (comp == "gurney")) & (nrm[:, 2] < -0.2)
-        # Horizontal span Y, vertical chordwise X for a wide planform panel.
         xp = np.concatenate([pts[mask, 1], -pts[mask, 1]]) * 1000
         yp = np.concatenate([pts[mask, 0], pts[mask, 0]]) * 1000
         c = np.concatenate([cp[mask], cp[mask]])
-        sc = ax.scatter(
-            xp, yp, c=c, cmap="RdBu_r", vmin=-1.8, vmax=1.8, s=3, rasterized=True
-        )
+        # Interpolate the sampled suction underside onto a fine regular grid for
+        # smooth filled contours without triangulation scan lines.
+        yg = np.linspace(-720.0, 720.0, 721)
+        xg = np.linspace(-20.0, 275.0, 148)
+        YG, XG = np.meshgrid(yg, xg)
+        CG = griddata((xp, yp), c, (YG, XG), method="linear")
+        pts_xy = np.column_stack([xp, yp])
+        dist, _ = cKDTree(pts_xy).query(np.column_stack([YG.ravel(), XG.ravel()]))
+        valid = (dist <= 9.0).reshape(CG.shape) & np.isfinite(CG)
+        # Edge-preserving normalized smoothing removes voxel row striping while
+        # keeping the suction footprint boundary intact.
+        wgt = valid.astype(float)
+        cs = gaussian_filter(np.nan_to_num(CG, nan=0.0), sigma=2.2)
+        ws = gaussian_filter(wgt, sigma=2.2)
+        CG = np.ma.masked_where(~valid, cs / np.maximum(ws, 1e-9))
+        ax.contourf(YG, XG, CG, levels=np.linspace(-1.8, 1.8, 49), cmap="RdBu_r", extend="both")
         ax.set_title(title, fontsize=9.5, fontweight="bold", pad=10)
-        ax.set_xlabel("y (mm)")
-        ax.set_ylabel("x (mm)")
+        ax.set_xlabel("y (mm)"); ax.set_ylabel("x (mm)")
         ax.set_aspect("auto")
-        ax.set_xlim(-720, 720)
-        ax.set_ylim(-20, 300)
-        cb = fig.colorbar(sc, ax=ax, shrink=0.82, pad=0.025, fraction=0.045)
+        ax.set_xlim(-720, 720); ax.set_ylim(-20, 285)
+        cb = fig.colorbar(ScalarMappable(norm=Normalize(-1.8, 1.8), cmap="RdBu_r"), ax=ax,
+                          shrink=0.82, pad=0.025, fraction=0.045)
         cb.set_label("$C_p$", fontsize=7.5)
         cb.ax.tick_params(labelsize=6.5)
     c_v2 = find_case_metrics(metrics, "v2_straight_track", 70)
@@ -557,173 +566,203 @@ def fig5a_cfd_fields(metrics):
     src2, snap2_path = field_source_paths(c_v2)
     snap2 = open_snapshot(snap2_path)
     nx, ny, nz = snap2["nx"], snap2["ny"], snap2["nz"]
-    dx, dy, dz = (
-        c_v2["grid"]["lx"] / nx,
-        c_v2["grid"]["ly"] / ny,
-        c_v2["grid"]["lz"] / nz,
-    )
+    dx, dy, dz = c_v2["grid"]["lx"] / nx, c_v2["grid"]["ly"] / ny, c_v2["grid"]["lz"] / nz
     u_lat = c_v2["u_inflow_lat"]
     chord_cells = 0.26 / dx
+    inlet_mean2 = _assert_inlet_freestream(snap2, c_v2["grid"], u_lat, "V2 throat panel")
     iy = int(round(0.340 / dy))
-    ix0, ix1 = int(0.34 / dx), int(0.82 / dx)
+    ix0, ix1 = int(0.30 / dx), int(0.90 / dx)
     iz0, iz1 = int(0.14 / dz), int(0.36 / dz)
     x_cad = (np.arange(ix0, ix1) * dx) - 0.60
     z_cad = np.arange(iz0, iz1) * dz
     u = snap2["u"][iz0:iz1, iy, ix0:ix1] / u_lat
     w = snap2["w"][iz0:iz1, iy, ix0:ix1] / u_lat
     spd = np.sqrt(u * u + w * w)
+    solid_slice = snap2["solid"][iz0:iz1, iy, ix0:ix1] > 0
+    spd_m = np.ma.masked_where(solid_slice, spd)
     extent = [x_cad[0] * 1000, x_cad[-1] * 1000, z_cad[0] * 1000, z_cad[-1] * 1000]
-    im = ax_vel.imshow(
-        spd,
-        origin="lower",
-        extent=extent,
-        cmap="turbo",
-        vmin=0.0,
-        vmax=1.8,
-        aspect="auto",
-    )
-    ax_vel.set_title(
-        "V2 throat velocity |V|/U_inf (time-averaged, Y = 340 mm)",
-        fontsize=9.5,
-        fontweight="bold",
-        pad=10,
-    )
-    ax_vel.set_xlabel("x (mm)")
-    ax_vel.set_ylabel("z (mm)")
+    cmap_vel = plt.get_cmap("turbo").copy(); cmap_vel.set_bad("white")
+    im = ax_vel.imshow(spd_m, origin="lower", extent=extent, cmap=cmap_vel, vmin=0.0, vmax=1.8,
+                       aspect="auto")
+    ax_vel.text(0.02, 0.96, f"upstream mean |V|/U_inf = {inlet_mean2:.2f}",
+                transform=ax_vel.transAxes, fontsize=7, va="top", ha="left",
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+    ax_vel.set_title("V2 throat velocity |V|/U_inf (time-averaged, dx = 3.0 mm, Y = 340 mm)",
+                     fontsize=9.5, fontweight="bold", pad=10)
+    ax_vel.set_xlabel("x (mm)"); ax_vel.set_ylabel("z (mm)")
     cb = fig.colorbar(im, ax=ax_vel, shrink=0.85, pad=0.025, fraction=0.045)
     cb.set_label("|V| / U_inf", fontsize=7.5)
     cb.ax.tick_params(labelsize=6.5)
-    du_dz = np.gradient(u, dz, axis=0)
-    dw_dx = np.gradient(w, dx, axis=1)
+    # Per-cell velocity gradients, normalized by U_lat, multiplied by chord in cells.
+    du_dz = np.gradient(u, axis=0)
+    dw_dx = np.gradient(w, axis=1)
     vort_dimless = (du_dz - dw_dx) * chord_cells
-    from scipy.ndimage import gaussian_filter
-
-    vort_dimless = gaussian_filter(vort_dimless, sigma=1.2 if dx > 0.0035 else 0.8)
-    maxv = max(1.0, float(np.nanpercentile(np.abs(vort_dimless), 98.0)))
-    im = ax_vort.imshow(
-        vort_dimless,
-        origin="lower",
-        extent=extent,
-        cmap="RdBu_r",
-        vmin=-maxv,
-        vmax=maxv,
-        aspect="auto",
-    )
-    ax_vort.set_title(
-        "V2 throat dimensionless vorticity omega_y*c/U_inf (time-averaged)",
-        fontsize=9.5,
-        fontweight="bold",
-        pad=10,
-    )
-    ax_vort.set_xlabel("x (mm)")
-    ax_vort.set_ylabel("z (mm)")
+    vort_dimless = gaussian_filter(vort_dimless, sigma=0.8)
+    vort_m = np.ma.masked_where(solid_slice, vort_dimless)
+    maxv = max(1.0, float(np.nanpercentile(np.abs(vort_dimless[~solid_slice]), 98.0)))
+    cmap_vort = plt.get_cmap("RdBu_r").copy(); cmap_vort.set_bad("white")
+    im = ax_vort.imshow(vort_m, origin="lower", extent=extent, cmap=cmap_vort,
+                        vmin=-maxv, vmax=maxv, aspect="auto")
+    ax_vort.set_title("V2 throat dimensionless vorticity omega_y*c/U_inf (time-averaged, dx = 3.0 mm)",
+                      fontsize=9.5, fontweight="bold", pad=10)
+    ax_vort.set_xlabel("x (mm)"); ax_vort.set_ylabel("z (mm)")
     cb = fig.colorbar(im, ax=ax_vort, shrink=0.85, pad=0.025, fraction=0.045)
     cb.set_label("omega_y * c / U_inf", fontsize=7.5)
     cb.ax.tick_params(labelsize=6.5)
-    # Trailing-edge tip vortex from averaged velocity; use refined V1 if present.
-    ref_dir = AK_ROOT / "output/3d_gt_wing_v1_swept_baseline_refined"
-    if (ref_dir / "snapshot_avg_3d.bin").exists():
-        src1 = ref_dir
-        snap1_path = ref_dir / "snapshot_avg_3d.bin"
-        c1_case = json.loads(
-            (AK_ROOT / "cases/3d_gt_wing_v1_swept_baseline_refined.json").read_text()
-        )
-        grid1 = c1_case["grid"]
-        surf1 = json.loads((ref_dir / "surface_cp_avg.json").read_text())
-        u_lat1 = math.sqrt(max(2.0 * float(surf1["q_inf"]), 1e-12))
-    else:
-        src1, snap1_path = field_source_paths(c_v1)
-        grid1 = c_v1["grid"]
-        u_lat1 = c_v1["u_inflow_lat"]
+    src1, snap1_path = field_source_paths(c_v1)
     snap1 = open_snapshot(snap1_path)
     nx1, ny1, nz1 = snap1["nx"], snap1["ny"], snap1["nz"]
-    dx1, dy1, dz1 = grid1["lx"] / nx1, grid1["ly"] / ny1, grid1["lz"] / nz1
+    dx1, dy1, dz1 = c_v1["grid"]["lx"] / nx1, c_v1["grid"]["ly"] / ny1, c_v1["grid"]["lz"] / nz1
+    u_lat1 = c_v1["u_inflow_lat"]
     chord_cells1 = 0.26 / dx1
-    ix = min(nx1 - 2, int(round((0.255 + 0.60 + 0.090) / dx1)))
-    iy0, iy1 = int(0.48 / dy1), min(ny1, int(0.86 / dy1))
-    iz0, iz1 = int(0.10 / dz1), min(nz1, int(0.40 / dz1))
+    _assert_inlet_freestream(snap1, c_v1["grid"], u_lat1, "V1 tip-vortex panel")
+    # YZ slice 44 mm aft of the endplate trailing edge (x_body = 380 mm).
+    ix = min(nx1 - 2, int(round((0.380 + 0.60) / dx1)))
+    iy0, iy1 = int(0.60 / dy1), min(ny1, int(0.80 / dy1))
+    iz0, iz1 = int(0.13 / dz1), min(nz1, int(0.35 / dz1))
     y_cad = (np.arange(iy0, iy1) + 0.5) * dy1
     z_cad2 = np.arange(iz0, iz1) * dz1
     v = snap1["v"][iz0:iz1, iy0:iy1, ix] / u_lat1
     w2 = snap1["w"][iz0:iz1, iy0:iy1, ix] / u_lat1
-    vort_x = (np.gradient(w2, dy1, axis=1) - np.gradient(v, dz1, axis=0)) * chord_cells1
-    from scipy.ndimage import gaussian_filter
-
-    vort_x = gaussian_filter(vort_x, sigma=4.5 if dx1 <= 0.0035 else 1.4)
+    vort_x = (np.gradient(w2, axis=1) - np.gradient(v, axis=0)) * chord_cells1
+    vort_x = gaussian_filter(vort_x, sigma=3.5)
     extent2 = [y_cad[0] * 1000, y_cad[-1] * 1000, z_cad2[0] * 1000, z_cad2[-1] * 1000]
-    maxvx = max(1.0, float(np.nanpercentile(np.abs(vort_x), 92.0)))
-    im = ax_tip.imshow(
-        vort_x,
-        origin="lower",
-        extent=extent2,
-        cmap="RdBu_r",
-        vmin=-maxvx,
-        vmax=maxvx,
-        aspect="auto",
-    )
-    src_tag = "refined dx=3.0 mm" if dx1 <= 0.0035 else "baseline dx=6.25 mm"
-    ax_tip.set_title(
-        f"V1 trailing-edge tip vortex omega_x*c/U_inf (time-averaged, YZ slice, {src_tag})",
-        fontsize=9.5,
-        fontweight="bold",
-        pad=10,
-    )
-    ax_tip.set_xlabel("y (mm)")
-    ax_tip.set_ylabel("z (mm)")
+    maxvx = max(1.0, float(np.nanpercentile(np.abs(vort_x), 99.0)))
+    im = ax_tip.imshow(vort_x, origin="lower", extent=extent2, cmap="RdBu_r",
+                       vmin=-maxvx, vmax=maxvx, aspect="auto")
+    ax_tip.set_xlim(600, 800); ax_tip.set_ylim(130, 350)
+    ax_tip.set_title("V1 trailing-edge tip vortex omega_x*c/U_inf (time-averaged, YZ slice 44 mm aft of endplate TE, dx = 3.0 mm)",
+                     fontsize=9.5, fontweight="bold", pad=10)
+    ax_tip.set_xlabel("y (mm)"); ax_tip.set_ylabel("z (mm)")
     cb = fig.colorbar(im, ax=ax_tip, shrink=0.85, pad=0.02, fraction=0.04)
     cb.set_label("omega_x * c / U_inf", fontsize=7.5)
     cb.ax.tick_params(labelsize=6.5)
-    fig.suptitle(
-        "CFD Field Contours: Suction Cp, Swan-Neck Throat Flow, Tip Vortex (time-averaged)",
-        fontweight="bold",
-        fontsize=11.5,
-    )
+    fig.suptitle("CFD Field Contours: Suction Cp, Swan-Neck Throat Flow, Tip Vortex (time-averaged, dx = 3.0 mm)",
+                 fontweight="bold", fontsize=11.5)
     fig.savefig(FIG_DIR / "fig5a_cfd_fields.png", dpi=300)
     plt.close(fig)
 
 
-def _stress_tri_panel(ax, csv_path, pylon_y, vmax, title):
-    from matplotlib.path import Path as MplPath
+def _read_msh_nodes_and_tets(msh_path):
+    lines = Path(msh_path).read_text().splitlines()
+    i = 0
+    nodes = {}
+    tets = []
+    faces = []
+    n = len(lines)
+    while i < n:
+        line = lines[i].strip()
+        if line == "$Nodes":
+            i += 1
+            nb = int(lines[i].split()[0]); i += 1
+            for _ in range(nb):
+                b = lines[i].split(); param = int(b[2]); cnt = int(b[3]); i += 1
+                tags = []
+                while len(tags) < cnt:
+                    tags.extend(int(x) for x in lines[i].split()); i += 1
+                for k in range(cnt):
+                    parts = lines[i + k].split()
+                    vals = [float(x) for x in parts[:3]]
+                    nodes[tags[k]] = np.array(vals)
+                i += cnt
+            while lines[i].strip() != "$EndNodes":
+                i += 1
+            i += 1
+        elif line == "$Elements":
+            i += 1
+            nb = int(lines[i].split()[0]); i += 1
+            for _ in range(nb):
+                b = lines[i].split(); etype = int(b[2]); cnt = int(b[3]); i += 1
+                for k in range(cnt):
+                    p = [int(x) for x in lines[i + k].split()]
+                    conn = p[1:]
+                    if etype == 11:
+                        tets.append(conn[:10])
+                    elif etype == 9:
+                        faces.append(conn[:6])
+                i += cnt
+            while lines[i].strip() != "$EndElements":
+                i += 1
+            i += 1
+        else:
+            i += 1
+    return nodes, tets, faces
 
-    xs, zs, vms = [], [], []
+
+def _stress_tri_panel(ax, msh_path, csv_path, pylon_y, vmax, title):
+    nodes, tets, faces = _read_msh_nodes_and_tets(msh_path)
+    # element VM in mesh order (CSV written in the same Tet10 loop order)
+    vm = []
     with open(csv_path) as f:
-        rdr = csv.DictReader(f)
-        for row in rdr:
-            if row["material"] != "al":
-                continue
-            yy = float(row["y"])
-            if abs(yy - pylon_y) > 0.008:
-                continue
-            xs.append(float(row["x"]) * 1000)
-            zs.append(float(row["z"]) * 1000)
-            vms.append(float(row["von_mises"]) / 1e6)
-    xs = np.array(xs)
-    zs = np.array(zs)
-    vms = np.array(vms)
-    # Deduplicate projected centroids onto a 0.8 mm grid, keeping max stress.
-    key = {}
-    for xval, zval, vm in zip(xs, zs, vms):
-        k = (round(xval / 0.8) * 0.8, round(zval / 0.8) * 0.8)
-        key[k] = max(vm, key.get(k, -1.0))
-    gx = np.array([k[0] for k in key])
-    gz = np.array([k[1] for k in key])
-    gv = np.array([key[k] for k in key])
-    tri = Triangulation(gx, gz)
-    tr = tri.triangles
-    tc = np.column_stack([gx[tr].mean(axis=1), gz[tr].mean(axis=1)])
-    # Mask by the upright side-profile polygon (outer loop minus the two pockets).
-    geom = json.loads((ROOT / "scripts/drawing_geometry.json").read_text())
-    loops = geom["upright_side"]
-    outer = MplPath(np.array(loops[0]["pts"]))
-    pockets = [MplPath(np.array(l["pts"])) for l in loops[1:3]]
-    inside = outer.contains_points(tc)
-    for pk in pockets:
-        inside &= ~pk.contains_points(tc)
-    tri.set_mask(~inside)
-    tpc = ax.tripcolor(tri, gv, shading="gouraud", cmap="turbo", vmin=0.0, vmax=vmax)
+        for row in csv.DictReader(f):
+            vm.append(float(row["von_mises"]) / 1e6)
+    vm = np.array(vm)
+    # tet face -> owner map
+    face_owner = {}
+    combos = ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3))
+    for e, tet in enumerate(tets):
+        for c in combos:
+            key = tuple(sorted((tet[c[0]], tet[c[1]], tet[c[2]])))
+            face_owner[key] = e
+    # find cheek plane y near pylon_y +/- 6 mm with maximum face area
+    groups = {}
+    for f in faces:
+        p0, p1, p2 = nodes[f[0]], nodes[f[1]], nodes[f[2]]
+        nrm = np.cross(p1 - p0, p2 - p0)
+        area = 0.5 * np.linalg.norm(nrm)
+        if area < 1e-12:
+            continue
+        nrm = nrm / (2.0 * area)
+        if abs(nrm[1]) < 0.9:
+            continue
+        ymean = (p0[1] + p1[1] + p2[1]) / 3.0
+        if abs(ymean - pylon_y) > 0.02 or abs(ymean - pylon_y) < 0.002:
+            continue
+        key = round(ymean, 4)
+        if key not in groups:
+            groups[key] = [0.0, []]
+        groups[key][0] += area
+        groups[key][1].append(f)
+    if not groups:
+        raise RuntimeError(f"no cheek plane faces found near pylon_y={pylon_y} in {msh_path}")
+    max_area = max(a for a, _ in groups.values())
+    # The 12 mm upright blade has two equal-area cheek planes; select the
+    # outboard (+Y) exterior face for the outer cheek stress contour.
+    big_groups = [(k, v) for k, v in groups.items() if v[0] >= 0.9 * max_area]
+    yplane, fset = max(big_groups, key=lambda kv: kv[0])[1]
+    # For V1/V3 one side has the visible exterior cheek; use the plane group with max area.
+    vidx = {}
+    verts = []
+    tris = []
+    tri_vm = []
+    for f in fset:
+        corners = [f[0], f[1], f[2]]
+        p0, p1, p2 = nodes[corners[0]], nodes[corners[1]], nodes[corners[2]]
+        key = tuple(sorted(corners))
+        e = face_owner.get(key)
+        if e is None:
+            continue
+        idxs = []
+        for c in corners:
+            if c not in vidx:
+                vidx[c] = len(verts)
+                p = nodes[c]
+                verts.append((p[0] * 1000.0, p[2] * 1000.0))
+            idxs.append(vidx[c])
+        tris.append(idxs)
+        tri_vm.append(vm[e])
+    verts = np.array(verts)
+    tris = np.array(tris)
+    tri_vm = np.array(tri_vm)
+    # node-averaged stress for smooth gouraud shading; preserve peak through colorbar max.
+    vsum = np.zeros(len(verts)); vcnt = np.zeros(len(verts))
+    for t, val in zip(tris, tri_vm):
+        vsum[t] += val; vcnt[t] += 1
+    nodal_vm = vsum / np.maximum(vcnt, 1)
+    triang = Triangulation(verts[:, 0], verts[:, 1], tris)
+    tpc = ax.tripcolor(triang, nodal_vm, shading="gouraud", cmap="turbo", vmin=0.0, vmax=vmax)
     ax.set_title(title, fontsize=9, fontweight="bold", pad=8)
-    ax.set_xlabel("x (mm)")
-    ax.set_ylabel("z (mm)")
+    ax.set_xlabel("x (mm)"); ax.set_ylabel("z (mm)")
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlim(-200, 160)
     ax.set_ylim(-5, 305)
@@ -731,25 +770,15 @@ def _stress_tri_panel(ax, csv_path, pylon_y, vmax, title):
 
 
 def fig5b_fsi_upright_stress():
-    fig, axes = plt.subplots(
-        1, 2, figsize=(10.6, 5.8), dpi=300, constrained_layout=True
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 5.9), dpi=300, constrained_layout=True)
     entries = [
-        (
-            axes[0],
-            "v1_u70",
-            0.340,
-            "V1 upright von Mises @ 70 m/s\n(XZ slice, pylon Y = 340 mm)",
-        ),
-        (
-            axes[1],
-            "v3_u70",
-            0.490,
-            "V3 upright von Mises @ 70 m/s\n(XZ slice, pylon Y = 490 mm)",
-        ),
+        (axes[0], "v1_u70", 0.340, "V1 upright von Mises @ 70 m/s\n(outer cheek mesh, pylon Y = 340 mm)",
+         CR_ROOT / "cad/gt_wing_v1_swept_baseline_half.msh"),
+        (axes[1], "v3_u70", 0.490, "V3 upright von Mises @ 70 m/s\n(outer cheek mesh, pylon Y = 490 mm)",
+         CR_ROOT / "cad/gt_wing_v3_wide_stance_half.msh"),
     ]
     global_max = 0.0
-    for ax, folder, py, title in entries:
+    for ax, folder, py, title, msh in entries:
         sp = CR_ROOT / f"output/gt_wing_study/{folder}/result_summary.json"
         if not sp.exists():
             plt.close(fig)
@@ -757,19 +786,13 @@ def fig5b_fsi_upright_stress():
         s = json.loads(sp.read_text())
         global_max = max(global_max, s["al_max_von_mises_mpa"])
     tpc = None
-    for ax, folder, py, title in entries:
+    for ax, folder, py, title, msh in entries:
         csv_path = CR_ROOT / f"output/gt_wing_study/{folder}/result_elements.csv"
-        tpc = _stress_tri_panel(ax, csv_path, py, global_max, title)
+        tpc = _stress_tri_panel(ax, msh, csv_path, py, global_max, title)
     cb = fig.colorbar(tpc, ax=axes, shrink=0.86, pad=0.02, fraction=0.04)
-    cb.set_label(
-        f"von Mises stress (MPa), colorbar max = true global Al peak {global_max:.1f} MPa",
-        fontsize=8,
-    )
-    fig.suptitle(
-        "FSI Upright Stress Contours (smooth triangulated surface, no contrast cap)",
-        fontweight="bold",
-        fontsize=11.5,
-    )
+    cb.set_label(f"von Mises stress (MPa), colorbar max = true global Al peak {global_max:.1f} MPa", fontsize=8)
+    fig.suptitle("FSI Upright Stress Contours (actual Tet10 cheek-surface triangles, no contrast cap)",
+                 fontweight="bold", fontsize=11.5)
     fig.savefig(FIG_DIR / "fig5b_fsi_upright_stress.png", dpi=300)
     plt.close(fig)
 

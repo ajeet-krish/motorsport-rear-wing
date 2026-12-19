@@ -129,13 +129,13 @@ class ComponentClassifier:
         return best_body
 
 
-def tunnel_to_body(points_tunnel: np.ndarray, yaw: bool) -> np.ndarray:
+def tunnel_to_body(points_tunnel: np.ndarray, yaw: bool, y_shift: float = 1.10) -> np.ndarray:
     p = points_tunnel.copy()
     if not yaw:
         p[:, 0] -= X_SHIFT
         return p
-    # full-span V4 STL: p_tunnel = R(-5deg) p_body + (0.6, 1.1, 0)
-    d = p - np.array([X_SHIFT, 1.10, 0.0])
+    # full-span V4 STL: p_tunnel = R(-5deg) p_body + (0.6, y_shift, 0), y_shift = ly/2
+    d = p - np.array([X_SHIFT, y_shift, 0.0])
     th = math.radians(YAW_DEG)
     c, s = math.cos(th), math.sin(th)
     out = np.empty_like(d)
@@ -207,6 +207,7 @@ def compute_separation(
     lz,
     yaw: bool,
     pylon_y: float,
+    y_shift: float = 1.10,
 ):
     snap = open_snapshot(snap_path)
     nx, ny, nz = snap["nx"], snap["ny"], snap["nz"]
@@ -221,7 +222,7 @@ def compute_separation(
         c, s = math.cos(th), math.sin(th)
         xb, yb, zb = pts_body[:, 0], pts_body[:, 1], pts_body[:, 2]
         pts_tunnel[:, 0] = c * xb - s * yb + X_SHIFT
-        pts_tunnel[:, 1] = s * xb + c * yb + 1.10
+        pts_tunnel[:, 1] = s * xb + c * yb + y_shift
         pts_tunnel[:, 2] = zb
     n_tunnel = body_vectors_to_tunnel(normals, yaw)
 
@@ -302,28 +303,33 @@ def compute_separation(
 
 
 def resolve_output_dir(variant: str, speed: int, yaw: bool = False) -> Path:
-    key = (
-        f"3d_gt_wing_{variant}_protocolA"
-        if not yaw
-        else f"3d_gt_wing_{variant}_yaw5_protocolA"
-    )
-    proto = AK_ROOT / "output" / key
-    if (proto / "surface_cp_avg.json").exists() or (proto / "surface_cp.json").exists():
-        return proto
+    keys = []
+    if yaw:
+        keys = [f"3d_gt_wing_{variant}_yaw5_refined",
+                f"3d_gt_wing_{variant}_yaw5_protocolA"]
+    else:
+        keys = [f"3d_gt_wing_{variant}_refined",
+                f"3d_gt_wing_{variant}_protocolA"]
+    for key in keys:
+        d = AK_ROOT / "output" / key
+        if (d / "surface_cp_avg.json").exists() or (d / "surface_cp.json").exists():
+            return d
     return AK_ROOT / "output" / (yaw_case_id() if yaw else case_id(variant, speed))
 
 
 def read_case_grid(out_dir: Path):
-    meta_path = out_dir / "meta.json"
-    if not meta_path.exists():
-        return None
-    m = json.loads(meta_path.read_text())
     cid = out_dir.name
     cand = AK_ROOT / "cases" / f"{cid}.json"
     if cand.exists():
         c = json.loads(cand.read_text())
         g = c["grid"]
         return {"nx": g["nx"], "ny": g["ny"], "nz": g["nz"], "lx": g["lx"], "ly": g["ly"], "lz": g["lz"]}
+    meta_path = out_dir / "meta.json"
+    if meta_path.exists():
+        m = json.loads(meta_path.read_text())
+        if "grid" in m:
+            g = m["grid"]
+            return {"nx": g["nx"], "ny": g["ny"], "nz": g["nz"], "lx": g["lx"], "ly": g["ly"], "lz": g["lz"]}
     return None
 
 
@@ -355,7 +361,11 @@ def process_case(
     area = np.array([s["area"] for s in samples], dtype=np.float64)
     cp = np.array([s["cp"] for s in samples], dtype=np.float64)
 
-    pts_b = tunnel_to_body(pts_t, yaw)
+    grid = read_case_grid(out_dir) or {
+        "nx": 352, "ny": 176, "nz": 144, "lx": 2.2, "ly": 1.1, "lz": 0.9
+    }
+    y_shift = 0.5 * float(grid["ly"]) if yaw else 1.10
+    pts_b = tunnel_to_body(pts_t, yaw, y_shift)
     nrm_b = tunnel_vectors_to_body(nrm_t, yaw)
 
     clf = classifiers[variant]
@@ -438,13 +448,13 @@ def process_case(
     }
 
     U_lat = math.sqrt(max(2.0 * float(surf["q_inf"]), 1e-12))
-    lx, ly, lz = (2.2, 2.2, 0.9) if yaw else (2.2, 1.1, 0.9)
+    lx, ly, lz = float(grid["lx"]), float(grid["ly"]), float(grid["lz"])
     sep_key = (str(snap_path), yaw, vinfo["pylon_y"], round(U_lat, 8))
     if sep_cache is not None and sep_key in sep_cache:
         sep = dict(sep_cache[sep_key])
     else:
         sep = compute_separation(
-            snap_path, pts_b, nrm_b, comp, area, U_lat, q_inf, lx, ly, lz, yaw, vinfo["pylon_y"]
+            snap_path, pts_b, nrm_b, comp, area, U_lat, q_inf, lx, ly, lz, yaw, vinfo["pylon_y"], y_shift
         )
         if sep_cache is not None:
             sep_cache[sep_key] = dict(sep)
@@ -493,7 +503,7 @@ def process_case(
         "surface_source": surf_json_path.name,
         "snapshot_source": snap_path.name,
         "source_output_dir": str(out_dir),
-        "grid": read_case_grid(out_dir) or {"nx": 352, "ny": 176, "nz": 144, "lx": 2.2, "ly": 1.1, "lz": 0.9},
+        "grid": grid,
         "u_inflow_lat": U_lat,
         "component_drag_N": grouped_drag,
         "component_downforce_N": grouped_downforce,
@@ -549,7 +559,7 @@ def process_case(
 
 def compute_spanwise(
     processed_npz: dict,
-    variants_to_plot=("v1_swept_baseline", "v2_straight_track", "v4_high_load_gurney"),
+    variants_to_plot=("v1_swept_baseline", "v2_straight_track", "v3_wide_stance", "v4_high_load_gurney"),
 ):
     edges = np.linspace(-0.700, 0.700, 57)  # 25 mm bins
     centers = 0.5 * (edges[1:] + edges[:-1])
@@ -562,16 +572,26 @@ def compute_spanwise(
         p = npz["p_dim"]
         comp = npz["comp"]
         mask = (comp == "wing_main") | (comp == "gurney")
-        # suction + pressure contribute to dFz/dy; each half-span sample
-        # contributes once, then mirrors to the negative-Y bins.
+        # z-normal faces carry the downforce and sit on the uniform spanwise cell
+        # centres; vertical faces have nz = 0 and are excluded from row counting.
+        contrib = mask & (np.abs(nrm[:, 2]) > 0.5)
         dfz = p * nrm[:, 2] * area  # half-span downforce contribution
-        y_full = np.concatenate([pts[mask, 1], -pts[mask, 1]])
-        dfz_full = np.concatenate([dfz[mask], dfz[mask]])
+        y_full = np.concatenate([pts[contrib, 1], -pts[contrib, 1]])
+        dfz_full = np.concatenate([dfz[contrib], dfz[contrib]])
+        dy = edges[1] - edges[0]
+        y_pos = np.unique(np.round(pts[contrib, 1], 6))
+        cell_dy = float(np.median(np.diff(y_pos))) if len(y_pos) > 1 else dy
         hist = np.zeros_like(centers)
+        widths = np.zeros_like(centers)
         idx = np.digitize(y_full, edges) - 1
         for k in range(len(centers)):
-            hist[k] = np.sum(dfz_full[idx == k])
-        dy = edges[1] - edges[0]
+            sel = idx == k
+            hist[k] = np.sum(dfz_full[sel])
+            # A 25 mm bin contains an alternating 8 or 9 refined-grid rows
+            # (dx = 3 mm); divide by the actual represented span, not the
+            # nominal bin width, so no aliasing spikes appear in dFz/dy.
+            rows = len(np.unique(np.round(y_full[sel], 6)))
+            widths[k] = max(rows * cell_dy, 1e-9)
         integral = float(np.sum(hist))
         fz_mainplane_total = float(2.0 * np.sum(dfz[mask]))
         rel_err = abs(integral - fz_mainplane_total) / max(abs(fz_mainplane_total), 1e-9)
@@ -580,7 +600,7 @@ def compute_spanwise(
                 f"Spanwise integral check failed for {v}: integral={integral:.2f} N, "
                 f"Fz_mainplane_total={fz_mainplane_total:.2f} N, rel_err={100*rel_err:.2f}%"
             )
-        result[v] = (hist / dy).tolist()
+        result[v] = (hist / widths).tolist()
         result[f"{v}_Fz_mainplane_total_N"] = fz_mainplane_total
         result[f"{v}_Fz_integral_N"] = integral
         result[f"{v}_Fz_integral_error_pct"] = 100.0 * rel_err
@@ -606,16 +626,15 @@ def compute_chordwise_cp(processed_npz: dict):
             area = npz["area"]
             comp = npz["comp"]
             vinfo = VARIANTS[v]
-            sel_y = (
-                np.abs(np.abs(pts[:, 1]) - abs(y0)) <= 0.0045
-                if y_mm > 0
-                else np.abs(pts[:, 1]) <= 0.0045
-            )
-            mask = (
-                sel_y
-                & ((comp == "wing_main") | (comp == "gurney"))
-                & (np.abs(nrm[:, 2]) > 0.25)
-            )
+            if y_mm > 0:
+                # Single refined-grid row (dy = 3 mm) at the upright station.
+                sel_y = np.abs(np.abs(pts[:, 1]) - abs(y0)) <= 0.0020
+            else:
+                # Mid-span station: use the first row clear of the symmetry-adjacent
+                # cell (coarse y=3.1 mm or refined y=4.5 mm) to avoid its boundary
+                # pressure artifact and duplicate x/c samples.
+                sel_y = (np.abs(pts[:, 1]) >= 0.0030) & (np.abs(pts[:, 1]) <= 0.0060)
+            mask = sel_y & ((comp == "wing_main") | (comp == "gurney"))
             if not np.any(mask):
                 out[yname][v] = {}
                 continue
@@ -623,23 +642,53 @@ def compute_chordwise_cp(processed_npz: dict):
             z = pts[mask, 2]
             y = np.abs(pts[mask, 1])
             nz = nrm[mask, 2]
+            nx_loc = nrm[mask, 0]
+            comp_m = comp[mask]
             c_y = (
                 vinfo["chord_root_mm"]
                 + (vinfo["chord_tip_mm"] - vinfo["chord_root_mm"]) * (y / 0.700) ** 2
             ) * 0.001
             x_le = vinfo["le_sweep_mm"] * 0.001 * (y / 0.700) ** 2
             xc = (x - x_le) / c_y
-            # geometric upper (nz > 0) and lower/suction (nz < 0)
-            upper = nz > 0.25
+            # Geometric pressure-side selection. Wing upper skin uses nz > 0.25.
+            # For V4, the vertical Gurney flap contributes true upstream-facing
+            # stagnation faces (nx < -0.5) to the upper pressure curve, while the
+            # aft-facing wake face (nx > 0.5) and the tiny horizontal top edge
+            # (gurney with nz > 0.25) are excluded to avoid the -0.88 suction spike.
+            if v == "v4_high_load_gurney":
+                upper = (
+                    ((comp_m == "wing_main") & (nz > 0.25))
+                    | ((comp_m == "gurney") & (nx_loc < -0.5))
+                ) & (nx_loc <= 0.5)
+            else:
+                upper = (nz > 0.25) & (nx_loc <= 0.5)
             lower = nz < -0.25
 
             def pack(sel):
-                order = np.argsort(xc[sel])
+                xs = xc[sel]
+                cs = cp[mask][sel]
+                xm = x[sel]
+                zm = z[sel]
+                order = np.argsort(xs)
+                xs, cs, xm, zm = xs[order], cs[order], xm[order], zm[order]
+                # Collapse duplicate chord stations (e.g. the several z samples
+                # on the vertical Gurney front face) into one mean Cp point.
+                xo, co, xmo, zmo = [], [], [], []
+                i = 0
+                while i < len(xs):
+                    j = i + 1
+                    while j < len(xs) and abs(xs[j] - xs[i]) < 1.0e-4:
+                        j += 1
+                    xo.append(float(np.mean(xs[i:j])))
+                    co.append(float(np.mean(cs[i:j])))
+                    xmo.append(float(np.mean(xm[i:j])))
+                    zmo.append(float(np.mean(zm[i:j])))
+                    i = j
                 return {
-                    "x_over_c": xc[sel][order].tolist(),
-                    "cp": cp[mask][sel][order].tolist(),
-                    "x_m": x[sel][order].tolist(),
-                    "z_m": z[sel][order].tolist(),
+                    "x_over_c": xo,
+                    "cp": co,
+                    "x_m": xmo,
+                    "z_m": zmo,
                 }
 
             out[yname][v] = {
@@ -699,20 +748,31 @@ def main():
         missing.append(yaw_cid)
 
     # Spanwise load distribution at 70 m/s
-    if all(
-        (v, 70) in processed
-        for v in ("v1_swept_baseline", "v2_straight_track", "v4_high_load_gurney")
-    ):
+    span_check = {}
+    span_variants = ("v1_swept_baseline", "v2_straight_track", "v3_wide_stance", "v4_high_load_gurney")
+    if all((v, 70) in processed for v in span_variants):
         span = compute_spanwise(processed)
         np.savez_compressed(
             DATA_DIR / "spanwise_load.npz",
             **{k: np.atleast_1d(np.array(v)) for k, v in span.items()},
         )
+        for v in span_variants:
+            span_check[v] = {
+                "integral_N": float(span[f"{v}_Fz_integral_N"]),
+                "mainplane_plus_gurney_N": float(span[f"{v}_Fz_mainplane_total_N"]),
+                "error_pct": float(span[f"{v}_Fz_integral_error_pct"]),
+            }
     # Chordwise Cp at 70 m/s
     if all((v, 70) in processed for v in VARIANTS):
         cp_data = compute_chordwise_cp(processed)
         (DATA_DIR / "chordwise_cp.json").write_text(json.dumps(cp_data))
 
+    for m in rows + ([yaw_metric] if yaw_metric else []):
+        drift = m.get("force_history_running_mean_drift_pct")
+        if drift is not None and drift >= 1.0:
+            raise AssertionError(
+                f"Protocol A running-mean drift gate failed for {m['case_id']}: {drift:.3f}% (gate < 1.0%)"
+            )
     # CSV + JSON
     header = [
         "case_id",
@@ -760,7 +820,7 @@ def main():
             ]
             f.write(",".join(vals) + "\n")
 
-    out = {"cases": rows, "yaw_case": yaw_metric, "missing": missing}
+    out = {"cases": rows, "yaw_case": yaw_metric, "missing": missing, "spanwise_check": span_check}
     (METRICS_DIR / "cfd_metrics.json").write_text(json.dumps(out, indent=2) + "\n")
     print(
         f"Wrote CFD metrics ({len(rows)} sweep cases + yaw={'yes' if yaw_metric else 'no'}); missing={missing}"

@@ -1,77 +1,77 @@
 {
   "spanwise_dip": {
     "v1_swept_baseline": {
-      "station_mean_dFz_dy_N_per_m": 381.0139656066891,
-      "neighbor_mean_dFz_dy_N_per_m": 375.2529830932614,
-      "dip_pct": -1.535226306780868
+      "station_mean_dFz_dy_N_per_m": 509.65676594431875,
+      "neighbor_mean_dFz_dy_N_per_m": 537.0736121562625,
+      "dip_pct": 5.104858177982264
     },
     "v2_straight_track": {
-      "station_mean_dFz_dy_N_per_m": 359.2989540100095,
-      "neighbor_mean_dFz_dy_N_per_m": 361.31150054931607,
-      "dip_pct": 0.5570114807435744
+      "station_mean_dFz_dy_N_per_m": 524.3289791568533,
+      "neighbor_mean_dFz_dy_N_per_m": 556.145879785655,
+      "dip_pct": 5.7209631115246795
     },
     "v4_high_load_gurney": {
-      "station_mean_dFz_dy_N_per_m": 439.0157985687252,
-      "neighbor_mean_dFz_dy_N_per_m": 455.59572601318325,
-      "dip_pct": 3.6391753692567086
+      "station_mean_dFz_dy_N_per_m": 767.7773434363253,
+      "neighbor_mean_dFz_dy_N_per_m": 841.8205840871531,
+      "dip_pct": 8.795608238912124
     }
   },
   "suction_retention": {
     "v1_swept_baseline": {
       "midspan": {
-        "mean_cp_le": -0.6104309028562378,
-        "min_cp_le": -1.356819748878479,
-        "mean_cp_te": -0.41349005699157715
+        "mean_cp_le": -0.8013130835124425,
+        "min_cp_le": -1.061423420906067,
+        "mean_cp_te": -0.34430992061441595
       },
       "upright_station": {
-        "mean_cp_le": -0.6964095690671135,
-        "min_cp_le": -0.8638213276863098,
-        "mean_cp_te": -0.4603731036186218
+        "mean_cp_le": -0.7100572025074678,
+        "min_cp_le": -0.7861626148223877,
+        "mean_cp_te": -0.3689984579881032
       },
-      "suction_retention_ratio": 1.1408491375659016,
-      "min_cp_retention_ratio": 0.6366514995085588
+      "suction_retention_ratio": 0.8861170709893225,
+      "min_cp_retention_ratio": 0.7406682378944425
     },
     "v2_straight_track": {
       "midspan": {
-        "mean_cp_le": -0.6054047238739098,
-        "min_cp_le": -1.2669280767440796,
-        "mean_cp_te": -0.40531125664711
+        "mean_cp_le": -0.8092569589614869,
+        "min_cp_le": -1.0296462774276733,
+        "mean_cp_te": -0.4000849967653101
       },
       "upright_station": {
-        "mean_cp_le": -0.6688233666560229,
-        "min_cp_le": -0.8353244662284851,
-        "mean_cp_te": -0.45918654799461367
+        "mean_cp_le": -0.71576315675463,
+        "min_cp_le": -0.821953296661377,
+        "mean_cp_te": -0.36668005043810065
       },
-      "suction_retention_ratio": 1.104754126093211,
-      "min_cp_retention_ratio": 0.6593306136013759
+      "suction_retention_ratio": 0.8844695727710062,
+      "min_cp_retention_ratio": 0.798287057099679
     },
     "v4_high_load_gurney": {
       "midspan": {
-        "mean_cp_le": -0.7021082779940437,
-        "min_cp_le": -1.0937421321868896,
-        "mean_cp_te": -0.4815703133742015
+        "mean_cp_le": -0.9042278221675328,
+        "min_cp_le": -1.189239263534546,
+        "mean_cp_te": -0.4851190068505027
       },
       "upright_station": {
-        "mean_cp_le": -0.7658600176081938,
-        "min_cp_le": -1.054559350013733,
-        "mean_cp_te": -0.5330549359321595
+        "mean_cp_le": -0.91666519817184,
+        "min_cp_le": -1.0295363664627075,
+        "mean_cp_te": -0.5761704417792234
       },
-      "suction_retention_ratio": 1.0908004386393104,
-      "min_cp_retention_ratio": 0.9641754843119992
+      "suction_retention_ratio": 1.0137546928986252,
+      "min_cp_retention_ratio": 0.8657100366858185
     }
   },
   "gurney_recovery": {
     "v1_swept_baseline": {
-      "midspan_mean_cp_te": -0.41349005699157715,
-      "midspan_mean_cp_le": -0.6104309028562378
+      "midspan_mean_cp_te": -0.34430992061441595,
+      "midspan_mean_cp_le": -0.8013130835124425
     },
     "v2_straight_track": {
-      "midspan_mean_cp_te": -0.40531125664711,
-      "midspan_mean_cp_le": -0.6054047238739098
+      "midspan_mean_cp_te": -0.4000849967653101,
+      "midspan_mean_cp_le": -0.8092569589614869
     },
     "v4_high_load_gurney": {
-      "midspan_mean_cp_te": -0.4815703133742015,
-      "midspan_mean_cp_le": -0.7021082779940437
+      "midspan_mean_cp_te": -0.4851190068505027,
+      "midspan_mean_cp_le": -0.9042278221675328
     }
   }
 }
