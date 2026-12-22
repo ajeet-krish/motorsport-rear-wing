@@ -1,0 +1,276 @@
+{
+  "project": "GT Swan-Neck Rear Wing Rev B",
+  "variant": "V1 Swept Baseline",
+  "cad_scope": "Strict seven-body Rev B CAD only; no invented flap, ribs, spar, bolts, louvers, or adjustment slots.",
+  "blender": "5.2.3 LTS",
+  "renderer": "CYCLES",
+  "device": "GPU (Metal)",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+  "final_samples": 256,
+  "adaptive_threshold": 0.012,
+  "webp_quality": 90,
+  "material_map": {
+    "wing_main": "carbon_2x2_twill",
+    "endplate_left": "carbon_2x2_twill_xz",
+    "endplate_right": "carbon_2x2_twill_xz",
+    "swan_neck_upright_left": "al_7075_satin",
+    "swan_neck_upright_right": "al_7075_satin",
+    "clevis_bracket_left": "anodized_crimson",
+    "clevis_bracket_right": "anodized_crimson"
+  },
+  "exploded_offsets_mm": {
+    "endplate_left": [
+      0,
+      -220,
+      0
+    ],
+    "endplate_right": [
+      0,
+      220,
+      0
+    ],
+    "clevis_bracket_left": [
+      0,
+      0,
+      85
+    ],
+    "clevis_bracket_right": [
+      0,
+      0,
+      85
+    ],
+    "swan_neck_upright_left": [
+      0,
+      0,
+      190
+    ],
+    "swan_neck_upright_right": [
+      0,
+      0,
+      190
+    ]
+  },
+  "shots": [
+    {
+      "id": "01_hero_front_34",
+      "file": "01_hero_front_34.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "dark_studio",
+      "resolution": [
+        2400,
+        1800
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 50.0,
+      "camera_dir": [
+        -0.5,
+        0.55,
+        0.5
+      ],
+      "camera_distance_m": 3.0553,
+      "fill_width": 0.6961,
+      "fill_height": 0.7619,
+      "dof": false,
+      "fstop": null,
+      "macro_catchlight": false,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R",
+        "BackdropWash"
+      ],
+      "render_seconds": 207.43,
+      "png": "renders/gt_rear_wing/01_hero_front_34.png",
+      "webp": "renders/gt_rear_wing/01_hero_front_34.webp",
+      "description": "High front-right 3/4 hero view of V1 looking down toward the rear wing, showing the carbon mainplane, billet swan-neck uprights, and crimson clevises."
+    },
+    {
+      "id": "02_rear_34_flap",
+      "file": "02_rear_34_flap.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "dark_studio",
+      "resolution": [
+        2400,
+        1800
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 50.0,
+      "camera_dir": [
+        0.55,
+        0.8,
+        0.12
+      ],
+      "camera_distance_m": 2.3897,
+      "fill_width": 0.8783,
+      "fill_height": 0.5282,
+      "dof": false,
+      "fstop": null,
+      "macro_catchlight": false,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R",
+        "BackdropWash"
+      ],
+      "render_seconds": 119.34,
+      "png": "renders/gt_rear_wing/02_rear_34_flap.png",
+      "webp": "renders/gt_rear_wing/02_rear_34_flap.webp",
+      "description": "Rear-right 3/4 view of the single mainplane trailing edge, endplate profile, swan-neck arch, and crimson clevises. No upper flap or slot gap exists on V1."
+    },
+    {
+      "id": "04_macro_slot_gap",
+      "file": "04_macro_slot_gap.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "dark_studio",
+      "resolution": [
+        2400,
+        1800
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 85.0,
+      "camera_dir": [
+        -0.72,
+        -0.62,
+        -0.04
+      ],
+      "camera_distance_m": 1.7185,
+      "fill_width": 0.6685,
+      "fill_height": 0.7623,
+      "dof": true,
+      "fstop": 8.0,
+      "macro_catchlight": true,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R",
+        "MacroCatchlight",
+        "BackdropWash"
+      ],
+      "render_seconds": 137.93,
+      "png": "renders/gt_rear_wing/04_macro_slot_gap.png",
+      "webp": "renders/gt_rear_wing/04_macro_slot_gap.webp",
+      "description": "Tight 85 mm macro of the left crimson clevis saddle, machined swan-neck nose, and leading-edge throat. No slot gap exists on V1."
+    },
+    {
+      "id": "05_exploded_wing",
+      "file": "05_exploded_wing.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "light_editorial",
+      "resolution": [
+        2560,
+        1440
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 40.0,
+      "camera_dir": [
+        -0.82,
+        -0.5,
+        0.24
+      ],
+      "camera_distance_m": 2.5038,
+      "fill_width": 0.9289,
+      "fill_height": 0.6928,
+      "dof": false,
+      "fstop": null,
+      "macro_catchlight": false,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R_soft",
+        "BackdropWash"
+      ],
+      "render_seconds": 120.26,
+      "png": "renders/gt_rear_wing/05_exploded_wing.png",
+      "webp": "renders/gt_rear_wing/05_exploded_wing.webp",
+      "description": "Wide 16:9 exploded view of the seven real Rev B bodies: mainplane anchored, endplates outward +/-220 mm Y, clevises +85 mm Z, uprights +190 mm Z. No flap, ribs, spar, or bolts."
+    },
+    {
+      "id": "06_parts/part_swan_neck_upright",
+      "file": "06_parts/part_swan_neck_upright.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "dark_studio",
+      "resolution": [
+        2400,
+        1800
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 85.0,
+      "camera_dir": [
+        -0.55,
+        -0.78,
+        0.3
+      ],
+      "camera_distance_m": 1.4956,
+      "fill_width": 0.5156,
+      "fill_height": 0.764,
+      "dof": true,
+      "fstop": 8.0,
+      "macro_catchlight": true,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R",
+        "MacroCatchlight",
+        "BackdropWash"
+      ],
+      "render_seconds": 171.23,
+      "png": "renders/gt_rear_wing/06_parts/part_swan_neck_upright.png",
+      "webp": "renders/gt_rear_wing/06_parts/part_swan_neck_upright.webp",
+      "description": "Isolated left billet swan-neck upright with its paired crimson clevis in assembled relation. Shows weight-relief pockets, root fillet, footplate, and aero leading edge."
+    },
+    {
+      "id": "06_parts/part_endplate",
+      "file": "06_parts/part_endplate.png",
+      "mode": "final",
+      "variant": "base",
+      "preset": "light_editorial",
+      "resolution": [
+        2400,
+        1800
+      ],
+      "samples": 256,
+      "adaptive_threshold": 0.012,
+      "lens_mm": 85.0,
+      "camera_dir": [
+        -0.65,
+        0.72,
+        0.22
+      ],
+      "camera_distance_m": 0.8851,
+      "fill_width": 0.7618,
+      "fill_height": 0.7629,
+      "dof": true,
+      "fstop": 8.0,
+      "macro_catchlight": false,
+      "lights": [
+        "Key_5600K",
+        "Fill_4200K",
+        "Rim_6500K_L",
+        "Rim_6500K_R_soft",
+        "BackdropWash"
+      ],
+      "render_seconds": 94.23,
+      "png": "renders/gt_rear_wing/06_parts/part_endplate.png",
+      "webp": "renders/gt_rear_wing/06_parts/part_endplate.webp",
+      "description": "Isolated plain swept carbon endplate showing its profile and 5 mm thickness. Rev B CAD has no mounting bosses, louvers, or flap-angle adjustment slots."
+    }
+  ]
+}
