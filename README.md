@@ -28,71 +28,48 @@ A parametric four-variant rear wing assembly modeled in SolidCraft for closed-wh
 
 ## Visual Overview
 
-### High-Load Release Configuration
+### Portfolio Renders
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="screenshots/v4_high_load_gurney_iso_front.png" alt="V4 high-load swan-neck rear wing front three-quarter view" width="100%"/>
+      <img src="renders/gt_rear_wing/01_hero_front_34.webp" alt="GT swan-neck rear wing front-right three-quarter studio render" width="100%"/>
       <br/>
-      <em>V4 High-Load Gurney, front three-quarter view: CFRP mainplane and endplates with 7075-T6 swan-neck uprights and upper clevises.</em>
+      <em>Hero front-right three-quarter: twill CFRP mainplane and endplates, satin 7075-T6 swan-neck uprights, and crimson anodized upper clevises.</em>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/v4_high_load_gurney_iso_rear.png" alt="V4 high-load swan-neck rear wing rear three-quarter view" width="100%"/>
+      <img src="renders/gt_rear_wing/02_rear_34_flap.webp" alt="GT swan-neck rear wing rear-right three-quarter studio render" width="100%"/>
       <br/>
-      <em>V4 rear three-quarter view: uninterrupted suction underside, clear leading-edge throat, and integral 12 mm Gurney flap.</em>
+      <em>Rear-right three-quarter: single mainplane trailing edge, endplate profile, swan-neck arch, and upper clevis saddles. V1 has no upper flap.</em>
     </td>
   </tr>
-</table>
-
-### Variant Geometry Comparison
-
-<table>
   <tr>
-    <td width="25%" align="center">
-      <img src="screenshots/v1_swept_baseline_top_planform.png" alt="V1 swept baseline planform" width="100%"/>
+    <td width="50%" align="center">
+      <img src="renders/gt_rear_wing/04_macro_slot_gap.webp" alt="Macro render of the crimson clevis saddle, swan-neck nose, and leading-edge throat" width="100%"/>
       <br/>
-      <em>V1 Swept Baseline: swept crescent, 8 deg, 680 mm stance</em>
+      <em>85 mm macro of the left crimson clevis saddle, machined swan-neck nose, and clear leading-edge throat.</em>
     </td>
-    <td width="25%" align="center">
-      <img src="screenshots/v2_straight_track_top_planform.png" alt="V2 straight track planform" width="100%"/>
+    <td width="50%" align="center">
+      <img src="renders/gt_rear_wing/05_exploded_wing.webp" alt="Exploded view of the seven Rev B bodies" width="100%"/>
       <br/>
-      <em>V2 Straight Track: constant 260 mm chord, 8 deg, 680 mm stance</em>
-    </td>
-    <td width="25%" align="center">
-      <img src="screenshots/v3_wide_stance_top_planform.png" alt="V3 wide stance planform" width="100%"/>
-      <br/>
-      <em>V3 Wide Stance: swept crescent, 8 deg, 980 mm stance</em>
-    </td>
-    <td width="25%" align="center">
-      <img src="screenshots/v4_high_load_gurney_top_planform.png" alt="V4 high-load Gurney planform" width="100%"/>
-      <br/>
-      <em>V4 High-Load Gurney: swept crescent, 12 deg, 12 mm Gurney</em>
+      <em>Exploded view of the seven Rev B bodies: mainplane, endplates, swan-neck uprights, and upper clevises. No invented flap, ribs, spar, or bolts.</em>
     </td>
   </tr>
-</table>
-
-### Engineering Detail Close-Ups
-
-<table>
   <tr>
-    <td width="33%" align="center">
-      <img src="screenshots/detail_clevis_swan_neck.png" alt="Streamlined upper clevis and swan-neck arch detail" width="100%"/>
+    <td width="50%" align="center">
+      <img src="renders/gt_rear_wing/06_parts/part_swan_neck_upright.webp" alt="Isolated billet swan-neck upright with paired crimson clevis" width="100%"/>
       <br/>
-      <em>Upper clevis and swan-neck arch: 35 degree aero bevels, planar cheek tops, and clear throat over the leading edge.</em>
+      <em>Monolithic billet swan-neck upright with paired crimson clevis: weight-relief pockets, R2.0 root fillet, footplate, and aero leading edge.</em>
     </td>
-    <td width="33%" align="center">
-      <img src="screenshots/detail_upright_footplate.png" alt="CNC upright lightening pockets, root fillet, and base footplate detail" width="100%"/>
+    <td width="50%" align="center">
+      <img src="renders/gt_rear_wing/06_parts/part_endplate.webp" alt="Isolated plain swept carbon endplate" width="100%"/>
       <br/>
-      <em>Monolithic 7075-T6 upright: triangular lightening pockets, R2.0 root blend, and tapered footplate bolt pattern.</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="screenshots/detail_v4_gurney_flap.png" alt="V4 integral Gurney flap and endplate junction detail" width="100%"/>
-      <br/>
-      <em>V4 integral 12 mm Gurney flap and endplate junction at the trailing edge.</em>
+      <em>Plain swept carbon endplate showing its profile and 5 mm thickness, with no mounting bosses, louvers, or adjustment slots.</em>
     </td>
   </tr>
 </table>
+
+<p align="center"><em>Blender Cycles renders on V1 Swept Baseline Rev B geometry at 256 samples with AgX Medium High Contrast. Full-resolution PNGs, README-embedded WebP copies, and camera and lighting data are in <code>renders/gt_rear_wing/</code> with <code>manifest.json</code>.</em></p>
 
 ### Rev B2 Drawing Package Previews
 
@@ -183,7 +160,8 @@ A parametric four-variant rear wing assembly modeled in SolidCraft for closed-wh
 11. [References](#references)
 12. [Reproducibility and Project Structure](#reproducibility-and-project-structure)
 13. [Documentation](#documentation)
-14. [Appendices](#appendices)
+14. [CAD Geometry Reference Views](#cad-geometry-reference-views)
+15. [Appendices](#appendices)
 
 ---
 
@@ -301,7 +279,7 @@ Three standalone single-sheet A3 landscape sheets at Revision Rev B2 were genera
 | 2 | `drawings/RW-101-001_revB2.pdf` | Monolithic swan-neck upright and footplate | Datum A flatness 0.05, base holes true position Ø0.10/Ø0.20, 12.00 mm tongue fit -0.05/-0.15, 2X Ø8.00 H7 reamed shear-bolt holes, R2.0 root blend, MIL-A-8625 Type III |
 | 3 | `drawings/RW-101-002_revB2.pdf` | Upper clevis mount | Datum A slot-side flatness 0.025, coaxial bore position Ø0.05 to A and B across both cheeks, 12.50 mm slot +0.15/+0.05, 35 degree aero bevels, bottom bonding profile 0.15 to A, B, C, bond face masked during anodize |
 
-The merged vector package is `drawings/swan_neck_wing_drawing_package_revB2.pdf`. Rev B drawing files remain as archive alongside the Rev B2 release. Detailed datum, tolerance, GD&T and sheet notes are preserved in Appendix B.
+The merged vector package is `drawings/swan_neck_wing_drawing_package_revB2.pdf`. Superseded Rev B drawing files are archived under `archive/drawings_revB/`. Detailed datum, tolerance, GD&T and sheet notes are preserved in Appendix B.
 
 ### CAD Build and Quality Checks
 
@@ -807,8 +785,12 @@ motorsport-rear-wing/
 │       v2_straight_track/
 │       v3_wide_stance/
 │       v4_high_load_gurney/
+├── renders/
+│   └── gt_rear_wing/             Cycles portfolio renders (PNG and WebP), part close-ups, manifest.json
+├── exports/                      Rev B GLB exports for V1 to V4
 ├── screenshots/                  matched CAD isometrics, planforms, side profiles, detail close-ups
-├── drawings/                     Rev B2 ASME Y14.5-2018 A3 PDF and PNG sheets plus archive
+├── drawings/                     Rev B2 ASME Y14.5-2018 A3 PDF and PNG sheets
+├── archive/                      legacy models, Rev B drawings, earlier screenshot and preview iterations
 ├── references/                   GT wing and swan-neck reference images
 ├── audit/
 │   └── verification.json         machine-readable Rev B geometry, mass and drawing audit
@@ -853,9 +835,64 @@ motorsport-rear-wing/
 | [`analysis/metrics/`](analysis/metrics/) | Machine-readable CFD, FSI, modal, analytical, grid-independence, resolution and FEA verification metrics |
 | [`audit/verification.json`](audit/verification.json) | Rev B geometry closure, body volumes, mass, area, clearance, symmetry and drawing audit evidence |
 | [`docs/variant_comparison.md`](docs/variant_comparison.md) | Variant geometry, mass, area, clearances and check summary |
-| `drawings/` | Released Rev B2 ASME Y14.5-2018 A3 package: three vector PDFs, three 300 DPI PNG previews, merged package PDF, and Rev B archive |
+| `drawings/` | Released Rev B2 ASME Y14.5-2018 A3 package: three vector PDFs, three 300 DPI PNG previews, merged package PDF; Rev B archive is in `archive/drawings_revB/` |
+| `renders/gt_rear_wing/` | Blender Cycles portfolio renders: hero views, throat macro, exploded seven-body view, part close-ups, WebP copies, and `manifest.json` |
 | `screenshots/` | Matched CAD renders: hero isometrics, four-variant planforms and side profiles, and engineering detail close-ups |
+| `archive/` | Legacy models, superseded Rev B drawings, earlier screenshot iterations, and older variant previews |
 | `AGENTS.md` | Project commands, conventions and structure notes |
+
+---
+
+## CAD Geometry Reference Views
+
+### Variant Geometry Comparison
+
+<table>
+  <tr>
+    <td width="25%" align="center">
+      <img src="screenshots/v1_swept_baseline_top_planform.png" alt="V1 swept baseline planform" width="100%"/>
+      <br/>
+      <em>V1 Swept Baseline: swept crescent, 8 deg, 680 mm stance</em>
+    </td>
+    <td width="25%" align="center">
+      <img src="screenshots/v2_straight_track_top_planform.png" alt="V2 straight track planform" width="100%"/>
+      <br/>
+      <em>V2 Straight Track: constant 260 mm chord, 8 deg, 680 mm stance</em>
+    </td>
+    <td width="25%" align="center">
+      <img src="screenshots/v3_wide_stance_top_planform.png" alt="V3 wide stance planform" width="100%"/>
+      <br/>
+      <em>V3 Wide Stance: swept crescent, 8 deg, 980 mm stance</em>
+    </td>
+    <td width="25%" align="center">
+      <img src="screenshots/v4_high_load_gurney_top_planform.png" alt="V4 high-load Gurney planform" width="100%"/>
+      <br/>
+      <em>V4 High-Load Gurney: swept crescent, 12 deg, 12 mm Gurney</em>
+    </td>
+  </tr>
+</table>
+
+### Engineering Detail Close-Ups
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="screenshots/detail_clevis_swan_neck.png" alt="Streamlined upper clevis and swan-neck arch detail" width="100%"/>
+      <br/>
+      <em>Upper clevis and swan-neck arch: 35 degree aero bevels, planar cheek tops, and clear throat over the leading edge.</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/detail_upright_footplate.png" alt="CNC upright lightening pockets, root fillet, and base footplate detail" width="100%"/>
+      <br/>
+      <em>Monolithic 7075-T6 upright: triangular lightening pockets, R2.0 root blend, and tapered footplate bolt pattern.</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/detail_v4_gurney_flap.png" alt="V4 integral Gurney flap and endplate junction detail" width="100%"/>
+      <br/>
+      <em>V4 integral 12 mm Gurney flap and endplate junction at the trailing edge.</em>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -915,7 +952,7 @@ Centerline G1 symmetry was verified on `wing_main` for all variants: the lofted 
 | CFD wall clean STEP | `variants/<variant>/<variant>_cfd_wall_clean.step` | Yes | Yes | Yes | Same single-shell external wall export |
 | Master model | `gt_wing_master_clean.sc` and `.step` | Synchronised to V1 Rev B | | | Master reference copy |
 
-The CFD wall STEP files are generated from a temporary clearance-closed fuse so the external shell is one closed watertight solid; the assembly STEP retains the 0.25 mm clearance and seven separate bodies. Legacy `gt_wing_baseline_swept.*` and `swan_neck_wing_drs.*` remain in the repository as archive.
+The CFD wall STEP files are generated from a temporary clearance-closed fuse so the external shell is one closed watertight solid; the assembly STEP retains the 0.25 mm clearance and seven separate bodies. Legacy `gt_wing_baseline_swept.*` and `swan_neck_wing_drs.*` remain in the repository under `archive/models/`.
 
 ### Matched Side Profile Comparison
 
