@@ -199,7 +199,7 @@ Unloaded full-span natural frequencies were extracted for V1 and V3 with solid C
 | 5 | 187.5 | 215.4 | 330.4 | Second antisymmetric roll / local lateral |
 | 6 | 211.8 | 254.3 | 370.5 | First torsional twist |
 
-<p align="center"><em><strong>Table 10.</strong> First six wrist/footplate-fixed natural frequencies. Reducing the mainplane to a realistic hollow flight mass raises the fundamental sway mode from 27.3 Hz to 47.0 Hz and vertical bending from 49.7 Hz to 90.0 Hz.</em></p>
+<p align="center"><em><strong>Table 10.</strong> First six footplate-fixed natural frequencies. Reducing the mainplane to a realistic hollow flight mass raises the fundamental sway mode from 27.3 Hz to 47.0 Hz and vertical bending from 49.7 Hz to 90.0 Hz.</em></p>
 
 ### 5.4 Analytical Cross-Checks
 
